@@ -156,11 +156,9 @@
     .cat-indicator-bar{position:absolute;bottom:4px;height:3.5px;border-radius:4px;background:#fef08a;box-shadow:0 0 8px rgba(254,240,138,.85);transition:transform .3s cubic-bezier(.25,.8,.25,1),width .3s cubic-bezier(.25,.8,.25,1);pointer-events:none;z-index:3}
     .cat-pill{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:6px;background:#ffffff;color:#0f766e;border:1px solid rgba(15,118,110,.22);padding:7px 13px;border-radius:16px;white-space:nowrap;font-size:.84rem;font-weight:700;cursor:pointer;transition:background .25s,color .25s,transform .2s,box-shadow .25s;flex-shrink:0;box-shadow:0 2px 6px rgba(0,0,0,.1)}
     .cat-pill:active{transform:scale(.96)}
-    .cat-pill .cat-motif{position:absolute;inset-inline-end:4px;bottom:-3px;width:24px;height:24px;color:#0f766e;opacity:.12;pointer-events:none;transition:opacity .25s,transform .25s}
     .cat-pill .cat-ico{width:15px;height:15px;color:#0f766e;flex-shrink:0;opacity:1}
     .cat-pill.active{background:#f0fdf9;color:#065f46;border-color:#facc15;font-weight:800;box-shadow:0 3px 10px rgba(0,0,0,.18)}
     .cat-pill.active .cat-ico{color:#0f766e}
-    .cat-pill.active .cat-motif{opacity:.18;transform:scale(1.1)}
 
     .list{padding:0 15px;display:flex;flex-direction:column;gap:12px}
     .item-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:15px;box-shadow:var(--shadow);position:relative}
@@ -602,14 +600,14 @@
   <div id="sehatiQuickModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.82);z-index:999999;padding:14px;overflow-y:auto;">
     <div style="max-width:440px;margin:24px auto;background:#102521;color:#fff;border:1px solid #1de9b6;border-radius:14px;padding:14px;font-size:13px;">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-        <strong style="color:#1de9b6;">إدارة إعلانات صحتي (Firebase Storage)</strong>
+        <strong style="color:#1de9b6;">إدارة إعلانات صحتي</strong>
         <button id="sehatiQuickClose" type="button" style="background:#263238;color:#fff;border:none;border-radius:6px;padding:3px 9px;cursor:pointer;">✕</button>
       </div>
       <div style="background:rgba(20,184,166,.12);border:1px solid rgba(20,184,166,.35);border-radius:8px;padding:8px;margin-bottom:8px;font-size:11.5px;color:#ccfbf1;">
-        🔒 يتم الرفع مباشرة إلى Firebase Storage مع بديل احتياطي تلقائي للصور.
+        🔒 يتم نشر الإعلان فوراً على الواجهة الرئيسية ومزامنته مع السحابة.
       </div>
       <label style="display:block;margin-bottom:8px;">مدة العرض (ثواني):
-        <input id="sehatiQuickSec" type="number" min="1" max="120" value="6" style="width:100%;margin-top:4px;padding:7px;border-radius:7px;border:1px solid #37474f;background:#091614;color:#fff;box-sizing:border-box;">
+        <input id="sehatiQuickSec" type="number" min="2" max="120" value="6" style="width:100%;margin-top:4px;padding:7px;border-radius:7px;border:1px solid #37474f;background:#091614;color:#fff;box-sizing:border-box;">
       </label>
       <label style="display:block;margin-bottom:8px;">صورة أو فيديو ترويجي قصير (مقاس 16:9):
         <input id="sehatiQuickFile" type="file" accept="image/*,video/*" style="width:100%;margin-top:4px;color:#fff;">
@@ -791,7 +789,7 @@
             <button type="button" id="adminEcgToggleBtn" onclick="toggleAdminEcgSound()" style="width:100%;padding:10px;border-radius:10px;border:1px solid var(--border);background:#0f766e;color:#fff;font-weight:800;cursor:pointer;">💓 تشغيل صوت النبض الحقيقي</button>
           </div>
           <div class="form-group">
-            <label>إدارة إعلانات الواجهة الرئيسية (Firebase Storage)</label>
+            <label>إدارة إعلانات الواجهة الرئيسية</label>
             <button type="button" onclick="closeModal('secretAdminModal'); window.openSehatiAdsManager();" style="width:100%;padding:10px;border-radius:10px;border:none;background:#0284c7;color:#fff;font-weight:800;cursor:pointer;">🖼️ فتح مدير الإعلانات</button>
           </div>
           <div class="form-group"><label>رقم هاتفك للاتصال المباشر</label><input type="tel" id="newAdminPhone" placeholder="مثال: 0550123456" /></div>
@@ -846,29 +844,27 @@
           checkAdminRoleForUser
         };
 
-        await window.loadCloudAdminSettings();
-        await window.refreshCloudData();
+        if (window.loadCloudAdminSettings) await window.loadCloudAdminSettings();
+        if (window.refreshCloudData) await window.refreshCloudData();
         if (window.initStorageAdsSystem) await window.initStorageAdsSystem();
 
         onAuthStateChanged(auth, async (user) => {
           if (user) {
             window.currentProUser = user;
             const isAdm = await checkAdminRoleForUser(db, user);
-            window.setAdminAuthState(isAdm);
-            await window.loadProDashboard(user.uid);
+            if (window.setAdminAuthState) window.setAdminAuthState(isAdm);
+            if (!isAdm && window.loadProDashboard) {
+              await window.loadProDashboard(user.uid);
+            }
           } else {
             window.currentProUser = null;
-            window.setAdminAuthState(false);
+            if (window.setAdminAuthState) window.setAdminAuthState(false);
           }
-          window.updateMyApptsVisibility();
-          window.updateHeaderAlertBadges();
-          window.updateHeaderProBadge();
+          if (window.updateMyApptsVisibility) window.updateMyApptsVisibility();
+          if (window.updateHeaderAlertBadges) window.updateHeaderAlertBadges();
+          if (window.updateHeaderProBadge) window.updateHeaderProBadge();
         });
       } catch (_) {}
-      window.updateMyApptsVisibility();
-      window.updateHeaderAlertBadges();
-      window.updateHeaderProBadge();
-      if (typeof window.render === 'function') window.render();
     }
     setupFirebase();
   </script>
@@ -929,7 +925,7 @@
     }
 
     function isProSessionActive() {
-      return Boolean((window.currentProUser && (currentProProfile || localProSession)) || (localProSession && localProSession.id));
+      return Boolean((currentProProfile && currentProProfile.id) || (localProSession && localProSession.id));
     }
 
     function isUserAuthenticatedActive() {
@@ -1676,6 +1672,25 @@
 
     window.placesData = [...window.defaultPlacesList, ...(Array.isArray(localPlaces) ? localPlaces : [])];
 
+    window.findCloudUserByPhone = async function(phoneDigits) {
+      if (!phoneDigits || !window.fbReady || !window.fb.db) return null;
+      try {
+        const q = window.fb.query(window.fb.collection(window.fb.db, "users"), window.fb.where("phoneDigits", "==", phoneDigits));
+        const snap = await window.fb.getDocs(q);
+        let found = null;
+        snap.forEach(d => {
+          const data = d.data() || {};
+          const uid = data.id || d.id;
+          found = { ...data, id: uid };
+          userProfilesMap[uid] = found;
+        });
+        if (found) localStorage.setItem('sehati_user_profiles', JSON.stringify(userProfilesMap));
+        return found;
+      } catch (_) {
+        return null;
+      }
+    };
+
     window.refreshUsersCloud = async function() {
       if (!window.fbReady || !window.fb.db) return;
       try {
@@ -1730,13 +1745,13 @@
           localStorage.setItem('sehati_appointments', JSON.stringify(localAppointments));
         }
 
-        await window.refreshUsersCloud();
         await window.refreshMedicineRequestsCloud();
         window.updateMyApptsVisibility();
         updateMyApptsBadge();
         window.updateHeaderAlertBadges();
         window.updateHeaderProBadge();
         if (isAdminUnlocked) {
+          await window.refreshUsersCloud();
           renderAdminAccounts();
           renderAdminUsers();
         }
@@ -2060,7 +2075,6 @@
       markUserApprovedBookingsAsChecked();
       renderUserAccountModal();
       document.getElementById('userAccountModal').classList.add('open');
-      if (window.refreshUsersCloud) window.refreshUsersCloud();
       if (window.refreshMedicineRequestsCloud) window.refreshMedicineRequestsCloud();
     }
 
@@ -2260,7 +2274,12 @@
       if (phoneDigits.length < 6) { showToast(tr('toastPhoneRequired')); return; }
       if (pass.length < 6) { showToast(tr('toastPassShort')); return; }
 
-      if (findUserByPhoneDigits(phoneDigits)) {
+      let existingUser = findUserByPhoneDigits(phoneDigits);
+      if (!existingUser && window.findCloudUserByPhone) {
+        existingUser = await window.findCloudUserByPhone(phoneDigits);
+      }
+
+      if (existingUser) {
         showToast(tr('uPhoneExistsMsg'));
         switchUserAuthTab('login');
         document.getElementById('uLoginPhone').value = phone;
@@ -2302,9 +2321,8 @@
       if (!phone || !pass) { showToast(tr('toastFillReq')); return; }
 
       let foundUser = findUserByPhoneDigits(phoneDigits);
-      if (!foundUser && window.refreshUsersCloud) {
-        await window.refreshUsersCloud();
-        foundUser = findUserByPhoneDigits(phoneDigits);
+      if (!foundUser && window.findCloudUserByPhone) {
+        foundUser = await window.findCloudUserByPhone(phoneDigits);
       }
 
       if (!foundUser) {
@@ -2341,9 +2359,8 @@
       if (newPass.length < 6) { showToast(tr('toastPassShort')); return; }
 
       let foundUser = findUserByPhoneDigits(phoneDigits);
-      if (!foundUser && window.refreshUsersCloud) {
-        await window.refreshUsersCloud();
-        foundUser = findUserByPhoneDigits(phoneDigits);
+      if (!foundUser && window.findCloudUserByPhone) {
+        foundUser = await window.findCloudUserByPhone(phoneDigits);
       }
 
       const savedSerial = String(foundUser?.serialCode || '').trim().toUpperCase();
@@ -2939,7 +2956,7 @@
       window.updateMyApptsVisibility();
       window.updateHeaderProBadge();
       document.getElementById('proModal').classList.add('open');
-      if (window.currentProUser || localProSession) showProDashboard();
+      if (isProSessionActive()) showProDashboard();
       else {
         document.getElementById('proAuthView').style.display = 'block';
         document.getElementById('proDashboardView').style.display = 'none';
@@ -3029,7 +3046,11 @@
 
     window.loadProDashboard = async function(uid) {
       const found = window.placesData.find(p => p.id === uid || p.ownerUid === uid);
-      if (found) { currentProProfile = found; localProSession = found; }
+      if (found) {
+        currentProProfile = found;
+        localProSession = found;
+        localStorage.setItem('sehati_pro_session', JSON.stringify(found));
+      }
       window.updateMyApptsVisibility();
       window.updateHeaderAlertBadges();
       window.updateHeaderProBadge();
@@ -3308,6 +3329,7 @@
         document.getElementById('newAdText').value = adminConfig.adText;
         syncEcgSoundLoop();
         await window.refreshCloudData();
+        await window.refreshUsersCloud();
         renderAdminAccounts();
         renderAdminUsers();
         renderAdminMedicineRequests();
@@ -3328,7 +3350,10 @@
       document.getElementById('admMedsPanel').style.display = tab === 'meds' ? 'block' : 'none';
       document.getElementById('admImportPanel').style.display = tab === 'import' ? 'block' : 'none';
       document.getElementById('admSettingsPanel').style.display = tab === 'settings' ? 'block' : 'none';
-      if (tab === 'users') renderAdminUsers();
+      if (tab === 'users') {
+        if (window.refreshUsersCloud) window.refreshUsersCloud();
+        renderAdminUsers();
+      }
       if (tab === 'meds') renderAdminMedicineRequests();
     }
 
@@ -3676,7 +3701,7 @@
       }).join('');
     };
 
-    /* نظام الإعلانات المُصلَح بالكامل (عرض فوري + إدارة آمنة + Firebase Storage/Firestore) */
+    /* نظام الإعلانات المُصلَح بالكامل */
     (function() {
       const adBox = document.getElementById("mainAdBox");
       const emptyPlaceholder = document.getElementById("adEmptyPlaceholder");
@@ -3708,7 +3733,7 @@
 
       const cachedAds = safeJsonParse("sehati_ads_cache", []);
       let ads = Array.isArray(cachedAds) ? cachedAds : [];
-      let dur = Math.max(1, Number(ads[0]?.defaultDurationSec || ads[0]?.durationSec || 6) || 6);
+      let dur = Math.max(2, Number(ads[0]?.defaultDurationSec || ads[0]?.durationSec || 6) || 6);
       let idx = 0, timer = null, isBusy = false, editAdIdx = -1;
       let adTapCount = 0, adTapTimer = null;
       window.sehatiAdsList = ads;
@@ -3860,28 +3885,26 @@
 
       async function persistAdsToFirestore(nextAds, nextDur) {
         if (!window.fbReady || !window.fb.db) return;
-        try {
-          const snap = await window.fb.getDocs(window.fb.collection(window.fb.db, "ads"));
-          const nextIds = new Set(nextAds.map(x => x.id));
-          const batch = window.fb.writeBatch(window.fb.db);
-          snap.forEach(d => { if (!nextIds.has(d.id)) batch.delete(d.ref); });
-          nextAds.forEach((item, orderIndex) => {
-            batch.set(window.fb.doc(window.fb.db, "ads", item.id), {
-              id: item.id, title: item.title || "", description: item.description || "", link: item.link || "",
-              url: item.url || "", storagePath: item.storagePath || "", image: item.image || "",
-              video: item.video || "", media: item.media || "", mediaType: item.mediaType || "image",
-              durationSec: Math.max(1, Number(item.durationSec || nextDur) || 6),
-              defaultDurationSec: Math.max(1, Number(nextDur) || 6),
-              orderIndex, updatedAt: item.updatedAt || new Date().toISOString()
-            }, { merge: true });
-          });
-          await batch.commit();
-        } catch (_) {}
+        const snap = await window.fb.getDocs(window.fb.collection(window.fb.db, "ads"));
+        const nextIds = new Set(nextAds.map(x => x.id));
+        const batch = window.fb.writeBatch(window.fb.db);
+        snap.forEach(d => { if (!nextIds.has(d.id)) batch.delete(d.ref); });
+        nextAds.forEach((item, orderIndex) => {
+          batch.set(window.fb.doc(window.fb.db, "ads", item.id), {
+            id: item.id, title: item.title || "", description: item.description || "", link: item.link || "",
+            url: item.url || "", storagePath: item.storagePath || "", image: item.image || "",
+            video: item.video || "", media: item.media || "", mediaType: item.mediaType || "image",
+            durationSec: Math.max(2, Number(item.durationSec || nextDur) || 6),
+            defaultDurationSec: Math.max(2, Number(nextDur) || 6),
+            orderIndex, updatedAt: item.updatedAt || new Date().toISOString()
+          }, { merge: true });
+        });
+        await batch.commit();
       }
 
       async function saveAdsState(nextAds, nextDur) {
         if (!isAdminUnlocked) { promptAdminLoginForAds(); return; }
-        const safeDur = Math.max(1, Number(nextDur) || 6);
+        const safeDur = Math.max(2, Number(nextDur) || 6);
         ads = Array.isArray(nextAds) ? nextAds : [];
         dur = safeDur;
         if (idx >= ads.length) idx = 0;
@@ -3890,7 +3913,11 @@
         drawCurrentAd();
         scheduleNextAd();
         renderAdsManageList();
-        await persistAdsToFirestore(ads, safeDur);
+        try {
+          await persistAdsToFirestore(ads, safeDur);
+        } catch (cloudErr) {
+          if (stE) stE.textContent = "⚠️ تم الحفظ محلياً، تعذّرت المزامنة السحابية: " + (cloudErr.message || "");
+        }
       }
 
       function drawCurrentAd() {
@@ -3991,7 +4018,7 @@
             if (titI) titI.value = target.title || "";
             if (desI) desI.value = target.description || "";
             if (linkI) linkI.value = target.link || "";
-            if (secI) secI.value = Math.max(1, Number(target.durationSec || dur) || 6);
+            if (secI) secI.value = Math.max(2, Number(target.durationSec || dur) || 6);
             if (filI) filI.value = "";
             if (addB) addB.textContent = "حفظ تعديل الإعلان";
             if (cancelEditB) cancelEditB.style.display = "block";
@@ -4014,7 +4041,7 @@
               if (stE) stE.textContent = "⏳ جاري الحذف...";
               await saveAdsState(nextList, secI?.value || dur);
               await cleanupUnusedStoragePath(oldPath, nextList);
-              if (stE) stE.textContent = "✅ تم حذف الإعلان بنجاح";
+              if (stE && !stE.textContent.startsWith("⚠️")) stE.textContent = "✅ تم حذف الإعلان بنجاح";
             } catch (err) {
               if (stE) stE.textContent = "❌ " + (err.message || "تعذّر الحذف");
             } finally {
@@ -4054,7 +4081,7 @@
             const titleVal = String(titI?.value || "").trim();
             const descVal = String(desI?.value || "").trim();
             const linkVal = String(linkI?.value || "").trim();
-            const secVal = Math.max(1, Number(secI?.value || dur) || 6);
+            const secVal = Math.max(2, Number(secI?.value || dur) || 6);
 
             if (!mediaUrl && !titleVal && !descVal) {
               throw new Error("يرجى اختيار صورة أو فيديو أو كتابة عنوان/وصف للإعلان");
@@ -4074,7 +4101,7 @@
             await saveAdsState(nextList, secVal);
             if (oldStoragePath) await cleanupUnusedStoragePath(oldStoragePath, nextList);
             resetAdForm();
-            if (stE) stE.textContent = "✅ تم نشر الإعلان بنجاح";
+            if (stE && !stE.textContent.startsWith("⚠️")) stE.textContent = "✅ تم نشر الإعلان بنجاح";
           } catch (err) {
             if (stE) stE.textContent = "❌ " + (err.message || "حدث خطأ أثناء نشر الإعلان");
           } finally {
@@ -4099,7 +4126,7 @@
           loaded.sort((a, b) => (Number(a.orderIndex ?? 999) - Number(b.orderIndex ?? 999)));
 
           if (loaded.length > 0) {
-            if (loaded[0].defaultDurationSec) dur = Math.max(1, Number(loaded[0].defaultDurationSec) || 6);
+            if (loaded[0].defaultDurationSec) dur = Math.max(2, Number(loaded[0].defaultDurationSec) || 6);
             ads = loaded;
             try { localStorage.setItem("sehati_ads_cache", JSON.stringify(ads)); } catch (_) {}
           }
