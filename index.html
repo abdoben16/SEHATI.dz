@@ -662,7 +662,7 @@
     </div>
   </div>
 
-  <!-- نافذة مواعيدي: تظهر حصراً للحساب النشط المسجل دخوله بالبريد وكلمة المرور -->
+  <!-- نافذة مواعيدي -->
   <div class="modal" id="myApptsModal">
     <div class="modal-card">
       <div class="modal-header">
@@ -962,6 +962,28 @@
         medicineRequests = JSON.parse(localStorage.getItem('sehati_med_requests') || '[]'),
         editingMedId = null;
 
+    function resolveActiveProProfile() {
+      const candidates = [currentProProfile, localProSession].filter(Boolean);
+      for (const cand of candidates) {
+        const match = (window.placesData || []).find(p =>
+          p.id === cand.id ||
+          (cand.ownerUid && p.ownerUid === cand.ownerUid) ||
+          (cand.email && p.email && p.email.toLowerCase() === cand.email.toLowerCase())
+        );
+        if (match) {
+          currentProProfile = { ...cand, ...match };
+          localProSession = currentProProfile;
+          localStorage.setItem('sehati_pro_session', JSON.stringify(currentProProfile));
+          return currentProProfile;
+        }
+        if (cand.nm_ar || cand.nm_fr || cand.nm_en || cand.ph) {
+          currentProProfile = cand;
+          return cand;
+        }
+      }
+      return null;
+    }
+
     function isUserAuthenticatedActive() {
       return Boolean(currentUserSession && currentUserSession.id && currentUserSession.email && currentUserSession.emailVerified);
     }
@@ -1167,7 +1189,7 @@
     }
 
     function markProBookingsAsChecked() {
-      const activePro = currentProProfile || localProSession;
+      const activePro = resolveActiveProProfile();
       const relevantIds = activePro && activePro.id
         ? localAppointments.filter(a => a.placeId === activePro.id && a.status !== 'rejected').map(a => a.id)
         : localAppointments.map(a => a.id);
@@ -1195,7 +1217,7 @@
       const proBadge = document.getElementById('proBookingsBadge');
       const userBadge = document.getElementById('userApprovedBadge');
 
-      const activePro = currentProProfile || localProSession;
+      const activePro = resolveActiveProProfile();
       const proAppts = activePro && activePro.id
         ? localAppointments.filter(a => a.placeId === activePro.id && a.status !== 'rejected')
         : [];
@@ -1225,7 +1247,7 @@
     window.updateHeaderProBadge = function() {
       const badge = document.getElementById('headerProBadge');
       if (!badge) return;
-      const activePro = currentProProfile || localProSession;
+      const activePro = resolveActiveProProfile();
       const isActiveAdminPro = Boolean(activePro && activePro.approved === true && getSubscriptionInfo(activePro).isActive);
       badge.classList.toggle('visible', isActiveAdminPro);
     };
@@ -1235,6 +1257,19 @@
         sub:'دليلك الصحي وحجز المواعيد في الجزائر', proBtn:'🩺 بوابة المهنيين', userAccBtn:'حسابي', myAppts:'📋 مواعيدي',
         medFab:'دوائي', privacyTop:'الخصوصية',
         adPlaceholderSub:'مساحة إعلانية للمؤسسات الصحية والصيدليات',
+        receiptBrand:'صحتي | SEHATI.dz',
+        receiptSub:'وصل تأكيد حجز موعد طبي',
+        receiptRankBanner:'رقم الترتيب: #{rank}',
+        receiptTimeBanner:'الساعة المحددة: {time}',
+        receiptLblRank:'رقم الترتيب',
+        receiptLblName:'الاسم واللقب',
+        receiptLblPhone:'رقم هاتف المريض',
+        receiptLblDateTime:'التاريخ والساعة',
+        receiptLblPlace:'المرفق / الطبيب',
+        receiptLblSpec:'التخصص',
+        receiptLblAddr:'العنوان',
+        receiptLblProPhone:'هاتف المرفق',
+        receiptFooter:'يرجى الحضور في الوقت المحدد أعلاه لتفادي الإنتظار في القاعة.',
         privacyTitle:'🛡️ سياسة الخصوصية وحماية البيانات (قانون 18-07)',
         privacyHtml:`
           <h4>1. الإطار القانوني (القانون الجزائري 18-07 و Google Play)</h4>
@@ -1348,6 +1383,19 @@
         sub:'Votre guide santé et prise de RDV en Algérie', proBtn:'🩺 Espace Pro', userAccBtn:'Mon compte', myAppts:'📋 Mes RDV',
         medFab:'Mon Médoc', privacyTop:'Confidentialité',
         adPlaceholderSub:'Espace publicitaire pour cabinets, cliniques et pharmacies',
+        receiptBrand:'SEHATI.dz | صحتي',
+        receiptSub:'Reçu officiel de confirmation de rendez-vous',
+        receiptRankBanner:'Rang d’attente : #{rank}',
+        receiptTimeBanner:'Heure fixée : {time}',
+        receiptLblRank:'Rang',
+        receiptLblName:'Nom et prénom',
+        receiptLblPhone:'Téléphone patient',
+        receiptLblDateTime:'Date et heure',
+        receiptLblPlace:'Établissement / Médecin',
+        receiptLblSpec:'Spécialité',
+        receiptLblAddr:'Adresse',
+        receiptLblProPhone:'Téléphone pro',
+        receiptFooter:'Merci de vous présenter à l’heure indiquée afin d’éviter l’attente.',
         privacyTitle:'🛡️ Politique de confidentialité (Loi 18-07)',
         privacyHtml:`
           <h4>1. Cadre légal (Loi algérienne 18-07 & Google Play)</h4>
@@ -1461,6 +1509,19 @@
         sub:'Your health directory & appointment booking in Algeria', proBtn:'🩺 Pro Portal', userAccBtn:'My Account', myAppts:'📋 My Appts',
         medFab:'My Meds', privacyTop:'Privacy',
         adPlaceholderSub:'Advertising space for clinics, hospitals, and pharmacies',
+        receiptBrand:'SEHATI.dz | صحتي',
+        receiptSub:'Official Medical Appointment Receipt',
+        receiptRankBanner:'Queue Rank: #{rank}',
+        receiptTimeBanner:'Scheduled Time: {time}',
+        receiptLblRank:'Rank',
+        receiptLblName:'Full Name',
+        receiptLblPhone:'Patient Phone',
+        receiptLblDateTime:'Date & Time',
+        receiptLblPlace:'Facility / Doctor',
+        receiptLblSpec:'Specialty',
+        receiptLblAddr:'Address',
+        receiptLblProPhone:'Facility Phone',
+        receiptFooter:'Please arrive at the scheduled time above to avoid waiting.',
         privacyTitle:'🛡️ Privacy Policy & Data Protection (Law 18-07)',
         privacyHtml:`
           <h4>1. Legal Framework (Algerian Law 18-07 & Google Play)</h4>
@@ -1661,6 +1722,7 @@
     ];
 
     function getLocalizedField(item, prefix) {
+      if (!item) return '';
       if (lang === 'en') return item[`${prefix}_en`] || item[`${prefix}_fr`] || item[`${prefix}_ar`] || '';
       if (lang === 'fr') return item[`${prefix}_fr`] || item[`${prefix}_ar`] || item[`${prefix}_en`] || '';
       return item[`${prefix}_ar`] || item[`${prefix}_fr`] || item[`${prefix}_en`] || '';
@@ -1973,55 +2035,117 @@
     function closeModal(id) { document.getElementById(id).classList.remove('open'); }
     function openSupportModal() { document.getElementById('supportModal').classList.add('open'); }
 
-    function drawStethoscopeMotif(ctx, x, y, scale = 1, angle = 0) {
+    /* رسوم جميع التخصصات الطبية على خلفية الوصل */
+    function drawSpecialtyMotif(ctx, type, x, y, scale = 1, angle = 0) {
       ctx.save();
       ctx.translate(x, y);
       ctx.rotate(angle);
       ctx.scale(scale, scale);
       ctx.strokeStyle = '#0f766e';
       ctx.fillStyle = '#0f766e';
-      ctx.lineWidth = 4.5;
+      ctx.lineWidth = 4;
       ctx.lineCap = 'round';
       ctx.lineJoin = 'round';
 
-      ctx.beginPath();
-      ctx.moveTo(-26, -34);
-      ctx.lineTo(-26, -8);
-      ctx.arc(0, -8, 26, Math.PI, 0, true);
-      ctx.lineTo(26, -34);
-      ctx.stroke();
-
-      ctx.beginPath();
-      ctx.arc(-26, -37, 4, 0, Math.PI * 2);
-      ctx.arc(26, -37, 4, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.beginPath();
-      ctx.moveTo(0, 18);
-      ctx.lineTo(0, 36);
-      ctx.bezierCurveTo(0, 52, 34, 52, 34, 32);
-      ctx.bezierCurveTo(34, 18, 18, 16, 18, 28);
-      ctx.stroke();
-
-      ctx.beginPath();
-      ctx.arc(18, 33, 8, 0, Math.PI * 2);
-      ctx.stroke();
+      if (type === 'stethoscope') {
+        ctx.beginPath();
+        ctx.moveTo(-24, -30);
+        ctx.lineTo(-24, -8);
+        ctx.arc(0, -8, 24, Math.PI, 0, true);
+        ctx.lineTo(24, -30);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(0, 16);
+        ctx.lineTo(0, 34);
+        ctx.bezierCurveTo(0, 48, 30, 48, 30, 30);
+        ctx.bezierCurveTo(30, 18, 16, 16, 16, 26);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(16, 31, 7, 0, Math.PI * 2);
+        ctx.stroke();
+      } else if (type === 'tooth') {
+        ctx.beginPath();
+        ctx.moveTo(-18, -22);
+        ctx.bezierCurveTo(-28, -22, -30, -2, -20, 18);
+        ctx.lineTo(-13, 36);
+        ctx.lineTo(-5, 16);
+        ctx.lineTo(5, 16);
+        ctx.lineTo(13, 36);
+        ctx.lineTo(20, 18);
+        ctx.bezierCurveTo(30, -2, 28, -22, 18, -22);
+        ctx.closePath();
+        ctx.stroke();
+      } else if (type === 'flask') {
+        ctx.beginPath();
+        ctx.moveTo(-9, -28);
+        ctx.lineTo(9, -28);
+        ctx.moveTo(-6, -28);
+        ctx.lineTo(-6, -8);
+        ctx.lineTo(-26, 26);
+        ctx.quadraticCurveTo(-28, 32, -20, 32);
+        ctx.lineTo(20, 32);
+        ctx.quadraticCurveTo(28, 32, 26, 26);
+        ctx.lineTo(6, -8);
+        ctx.lineTo(6, -28);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(-16, 14);
+        ctx.lineTo(16, 14);
+        ctx.stroke();
+      } else if (type === 'capsule') {
+        ctx.save();
+        ctx.rotate(-0.6);
+        ctx.beginPath();
+        ctx.roundRect(-28, -12, 56, 24, 12);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(0, -12);
+        ctx.lineTo(0, 12);
+        ctx.stroke();
+        ctx.restore();
+      } else if (type === 'hospital') {
+        ctx.strokeRect(-22, -22, 44, 44);
+        ctx.beginPath();
+        ctx.moveTo(0, -11);
+        ctx.lineTo(0, 11);
+        ctx.moveTo(-11, 0);
+        ctx.lineTo(11, 0);
+        ctx.stroke();
+      } else if (type === 'xray') {
+        ctx.beginPath();
+        ctx.arc(0, 0, 24, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(0, 0, 6, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.moveTo(0, -24);
+        ctx.lineTo(0, -10);
+        ctx.moveTo(-21, 12);
+        ctx.lineTo(-9, 5);
+        ctx.moveTo(21, 12);
+        ctx.lineTo(9, 5);
+        ctx.stroke();
+      }
 
       ctx.restore();
     }
 
-    function drawStethoscopeBackgroundOnReceipt(ctx, width, height) {
+    function drawSpecialtiesBackgroundOnReceipt(ctx, width, height) {
       ctx.save();
-      ctx.globalAlpha = 0.08;
-      const positions = [
-        { x: 145, y: 450, s: 1.05, a: -0.22 },
-        { x: 380, y: 475, s: 1.15, a: 0.16 },
-        { x: 615, y: 450, s: 1.05, a: -0.18 },
-        { x: 155, y: 675, s: 1.1, a: 0.2 },
-        { x: 380, y: 700, s: 1.2, a: -0.14 },
-        { x: 605, y: 675, s: 1.1, a: 0.22 }
+      ctx.globalAlpha = 0.085;
+      const icons = [
+        { t: 'stethoscope', x: 135, y: 420, s: 1.0, a: -0.2 },
+        { t: 'tooth',       x: 380, y: 430, s: 1.0, a: 0.14 },
+        { t: 'flask',       x: 625, y: 420, s: 1.0, a: -0.16 },
+        { t: 'capsule',     x: 145, y: 615, s: 1.0, a: 0.18 },
+        { t: 'hospital',    x: 380, y: 625, s: 1.05, a: -0.1 },
+        { t: 'xray',        x: 615, y: 615, s: 1.0, a: 0.2 },
+        { t: 'flask',       x: 150, y: 795, s: 0.95, a: -0.15 },
+        { t: 'stethoscope', x: 380, y: 805, s: 1.0, a: 0.15 },
+        { t: 'tooth',       x: 610, y: 795, s: 0.95, a: -0.2 }
       ];
-      positions.forEach(p => drawStethoscopeMotif(ctx, p.x, p.y, p.s, p.a));
+      icons.forEach(ic => drawSpecialtyMotif(ctx, ic.t, ic.x, ic.y, ic.s, ic.a));
       ctx.restore();
     }
 
@@ -2036,6 +2160,7 @@
       const proAddr = getLocalizedField(place, 'ad') || '-';
       const proPhone = place.ph || '-';
       const timeDetails = appt.assignedTime || appt.exactTime || appt.period || '-';
+      const isRtl = lang === 'ar';
 
       const canvas = document.createElement('canvas');
       canvas.width = 760;
@@ -2045,7 +2170,7 @@
       ctx.fillStyle = '#ffffff';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-      drawStethoscopeBackgroundOnReceipt(ctx, canvas.width, canvas.height);
+      drawSpecialtiesBackgroundOnReceipt(ctx, canvas.width, canvas.height);
 
       const grad = ctx.createLinearGradient(0, 0, canvas.width, 160);
       grad.addColorStop(0, '#0f766e');
@@ -2056,37 +2181,37 @@
       ctx.fillStyle = '#ffffff';
       ctx.textAlign = 'center';
       ctx.font = 'bold 34px Tajawal, sans-serif';
-      ctx.fillText('صحتي | SEHATI.dz', canvas.width / 2, 66);
+      ctx.fillText(tr('receiptBrand'), canvas.width / 2, 66);
       ctx.font = 'bold 22px Tajawal, sans-serif';
-      ctx.fillText('وصل تأكيد حجز موعد طبي', canvas.width / 2, 114);
+      ctx.fillText(tr('receiptSub'), canvas.width / 2, 114);
 
       ctx.strokeStyle = '#0f766e';
       ctx.lineWidth = 3;
       ctx.strokeRect(32, 180, canvas.width - 64, 740);
 
-      ctx.fillStyle = 'rgba(240, 253, 249, 0.9)';
+      ctx.fillStyle = 'rgba(240, 253, 249, 0.92)';
       ctx.fillRect(52, 200, canvas.width - 104, 134);
       ctx.strokeStyle = '#0f766e';
       ctx.lineWidth = 2;
       ctx.strokeRect(52, 200, canvas.width - 104, 134);
 
       ctx.fillStyle = '#0f766e';
-      ctx.font = '900 38px Tajawal, sans-serif';
-      ctx.fillText(`رقم الترتيب: #${rank}`, canvas.width / 2, 256);
+      ctx.font = '900 36px Tajawal, sans-serif';
+      ctx.fillText(tr('receiptRankBanner', { rank }), canvas.width / 2, 256);
 
       ctx.fillStyle = '#0284c7';
       ctx.font = 'bold 22px Tajawal, sans-serif';
-      ctx.fillText(`الساعة المحددة: ${timeDetails}`, canvas.width / 2, 308);
+      ctx.fillText(tr('receiptTimeBanner', { time: timeDetails }), canvas.width / 2, 308);
 
       const rows = [
-        { label: 'رقم الترتيب:', val: `#${rank}` },
-        { label: 'الاسم واللقب:', val: appt.patientName || '-' },
-        { label: 'رقم هاتف المريض:', val: appt.patientPhone || '-' },
-        { label: 'التاريخ والساعة:', val: `${appt.date || '-'} • ${timeDetails}` },
-        { label: 'المرفق / الطبيب:', val: proName },
-        { label: 'التخصص:', val: proSpec },
-        { label: 'العنوان:', val: proAddr },
-        { label: 'هاتف المرفق:', val: proPhone }
+        { label: tr('receiptLblRank'), val: `#${rank}` },
+        { label: tr('receiptLblName'), val: appt.patientName || '-' },
+        { label: tr('receiptLblPhone'), val: appt.patientPhone || '-' },
+        { label: tr('receiptLblDateTime'), val: `${appt.date || '-'} • ${timeDetails}` },
+        { label: tr('receiptLblPlace'), val: proName },
+        { label: tr('receiptLblSpec'), val: proSpec },
+        { label: tr('receiptLblAddr'), val: proAddr },
+        { label: tr('receiptLblProPhone'), val: proPhone }
       ];
 
       let y = 382;
@@ -2099,26 +2224,27 @@
           ctx.lineTo(canvas.width - 56, y - 34);
           ctx.stroke();
         }
-        ctx.textAlign = 'right';
-        ctx.fillStyle = '#475569';
-        ctx.font = 'bold 20px Tajawal, sans-serif';
-        ctx.fillText(r.label, canvas.width - 64, y);
-
-        ctx.textAlign = 'left';
+        const valText = String(r.val).length > 36 ? String(r.val).slice(0, 36) + '...' : String(r.val);
         ctx.fillStyle = idx === 0 ? '#0f766e' : '#0f172a';
-        ctx.font = idx === 0 ? '900 28px Tajawal, sans-serif' : 'bold 20px Tajawal, sans-serif';
-        const valText = String(r.val).length > 38 ? String(r.val).slice(0, 38) + '...' : String(r.val);
-        ctx.fillText(valText, 64, y);
+        ctx.font = idx === 0 ? '900 24px Tajawal, sans-serif' : 'bold 21px Tajawal, sans-serif';
+
+        if (isRtl) {
+          ctx.textAlign = 'right';
+          ctx.fillText(`${r.label}: ${valText}`, canvas.width - 64, y);
+        } else {
+          ctx.textAlign = 'left';
+          ctx.fillText(`${r.label}: ${valText}`, 64, y);
+        }
         y += 64;
       });
 
       ctx.textAlign = 'center';
       ctx.fillStyle = '#64748b';
       ctx.font = '17px Tajawal, sans-serif';
-      ctx.fillText('يرجى الحضور في الوقت المحدد أعلاه لتفادي الإنتظار في القاعة.', canvas.width / 2, 896);
+      ctx.fillText(tr('receiptFooter'), canvas.width / 2, 896);
 
       const link = document.createElement('a');
-      link.download = `SEHATI-RDV-${rank}-${appt.date || 'receipt'}.png`;
+      link.download = `SEHATI-RDV-${rank}-${lang}-${appt.date || 'receipt'}.png`;
       link.href = canvas.toDataURL('image/png');
       document.body.appendChild(link);
       link.click();
@@ -2951,7 +3077,7 @@
         editStatusEl.innerHTML = `<span>${tr('locCaptured')}: <b>${cleanLat}, ${cleanLng}</b></span> <a href="${mapUrl}" target="_blank" style="color:var(--blue);text-decoration:none;">🗺️</a>`;
       }
 
-      const prof = currentProProfile || localProSession;
+      const prof = resolveActiveProProfile();
       if (!prof) return;
 
       prof.lat = cleanLat;
@@ -3036,8 +3162,10 @@
       markProBookingsAsChecked();
       window.updateHeaderProBadge();
       document.getElementById('proModal').classList.add('open');
-      if (window.currentProUser || localProSession) showProDashboard();
-      else {
+      const activePro = resolveActiveProProfile();
+      if (activePro) {
+        showProDashboard();
+      } else {
         document.getElementById('proAuthView').style.display = 'block';
         document.getElementById('proDashboardView').style.display = 'none';
       }
@@ -3124,7 +3252,11 @@
 
     window.loadProDashboard = async function(uid) {
       const found = window.placesData.find(p => p.id === uid || p.ownerUid === uid);
-      if (found) { currentProProfile = found; localProSession = found; }
+      if (found) {
+        currentProProfile = found;
+        localProSession = found;
+        localStorage.setItem('sehati_pro_session', JSON.stringify(found));
+      }
       window.updateHeaderAlertBadges();
       window.updateHeaderProBadge();
     };
@@ -3191,10 +3323,15 @@
     }
 
     async function showProDashboard() {
+      const prof = resolveActiveProProfile();
+      if (!prof) {
+        document.getElementById('proAuthView').style.display = 'block';
+        document.getElementById('proDashboardView').style.display = 'none';
+        return;
+      }
+
       document.getElementById('proAuthView').style.display = 'none';
       document.getElementById('proDashboardView').style.display = 'block';
-      const prof = currentProProfile || localProSession;
-      if (!prof) return;
 
       const sub = getSubscriptionInfo(prof);
       const typeIcons = { d:'👨‍⚕️', p:'💊', c:'🏥', l:'🔬', g:'🦷', r:'🩻', h:'🏨' };
@@ -3204,14 +3341,17 @@
       const proTagHtml = isAdminActivatedPro(prof) ? `<span class="pro-gold-badge card-inline">Pro</span>` : '';
       const hasCoords = typeof prof.lat === 'number' && typeof prof.lng === 'number';
       const locText = hasCoords ? `${prof.lat}, ${prof.lng}` : tr('locNotSet');
+      const dispName = getLocalizedField(prof, 'nm') || prof.nm_ar || prof.email || '-';
+      const dispSpec = getLocalizedField(prof, 'sp') || prof.sp_ar || '-';
+      const dispAddr = getLocalizedField(prof, 'ad') || prof.ad_ar || '-';
 
       document.getElementById('proHeroBanner').innerHTML = `
         <div class="pro-hero-top">
           <div class="pro-avatar-circle">${proIcon}</div>
           <div class="pro-hero-meta">
-            <div class="pro-hero-name"><span>${getLocalizedField(prof, 'nm')}</span> ${verBadge} ${proTagHtml}</div>
-            <div class="pro-hero-spec">${getLocalizedField(prof, 'sp')}</div>
-            <div class="pro-hero-loc">📍 ${getLocalizedField(prof, 'ad')} • ${locText}</div>
+            <div class="pro-hero-name"><span>${dispName}</span> ${verBadge} ${proTagHtml}</div>
+            <div class="pro-hero-spec">${dispSpec}</div>
+            <div class="pro-hero-loc">📍 ${dispAddr} • ${locText}</div>
           </div>
         </div>
       `;
@@ -3244,10 +3384,10 @@
       }
 
       document.getElementById('pendingWarningBox').style.display = sub.isActive ? 'none' : 'block';
-      document.getElementById('editName').value = getLocalizedField(prof, 'nm');
-      document.getElementById('editSpec').value = getLocalizedField(prof, 'sp');
+      document.getElementById('editName').value = dispName === '-' ? '' : dispName;
+      document.getElementById('editSpec').value = dispSpec === '-' ? '' : dispSpec;
       document.getElementById('editServices').value = getLocalizedField(prof, 'srv');
-      document.getElementById('editAddr').value = getLocalizedField(prof, 'ad');
+      document.getElementById('editAddr').value = dispAddr === '-' ? '' : dispAddr;
       document.getElementById('editHours').value = getLocalizedField(prof, 'hr');
       document.getElementById('editPhone').value = prof.ph || '';
 
@@ -3342,7 +3482,7 @@
     }
 
     async function saveProProfile() {
-      const prof = currentProProfile || localProSession;
+      const prof = resolveActiveProProfile();
       if (!prof) return;
       const nm = document.getElementById('editName').value.trim(),
             sp = document.getElementById('editSpec').value.trim(),
@@ -3760,7 +3900,7 @@
       }).join('');
     };
 
-    /* نظام الإعلانات عبر Firestore والروابط المباشرة / الصور المصغرة (بدون Storage) */
+    /* نظام الإعلانات عبر Firestore والروابط المباشرة / الصور المصغرة */
     (function() {
       const adBox = document.getElementById("mainAdBox");
       const emptyPlaceholder = document.getElementById("adEmptyPlaceholder");
@@ -3806,10 +3946,10 @@
               ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
               resolve(canvas.toDataURL("image/jpeg", 0.72));
             };
-            img.onerror = reject;
+            img.onerror = () => reject(new Error("تعذّر قراءة ملف الصورة"));
             img.src = String(reader.result || "");
           };
-          reader.onerror = reject;
+          reader.onerror = () => reject(new Error("تعذّر فتح الملف"));
           reader.readAsDataURL(file);
         });
       }
@@ -4030,7 +4170,7 @@
               await saveAll(filteredAds, secI.value || dur);
               stE.textContent = "✅ تم تأكيد الحذف بنجاح";
             } catch (e) {
-              stE.textContent = "❌ " + e.message;
+              stE.textContent = "❌ " + (e?.message || "تعذّر الحذف");
             } finally {
               isBusy = false;
               lstE.querySelectorAll("button[data-del], button[data-edit]").forEach(btn => { btn.disabled = false; });
@@ -4055,6 +4195,9 @@
 
           const f = filI.files && filI.files[0];
           if (f) {
+            if ((f.type || "").startsWith("video/") || isVideoFile(f.name)) {
+              throw new Error("ضع رابط فيديو مباشر (https://...mp4) في حقل الرابط بدلاً من رفع ملف فيديو محلي");
+            }
             mediaUrl = await compressImageFileToDataUrl(f);
             mediaType = "image";
           }
@@ -4086,7 +4229,7 @@
           resetAdForm();
           stE.textContent = "✅ تم حفظ ونشر الإعلان بنجاح";
         } catch (e) {
-          stE.textContent = "❌ " + e.message;
+          stE.textContent = "❌ " + (e?.message || "حدث خطأ أثناء الحفظ");
         } finally {
           isBusy = false;
           addB.disabled = false;
