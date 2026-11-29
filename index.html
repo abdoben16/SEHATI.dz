@@ -56,9 +56,7 @@
       background-size:96px 96px;
       background-attachment:fixed;
     }
-    body.dark{
-      background-image:none;
-    }
+    body.dark{background-image:none}
 
     .hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#0f766e 0%,#0d9488 55%,#0284c7 100%);color:#fff;padding:14px 14px 25px;border-radius:0 0 24px 24px;box-shadow:var(--shadow)}
     .hero::before{
@@ -79,19 +77,10 @@
 
     .logo-slot{display:inline-flex;align-items:center;gap:7px;flex-shrink:0}
     .logo{
-      width:74px;
-      height:74px;
-      margin-inline-end:6px;
-      border-radius:19px;
-      background:rgba(255,255,255,.18);
-      display:grid;
-      place-items:center;
-      backdrop-filter:blur(6px);
-      box-shadow:0 5px 15px rgba(0,0,0,.15);
-      flex-shrink:0;
-      cursor:pointer;
-      border:1px solid rgba(255,255,255,.28);
-      position:relative;
+      width:74px;height:74px;margin-inline-end:6px;border-radius:19px;
+      background:rgba(255,255,255,.18);display:grid;place-items:center;
+      backdrop-filter:blur(6px);box-shadow:0 5px 15px rgba(0,0,0,.15);
+      flex-shrink:0;cursor:pointer;border:1px solid rgba(255,255,255,.28);position:relative;
       transition:transform .2s,box-shadow .2s
     }
     .logo svg{width:52px;height:52px;stroke:#fff;fill:none;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
@@ -99,32 +88,16 @@
     @keyframes draw{to{stroke-dashoffset:0}}
 
     .pro-gold-badge{
-      display:none;
-      align-items:center;
-      justify-content:center;
+      display:none;align-items:center;justify-content:center;
       background:linear-gradient(125deg,#fef08a 0%,#facc15 28%,#ffffff 50%,#eab308 74%,#fef9c3 100%);
-      background-size:220% 220%;
-      animation:goldShineMove 2.8s ease infinite;
-      color:#1a1400;
-      font-size:.76rem;
-      font-weight:900;
-      padding:2px 9px;
-      border-radius:999px;
-      border:1px solid #fef9c3;
-      box-shadow:0 2px 10px rgba(250,204,21,.55);
-      letter-spacing:.3px;
-      user-select:none;
-      vertical-align:middle;
-      line-height:1.25;
-      transform:translateY(-2.5px);
+      background-size:220% 220%;animation:goldShineMove 2.8s ease infinite;
+      color:#1a1400;font-size:.76rem;font-weight:900;padding:2px 9px;border-radius:999px;
+      border:1px solid #fef9c3;box-shadow:0 2px 10px rgba(250,204,21,.55);
+      letter-spacing:.3px;user-select:none;vertical-align:middle;line-height:1.25;transform:translateY(-2.5px);
     }
     .pro-gold-badge.visible{display:inline-flex}
     .pro-gold-badge.card-inline{display:inline-flex;font-size:.72rem;padding:2px 9px;transform:translateY(-2.5px)}
-    @keyframes goldShineMove{
-      0%{background-position:0% 50%}
-      50%{background-position:100% 50%}
-      100%{background-position:0% 50%}
-    }
+    @keyframes goldShineMove{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
 
     .bottom-ecg-wave{position:absolute;bottom:2px;left:0;width:100%;height:20px;pointer-events:none;z-index:1;opacity:.75}
     .bottom-ecg-wave svg{width:100%;height:100%;fill:none;stroke:#ffffff;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
@@ -143,35 +116,17 @@
     .user-acc-btn{background:rgba(255,255,255,.22);color:#fff;backdrop-filter:blur(4px)}
 
     .red-count-badge{
-      display:inline-flex;
-      align-items:center;
-      justify-content:center;
-      min-width:19px;
-      height:19px;
-      padding:0 5px;
-      border-radius:999px;
-      background:#dc2626;
-      color:#ffffff;
-      font-size:.72rem;
-      font-weight:900;
-      line-height:1;
-      box-shadow:0 2px 6px rgba(220,38,38,.45);
-      border:1.5px solid #ffffff;
+      display:inline-flex;align-items:center;justify-content:center;
+      min-width:19px;height:19px;padding:0 5px;border-radius:999px;
+      background:#dc2626;color:#ffffff;font-size:.72rem;font-weight:900;line-height:1;
+      box-shadow:0 2px 6px rgba(220,38,38,.45);border:1.5px solid #ffffff;
     }
 
     .queue-badge-lg{
-      display:inline-flex;
-      align-items:center;
-      justify-content:center;
-      background:linear-gradient(135deg,#0f766e,#0284c7);
-      color:#ffffff;
-      border:2px solid #fef08a;
-      padding:4px 12px;
-      border-radius:11px;
-      font-size:.98rem;
-      font-weight:900;
-      letter-spacing:.3px;
-      box-shadow:0 3px 10px rgba(15,118,110,.25);
+      display:inline-flex;align-items:center;justify-content:center;
+      background:linear-gradient(135deg,#0f766e,#0284c7);color:#ffffff;
+      border:2px solid #fef08a;padding:4px 12px;border-radius:11px;
+      font-size:.98rem;font-weight:900;letter-spacing:.3px;box-shadow:0 3px 10px rgba(15,118,110,.25);
     }
 
     .search-wrap input{width:100%;padding:10px 13px;border-radius:13px;border:none;outline:none;font-size:.94rem;background:#fff;color:#0f172a;box-shadow:0 3px 10px rgba(0,0,0,.08)}
@@ -195,63 +150,22 @@
     .ads-title{font-size:.92rem;font-weight:800;color:#fff;margin-bottom:2px;line-height:1.25;text-shadow:0 1px 4px rgba(0,0,0,.95)}
     .ads-body{font-size:.8rem;font-weight:600;color:#f8fafc;line-height:1.3;text-shadow:0 1px 4px rgba(0,0,0,.95)}
 
-    /* شريط الإعلانات الذهبي المصفرّ الصافي بحركة دائرية مستمرة دون انقطاع */
     .gold-ticker-bar{
-      display:block;
-      width:100%;
-      margin:4px 0 10px;
+      display:block;width:100%;margin:4px 0 10px;
       background:linear-gradient(90deg,#facc15 0%,#fde047 25%,#fef08a 50%,#fde047 75%,#facc15 100%);
-      color:#1f1600;
-      border-top:2px solid #fef9c3;
-      border-bottom:2px solid #eab308;
-      overflow:hidden;
-      white-space:nowrap;
-      padding:7px 0;
-      box-shadow:0 3px 14px rgba(250,204,21,.45);
-      direction:ltr;
+      color:#1f1600;border-top:2px solid #fef9c3;border-bottom:2px solid #eab308;
+      overflow:hidden;white-space:nowrap;padding:7px 0;box-shadow:0 3px 14px rgba(250,204,21,.45);direction:ltr;
     }
-    .gold-ticker-marquee{
-      display:flex;
-      width:max-content;
-      will-change:transform;
-    }
-    .gold-ticker-track{
-      display:inline-flex;
-      align-items:center;
-      font-size:.86rem;
-      font-weight:900;
-      padding-inline:28px;
-      white-space:nowrap;
-    }
-    html[dir="rtl"] .gold-ticker-marquee{
-      animation:marqueeContinuousRtl 22s linear infinite;
-    }
-    html[dir="ltr"] .gold-ticker-marquee{
-      animation:marqueeContinuousLtr 22s linear infinite;
-    }
-    html[dir="rtl"] .gold-ticker-track{
-      direction:rtl;
-    }
-    html[dir="ltr"] .gold-ticker-track{
-      direction:ltr;
-    }
-    @keyframes marqueeContinuousRtl{
-      0%{transform:translate3d(-50%,0,0)}
-      100%{transform:translate3d(0%,0,0)}
-    }
-    @keyframes marqueeContinuousLtr{
-      0%{transform:translate3d(0%,0,0)}
-      100%{transform:translate3d(-50%,0,0)}
-    }
+    .gold-ticker-marquee{display:flex;width:max-content;will-change:transform}
+    .gold-ticker-track{display:inline-flex;align-items:center;font-size:.86rem;font-weight:900;padding-inline:28px;white-space:nowrap}
+    html[dir="rtl"] .gold-ticker-marquee{animation:marqueeContinuousRtl 22s linear infinite}
+    html[dir="ltr"] .gold-ticker-marquee{animation:marqueeContinuousLtr 22s linear infinite}
+    html[dir="rtl"] .gold-ticker-track{direction:rtl}
+    html[dir="ltr"] .gold-ticker-track{direction:ltr}
+    @keyframes marqueeContinuousRtl{0%{transform:translate3d(-50%,0,0)}100%{transform:translate3d(0%,0,0)}}
+    @keyframes marqueeContinuousLtr{0%{transform:translate3d(0%,0,0)}100%{transform:translate3d(-50%,0,0)}}
 
-    #sehatiAdSys_liveBox,
-    #sehatiAllInOne_box,
-    #sehatiQuickBox,
-    #adCounterBadge,
-    #sehatiQuickTrig,
-    .promo-tag,
-    .ads-cta,
-    .badge-feat {display:none !important}
+    #sehatiAdSys_liveBox,#sehatiAllInOne_box,#sehatiQuickBox,#adCounterBadge,#sehatiQuickTrig,.promo-tag,.ads-cta,.badge-feat{display:none !important}
 
     .bottom-cats-bar{position:fixed;bottom:0;left:0;right:0;background:linear-gradient(135deg,#0f766e 0%,#0d9488 100%);border-top:1px solid rgba(255,255,255,.22);display:flex;gap:7px;overflow-x:auto;padding:9px 12px 12px;z-index:140;box-shadow:0 -4px 18px rgba(15,118,110,.32);scrollbar-width:none}
     .bottom-cats-bar::-webkit-scrollbar{display:none}
@@ -261,13 +175,10 @@
     .cat-pill .cat-motif{position:absolute;inset-inline-end:4px;bottom:-3px;width:24px;height:24px;color:#0f766e;opacity:.12;pointer-events:none;transition:opacity .25s,transform .25s}
     .cat-pill .cat-ico{width:15px;height:15px;color:#0f766e;flex-shrink:0;opacity:1}
     .cat-pill.active{background:#f0fdf9;color:#065f46;border-color:#facc15;font-weight:800;box-shadow:0 3px 10px rgba(0,0,0,.18)}
-    .cat-pill.active .cat-ico{color:#0f766e}
-    .cat-pill.active .cat-motif{opacity:.18;transform:scale(1.1)}
 
     .list{padding:0 15px;display:flex;flex-direction:column;gap:12px}
     .item-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:15px;box-shadow:var(--shadow);position:relative}
     .item-card.featured{border:2px solid #eab308;box-shadow:0 6px 18px rgba(234,179,8,.18)}
-
     .item-title{font-size:1.1rem;font-weight:800;margin-bottom:2px;display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap}
 
     .fb-verify-badge{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;transform:translateY(-2.5px);flex-shrink:0;vertical-align:middle}
@@ -288,14 +199,11 @@
     body.dark .act-fav{background:#163832}
     .act-fav.saved{color:#ef4444;border-color:#ef4444}
 
-    .support-fab{position:fixed;bottom:68px;left:16px;background:linear-gradient(135deg,#0f766e,#0284c7);color:#fff;border:none;border-radius:50px;padding:10px 15px;font-size:.86rem;font-weight:800;display:flex;align-items:center;gap:6px;box-shadow:0 6px 20px rgba(15,118,110,.45);cursor:pointer;z-index:150}
+    .support-fab{position:fixed;bottom:68px;left:16px;background:linear-gradient(135deg,#0f766e,#16a34a);color:#fff;border:none;border-radius:50px;padding:10px 15px;font-size:.86rem;font-weight:800;display:flex;align-items:center;gap:6px;box-shadow:0 6px 20px rgba(15,118,110,.45);cursor:pointer;z-index:150}
     .med-fab{position:fixed;bottom:68px;right:16px;background:linear-gradient(135deg,#0f766e,#0284c7);color:#fff;border:none;border-radius:50px;padding:10px 15px;font-size:.86rem;font-weight:800;display:flex;align-items:center;gap:6px;box-shadow:0 6px 20px rgba(15,118,110,.45);cursor:pointer;z-index:150;animation:medMatchPulse 1.8s ease-in-out infinite}
     html[dir="ltr"] .support-fab{left:auto;right:16px}
     html[dir="ltr"] .med-fab{right:auto;left:16px}
-    @keyframes medMatchPulse{
-      0%,100%{transform:scale(1);box-shadow:0 6px 20px rgba(15,118,110,.45)}
-      50%{transform:scale(1.06);box-shadow:0 8px 25px rgba(2,132,199,.72)}
-    }
+    @keyframes medMatchPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
 
     .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:200;align-items:center;justify-content:center;padding:16px;overflow-y:auto}
     .modal.open{display:flex}
@@ -312,37 +220,117 @@
     .btn-danger{width:100%;padding:10px;border-radius:11px;border:none;background:var(--danger);color:#fff;font-weight:700;font-size:.9rem;cursor:pointer;margin-top:8px}
     .btn-secondary{width:100%;padding:10px;border-radius:11px;border:1px solid var(--border);background:transparent;color:var(--text);font-weight:700;font-size:.92rem;cursor:pointer;margin-top:8px}
 
-    .time-conflict-box{
-      display:none;
-      background:rgba(220,38,38,.1);
-      border:1.5px solid #dc2626;
-      border-radius:12px;
-      padding:10px 12px;
-      margin-bottom:11px;
-      font-size:.84rem;
-      line-height:1.55;
-      color:var(--text);
-    }
-    .available-slots-wrap{
+    /* عدّاد عكسي وتنبيه قرب الموعد */
+    .appt-countdown-box{
+      margin-top:7px;
+      padding:7px 10px;
+      border-radius:10px;
+      background:linear-gradient(135deg,rgba(2,132,199,.12),rgba(15,118,110,.12));
+      border:1px solid var(--blue);
       display:flex;
-      flex-wrap:wrap;
+      align-items:center;
+      justify-content:space-between;
       gap:6px;
-      margin-top:8px;
+      flex-wrap:wrap;
+      font-size:.82rem;
+      font-weight:800;
+      color:var(--blue);
     }
-    .slot-chip-btn{
-      border:1px solid var(--primary);
-      background:#ffffff;
-      color:var(--primary);
+    .appt-countdown-box.imminent{
+      background:rgba(234,179,8,.18);
+      border-color:#ca8a04;
+      color:#b45309;
+    }
+
+    /* واجهة المستخدم المطورة والرقم التسلسلي */
+    .user-hero-card{
+      background:linear-gradient(135deg,#0f766e 0%,#0d9488 58%,#0284c7 100%);
+      color:#fff;
+      border-radius:16px;
+      padding:14px;
+      margin-bottom:12px;
+      box-shadow:0 6px 16px rgba(15,118,110,.22);
+    }
+    .user-hero-top{display:flex;align-items:center;gap:11px}
+    .user-avatar-badge{
+      width:48px;height:48px;border-radius:14px;
+      background:rgba(255,255,255,.22);display:grid;place-items:center;
+      font-size:1.45rem;border:1px solid rgba(255,255,255,.35);flex-shrink:0;
+    }
+    .serial-vault-box{
+      background:rgba(234,179,8,.15);
+      border:1.5px solid #eab308;
+      border-radius:13px;
+      padding:10px 12px;
+      margin-bottom:12px;
+    }
+    .serial-code-row{
+      display:flex;align-items:center;justify-content:space-between;gap:8px;
+      background:#ffffff;border:1px dashed #ca8a04;border-radius:9px;
+      padding:7px 10px;margin:6px 0;
+    }
+    body.dark .serial-code-row{background:#0b221e}
+    .serial-code-val{font-family:monospace;font-size:1.05rem;font-weight:900;letter-spacing:1.2px;color:var(--primary)}
+    .btn-copy-serial{
+      border:none;background:var(--primary);color:#fff;border-radius:8px;
+      padding:5px 10px;font-size:.78rem;font-weight:800;cursor:pointer;
+    }
+
+    /* بطاقات باقات الاشتراك للمهني */
+    .plans-grid{display:grid;grid-template-columns:1fr;gap:8px;margin-bottom:11px}
+    .plan-card{
+      border:1.5px solid var(--border);
+      background:rgba(255,255,255,.85);
+      border-radius:13px;
+      padding:10px 12px;
+      cursor:pointer;
+      transition:border-color .2s,transform .15s,box-shadow .2s;
+      position:relative;
+    }
+    body.dark .plan-card{background:rgba(15,118,110,.16)}
+    .plan-card.selected{
+      border-color:#eab308;
+      box-shadow:0 4px 14px rgba(234,179,8,.25);
+      background:linear-gradient(145deg,rgba(254,249,195,.55),rgba(240,253,249,.95));
+    }
+    body.dark .plan-card.selected{background:linear-gradient(145deg,rgba(133,77,14,.28),rgba(15,41,37,.95))}
+    .plan-card-head{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px}
+    .plan-title{font-size:.98rem;font-weight:900;display:inline-flex;align-items:center;gap:5px}
+    .plan-price{background:var(--primary);color:#fff;padding:2px 9px;border-radius:999px;font-size:.82rem;font-weight:900}
+    .plan-card.selected .plan-price{background:#ca8a04}
+    .plan-desc{font-size:.8rem;color:var(--muted);line-height:1.45}
+
+    /* محدد أوقات العمل الآلي */
+    .auto-hours-box{
+      background:rgba(255,255,255,.82);
+      border:1px solid var(--border);
+      border-radius:12px;
+      padding:10px;
+    }
+    body.dark .auto-hours-box{background:rgba(15,118,110,.14)}
+    .days-chips-row{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}
+    .day-chip{
+      border:1px solid var(--border);
+      background:#fff;
+      color:var(--text);
       border-radius:8px;
-      padding:4px 9px;
-      font-size:.8rem;
+      padding:4px 8px;
+      font-size:.76rem;
       font-weight:800;
       cursor:pointer;
     }
-    body.dark .slot-chip-btn{
-      background:#0b221e;
-      color:var(--primary-light);
+    body.dark .day-chip{background:#0b221e}
+    .day-chip.on{background:var(--primary);color:#fff;border-color:var(--primary)}
+    .hours-time-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:center}
+    .hours-preview-pill{margin-top:7px;font-size:.8rem;font-weight:800;color:var(--primary)}
+
+    .time-conflict-box{
+      display:none;background:rgba(220,38,38,.1);border:1.5px solid #dc2626;
+      border-radius:12px;padding:10px 12px;margin-bottom:11px;font-size:.84rem;line-height:1.55;color:var(--text);
     }
+    .available-slots-wrap{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+    .slot-chip-btn{border:1px solid var(--primary);background:#ffffff;color:var(--primary);border-radius:8px;padding:4px 9px;font-size:.8rem;font-weight:800;cursor:pointer}
+    body.dark .slot-chip-btn{background:#0b221e;color:var(--primary-light)}
 
     .pro-hero-banner{background:linear-gradient(135deg,#0f766e 0%,#0d9488 58%,#0284c7 100%);color:#fff;border-radius:16px;padding:15px;margin-bottom:12px;box-shadow:0 6px 16px rgba(15,118,110,.22);position:relative;overflow:hidden}
     .pro-hero-top{display:flex;align-items:center;gap:12px}
@@ -360,106 +348,30 @@
     .btn-loc-share{width:100%;padding:10px 12px;border-radius:10px;border:none;background:linear-gradient(135deg,#0284c7,#0f766e);color:#fff;font-weight:800;font-size:.88rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
     .loc-coords-badge{margin-top:7px;font-size:.8rem;font-weight:700;color:var(--primary);display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
 
-    .rank-reminder-box{
-      margin-top:7px;
-      padding:7px 10px;
-      border-radius:9px;
-      background:rgba(234,179,8,.14);
-      border:1px solid #eab308;
-      font-size:.8rem;
-      font-weight:700;
-      line-height:1.5;
-      color:var(--text);
-    }
-    .rank-logic-warn{
-      margin-top:6px;
-      padding:6px 9px;
-      border-radius:8px;
-      background:rgba(220,38,38,.12);
-      border:1px solid #dc2626;
-      color:#dc2626;
-      font-size:.78rem;
-      font-weight:800;
-      display:none;
-    }
+    .rank-reminder-box{margin-top:7px;padding:7px 10px;border-radius:9px;background:rgba(234,179,8,.14);border:1px solid #eab308;font-size:.8rem;font-weight:700;line-height:1.5;color:var(--text)}
+    .rank-logic-warn{margin-top:6px;padding:6px 9px;border-radius:8px;background:rgba(220,38,38,.12);border:1px solid #dc2626;color:#dc2626;font-size:.78rem;font-weight:800;display:none}
 
-    /* لوحة تحكم المدير المتطورة */
-    .adm-hero-header{
-      background:linear-gradient(135deg,#0f766e 0%,#0284c7 100%);
-      color:#fff;
-      border-radius:15px;
-      padding:13px 14px;
-      margin-bottom:11px;
-      box-shadow:0 5px 15px rgba(15,118,110,.25);
-    }
+    .adm-hero-header{background:linear-gradient(135deg,#0f766e 0%,#0284c7 100%);color:#fff;border-radius:15px;padding:13px 14px;margin-bottom:11px;box-shadow:0 5px 15px rgba(15,118,110,.25)}
     .adm-hero-header h4{font-size:1rem;font-weight:900;margin-bottom:2px}
     .adm-hero-header p{font-size:.78rem;opacity:.92}
-    .adm-stats-grid{
-      display:grid;
-      grid-template-columns:repeat(4,1fr);
-      gap:6px;
-      margin-bottom:12px;
-    }
-    .adm-stat-card{
-      background:rgba(255,255,255,.88);
-      border:1px solid var(--border);
-      border-radius:11px;
-      padding:8px 4px;
-      text-align:center;
-    }
+    .adm-stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}
+    .adm-stat-card{background:rgba(255,255,255,.88);border:1px solid var(--border);border-radius:11px;padding:8px 4px;text-align:center}
     body.dark .adm-stat-card{background:rgba(15,118,110,.2)}
     .adm-stat-card b{display:block;font-size:1.1rem;font-weight:900;color:var(--primary);line-height:1.15}
     .adm-stat-card span{font-size:.7rem;font-weight:700;color:var(--muted)}
-    .adm-filter-bar{
-      display:flex;
-      flex-direction:column;
-      gap:7px;
-      margin-bottom:10px;
-    }
-    .adm-search-inp{
-      width:100%;
-      padding:8px 11px;
-      border-radius:10px;
-      border:1px solid var(--border);
-      background:#fff;
-      color:var(--text);
-      font-size:.86rem;
-    }
+    .adm-filter-bar{display:flex;flex-direction:column;gap:7px;margin-bottom:10px}
+    .adm-search-inp{width:100%;padding:8px 11px;border-radius:10px;border:1px solid var(--border);background:#fff;color:var(--text);font-size:.86rem}
     body.dark .adm-search-inp{background:#0b221e}
-    .adm-filter-pills{
-      display:flex;
-      gap:5px;
-      flex-wrap:wrap;
-    }
-    .adm-filter-btn{
-      border:1px solid var(--border);
-      background:rgba(255,255,255,.8);
-      color:var(--text);
-      padding:4px 9px;
-      border-radius:8px;
-      font-size:.75rem;
-      font-weight:800;
-      cursor:pointer;
-    }
+    .adm-filter-pills{display:flex;gap:5px;flex-wrap:wrap}
+    .adm-filter-btn{border:1px solid var(--border);background:rgba(255,255,255,.8);color:var(--text);padding:4px 9px;border-radius:8px;font-size:.75rem;font-weight:800;cursor:pointer}
     body.dark .adm-filter-btn{background:#0b221e}
-    .adm-filter-btn.active{
-      background:var(--primary);
-      color:#fff;
-      border-color:var(--primary);
-    }
-    .adm-danger-zone{
-      margin-top:8px;
-      padding-top:7px;
-      border-top:1px dashed rgba(220,38,38,.35);
-      display:flex;
-      justify-content:flex-end;
-    }
+    .adm-filter-btn.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+    .adm-danger-zone{margin-top:8px;padding-top:7px;border-top:1px dashed rgba(220,38,38,.35);display:flex;justify-content:flex-end}
 
     .med-create-toggle-btn{width:100%;padding:11px 14px;border-radius:12px;border:1.5px dashed var(--primary);background:rgba(15,118,110,.1);color:var(--primary);font-weight:800;font-size:.94rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:12px}
     .med-form-drawer{display:none;background:rgba(255,255,255,.72);border:1px solid var(--border);border-radius:14px;padding:12px;margin-bottom:14px}
     body.dark .med-form-drawer{background:rgba(15,118,110,.14)}
     .med-form-drawer.open{display:block}
-
     .med-card-item{background:rgba(255,255,255,.84);border:1px solid var(--border);border-radius:13px;padding:12px;margin-bottom:10px;font-size:.9rem}
     body.dark .med-card-item{background:rgba(15,118,110,.15)}
     .med-card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px}
@@ -552,22 +464,10 @@
       <span id="totalCounter" style="color:var(--primary);"></span>
     </div>
     <div class="emerg-grid">
-      <a href="tel:14" class="emerg-card civil">
-        <span id="e1">الحماية المدنية</span>
-        <b>14</b>
-      </a>
-      <a href="tel:1548" class="emerg-card police">
-        <span id="e2">الشرطة</span>
-        <b>1548</b>
-      </a>
-      <a href="tel:1055" class="emerg-card gendarme">
-        <span id="e3">الدرك الوطني</span>
-        <b>1055</b>
-      </a>
-      <a href="tel:115" class="emerg-card ambulance">
-        <span id="e4">الإسعاف</span>
-        <b>115</b>
-      </a>
+      <a href="tel:14" class="emerg-card civil"><span id="e1">الحماية المدنية</span><b>14</b></a>
+      <a href="tel:1548" class="emerg-card police"><span id="e2">الشرطة</span><b>1548</b></a>
+      <a href="tel:1055" class="emerg-card gendarme"><span id="e3">الدرك الوطني</span><b>1055</b></a>
+      <a href="tel:115" class="emerg-card ambulance"><span id="e4">الإسعاف</span><b>115</b></a>
     </div>
   </section>
 
@@ -596,7 +496,7 @@
   <main class="list" id="listContainer"></main>
 
   <button class="support-fab" onclick="openSupportModal()" id="supportFabBtn">
-    💬 <span id="supportFabText">الدعم والإعلان</span>
+    💬 <span id="supportFabText">الدعم والإعلان (واتساب)</span>
   </button>
 
   <button class="med-fab" onclick="openMedicineModal()" id="medFabBtn">
@@ -674,7 +574,7 @@
     </div>
   </div>
 
-  <!-- نافذة حساب المستخدم عبر البريد الإلكتروني وكلمة المرور وتأكيد البريد -->
+  <!-- نافذة حساب المستخدم المطورة: رقم الهاتف + كلمة المرور + الرقم التسلسلي + نسيت كلمة المرور -->
   <div class="modal" id="userAccountModal">
     <div class="modal-card">
       <div class="modal-header">
@@ -686,18 +586,20 @@
         <div class="tabs-bar">
           <button class="tab-btn active" id="uTabLogin" onclick="switchUserAuthTab('login')">دخول</button>
           <button class="tab-btn" id="uTabRegister" onclick="switchUserAuthTab('register')">حساب جديد</button>
+          <button class="tab-btn" id="uTabForgot" onclick="switchUserAuthTab('forgot')">نسيت كلمة المرور؟</button>
         </div>
 
         <div id="uLoginPanel">
           <div class="form-group">
-            <label id="uLblLoginEmail">البريد الإلكتروني *</label>
-            <input type="email" id="uLoginEmail" autocomplete="email" placeholder="name@mail.com" />
+            <label id="uLblLoginPhone">رقم الهاتف *</label>
+            <input type="tel" id="uLoginPhone" autocomplete="tel" placeholder="0550123456" />
           </div>
           <div class="form-group">
             <label id="uLblLoginPass">كلمة المرور *</label>
             <input type="password" id="uLoginPass" autocomplete="current-password" placeholder="••••••••" />
           </div>
-          <button class="btn-primary" id="uBtnLogin" onclick="userLogin()">دخول</button>
+          <button class="btn-primary" id="uBtnLogin" onclick="userLoginByPhone()">دخول</button>
+          <button type="button" class="btn-secondary" id="uBtnOpenForgotShortcut" onclick="switchUserAuthTab('forgot')">🔑 نسيت كلمة المرور؟ استرجاع بالرقم التسلسلي</button>
         </div>
 
         <div id="uRegisterPanel" style="display:none;">
@@ -706,47 +608,70 @@
             <input type="text" id="uRegFullName" autocomplete="name" placeholder="أحمد بن علي" />
           </div>
           <div class="form-group">
-            <label id="uLblRegEmail">البريد الإلكتروني *</label>
-            <input type="email" id="uRegEmail" autocomplete="email" placeholder="name@mail.com" />
+            <label id="uLblRegPhone">رقم الهاتف *</label>
+            <input type="tel" id="uRegPhone" autocomplete="tel" placeholder="0550123456" />
           </div>
           <div class="form-group">
-            <label id="uLblRegPass">إنشاء كلمة مرور (6 أحرف على الأقل) *</label>
-            <input type="password" id="uRegPass" autocomplete="new-password" placeholder="••••••••" />
+            <label id="uLblRegPass">إنشاء كلمة مرور (4 أحرف/أرقام على الأقل) *</label>
+            <input type="password" id="uRegPass" autocomplete="new-password" placeholder="••••••" />
           </div>
-          <div id="uEmailVerifyBox" class="email-verify-notice" style="display:none;"></div>
-          <button class="btn-primary" id="uBtnRegister" onclick="registerUserByEmail()">إنشاء الحساب وإرسال تأكيد البريد</button>
-          <button class="btn-secondary" id="uBtnCheckEmailVerified" style="display:none;" onclick="verifyEmailStatusNow()">✅ لقد أكدت بريدي الإلكتروني</button>
+          <button class="btn-primary" id="uBtnRegister" onclick="registerUserByPhone()">إنشاء الحساب</button>
+        </div>
+
+        <div id="uForgotPanel" style="display:none;">
+          <div class="email-verify-notice" id="uForgotNotice"></div>
+          <div class="form-group">
+            <label id="uLblForgotPhone">رقم الهاتف المسجّل *</label>
+            <input type="tel" id="uForgotPhone" placeholder="0550123456" />
+          </div>
+          <div class="form-group">
+            <label id="uLblForgotSerial">الرقم التسلسلي للحساب *</label>
+            <input type="text" id="uForgotSerial" placeholder="SH-XXXXXX" style="text-transform:uppercase;font-family:monospace;font-weight:800;" />
+          </div>
+          <div class="form-group">
+            <label id="uLblForgotNewPass">كلمة المرور الجديدة *</label>
+            <input type="password" id="uForgotNewPass" placeholder="••••••" />
+          </div>
+          <button class="btn-primary" id="uBtnResetPass" onclick="resetUserPasswordBySerial()">🔄 تعيين كلمة المرور الجديدة والدخول</button>
         </div>
       </div>
 
       <div id="userProfileBox" style="display:none;">
-        <div class="sub-box" id="uActiveSummary"></div>
-        <div id="uPhoneRequiredBanner" class="email-verify-notice" style="display:none;"></div>
+        <div class="user-hero-card" id="uHeroBanner"></div>
+
+        <div class="serial-vault-box">
+          <div style="font-size:.82rem;font-weight:800;color:#92400e;" id="uSerialTitleLbl">🔐 الرقم التسلسلي الخاص بحسابك</div>
+          <div class="serial-code-row">
+            <span class="serial-code-val" id="uSerialCodeDisplay">SH-000000</span>
+            <button type="button" class="btn-copy-serial" id="uBtnCopySerial" onclick="copyUserSerialCode()">📋 نسخ</button>
+          </div>
+          <div style="font-size:.78rem;font-weight:700;color:var(--text);line-height:1.45;" id="uSerialWarnNote"></div>
+        </div>
 
         <div class="tabs-bar">
-          <button class="tab-btn active" id="uDashTabEdit" onclick="switchUserDashTab('edit')">⚙️ <span id="uTabEditTxt">تعديل الحساب</span></button>
-          <button class="tab-btn" id="uDashTabAppts" onclick="switchUserDashTab('appts')">📅 <span id="uTabApptsTxt">مواعيدي</span></button>
+          <button class="tab-btn active" id="uDashTabAppts" onclick="switchUserDashTab('appts')">📅 <span id="uTabApptsTxt">مواعيدي</span></button>
+          <button class="tab-btn" id="uDashTabEdit" onclick="switchUserDashTab('edit')">⚙️ <span id="uTabEditTxt">تعديل الحساب</span></button>
           <button class="tab-btn" id="uDashTabMeds" onclick="switchUserDashTab('meds')">💊 <span id="uTabMedsTxt">أرشيف دوائي</span></button>
         </div>
 
-        <div id="uDashEditPanel">
+        <div id="uDashApptsPanel">
+          <div id="uArchiveApptsList"></div>
+        </div>
+
+        <div id="uDashEditPanel" style="display:none;">
           <div class="form-group">
             <label id="uLblEditFullName">الاسم واللقب</label>
             <input type="text" id="uEditFullName" />
           </div>
           <div class="form-group">
-            <label id="uLblEditEmail">البريد الإلكتروني</label>
-            <input type="email" id="uEditEmail" readonly />
-          </div>
-          <div class="form-group">
-            <label id="uLblEditPhone">رقم الهاتف (إجباري لحجز المواعيد) *</label>
+            <label id="uLblEditPhone">رقم الهاتف *</label>
             <input type="tel" id="uEditPhone" placeholder="0550123456" />
           </div>
+          <div class="form-group">
+            <label id="uLblEditNewPass">تغيير كلمة المرور (اختياري)</label>
+            <input type="password" id="uEditNewPass" placeholder="اتركه فارغاً للإبقاء على الحالية" />
+          </div>
           <button class="btn-primary" id="uBtnSaveEdit" onclick="saveUserProfileChanges()">💾 حفظ التعديلات</button>
-        </div>
-
-        <div id="uDashApptsPanel" style="display:none;">
-          <div id="uArchiveApptsList"></div>
         </div>
 
         <div id="uDashMedsPanel" style="display:none;">
@@ -801,12 +726,12 @@
   <div class="modal" id="myApptsModal">
     <div class="modal-card">
       <div class="modal-header">
-        <h3 id="myApptsModalTitle">📋 مواعيدي وترتيبي في الإنتظار</h3>
+        <h3 id="myApptsModalTitle">📋 مواعيدي وترتيبي والعداد العكسي</h3>
         <button class="close-x" onclick="closeModal('myApptsModal')">✕</button>
       </div>
       <div id="myApptsAccountGate" style="display:none;">
         <div class="email-verify-notice" id="myApptsLockedNotice"></div>
-        <button type="button" class="btn-primary" id="btnGoLoginForAppts" onclick="closeModal('myApptsModal'); openUserAccountModal();">تسجيل الدخول بالبريد الإلكتروني وكلمة المرور</button>
+        <button type="button" class="btn-primary" id="btnGoLoginForAppts" onclick="closeModal('myApptsModal'); openUserAccountModal();">تسجيل الدخول برقم الهاتف وكلمة المرور</button>
       </div>
       <div id="myApptsList"></div>
     </div>
@@ -841,6 +766,7 @@
     </div>
   </div>
 
+  <!-- الدعم والإعلان: واتساب فقط بدون رقم هاتف -->
   <div class="modal" id="supportModal">
     <div class="modal-card">
       <div class="modal-header">
@@ -848,11 +774,11 @@
         <button class="close-x" onclick="closeModal('supportModal')">✕</button>
       </div>
       <div class="vip-pitch-box" id="supPitchBox"></div>
-      <a id="supCallLink" href="tel:0550000000" class="btn-primary" style="display:block;text-align:center;text-decoration:none;margin-bottom:8px;">📞 اتصال مباشر بالإدارة</a>
-      <a id="supWaLink" href="https://wa.me/213550000000" class="btn-primary" style="display:block;text-align:center;text-decoration:none;background:#16a34a;">💬 مراسلة فورية عبر واتساب</a>
+      <a id="supWaLink" href="https://wa.me/213550000000" target="_blank" class="btn-primary" style="display:block;text-align:center;text-decoration:none;background:#16a34a;">💬 مراسلة الإدارة عبر واتساب</a>
     </div>
   </div>
 
+  <!-- نافذة حجز موعد: مرة في اليوم للمستخدم + ساعة دقيقة -->
   <div class="modal" id="bookModal">
     <div class="modal-card">
       <div class="modal-header">
@@ -862,16 +788,18 @@
       <p id="bookTargetName" style="font-weight:800;color:var(--primary);margin-bottom:4px;"></p>
       <div id="bookWorkingHoursInfo" style="font-size:.8rem;color:var(--muted);font-weight:700;margin-bottom:8px;"></div>
       <div id="bookQueuePreview" style="background:rgba(15,118,110,.1);border:1px solid var(--primary);border-radius:10px;padding:8px 10px;font-size:.82rem;font-weight:700;margin-bottom:10px;"></div>
+      <div id="bookDailyLimitWarn" class="time-conflict-box"></div>
       <div class="form-group"><label id="lblPatientName">الاسم واللقب *</label><input type="text" id="bFullName" placeholder="أحمد بن علي" /></div>
       <div class="form-group"><label id="lblPatientPhone">رقم الهاتف للتأكيد ومتابعة الترتيب (إجباري) *</label><input type="tel" id="bPhone" required placeholder="0550123456" /></div>
-      <div class="form-group"><label id="lblApptDate">التاريخ المفضل *</label><input type="date" id="bDate" onchange="onBookDateOrTimeChange()" /></div>
-      <div class="form-group"><label id="lblApptExactTime">الساعة المفضلة مبدئياً *</label><input type="time" id="bTime" onchange="onBookDateOrTimeChange()" oninput="onBookDateOrTimeChange()" /></div>
+      <div class="form-group"><label id="lblApptDate">التاريخ المفضل (حجز واحد في اليوم) *</label><input type="date" id="bDate" onchange="onBookDateOrTimeChange()" /></div>
+      <div class="form-group"><label id="lblApptExactTime">الساعة الدقيقة المقترحة *</label><input type="time" id="bTime" onchange="onBookDateOrTimeChange()" oninput="onBookDateOrTimeChange()" /></div>
       <div id="timeConflictBox" class="time-conflict-box"></div>
       <div class="form-group"><label id="lblApptNote">سبب الزيارة / الخدمة المطلوبة (اختياري)</label><input type="text" id="bNote" placeholder="كشف عام، تحاليل..." /></div>
       <button class="btn-primary" onclick="submitAppointment()" id="btnConfirmBook">✅ تأكيد إرسال الموعد</button>
     </div>
   </div>
 
+  <!-- بوابة المهنيين: باقات Base / Pro / Max + أوقات العمل الآلية + واتساب فقط -->
   <div class="modal" id="proModal">
     <div class="modal-card">
       <div class="modal-header">
@@ -889,6 +817,10 @@
           <button class="btn-primary" id="btnLoginSubmit" onclick="proLogin()">دخول إلى لوحة التحكم</button>
         </div>
         <div id="registerForm" style="display:none;">
+          <div class="form-group">
+            <label id="lblChooseSubPlan">اختر باقة الاشتراك الشهري *</label>
+            <div class="plans-grid" id="regPlansGrid"></div>
+          </div>
           <div class="form-group">
             <label id="lblRegType">نوع المؤسسة *</label>
             <select id="regType">
@@ -910,7 +842,10 @@
             <input type="text" id="regMapInput" oninput="parseProMapInput('reg')" placeholder="أو الصق رابط خرائط جوجل / الإحداثيات (36.75, 3.05)" style="width:100%;margin-top:7px;padding:8px 10px;border-radius:9px;border:1px solid var(--border);background:#fff;color:var(--text);font-size:.84rem;" />
             <div class="loc-coords-badge" id="regLocStatus"></div>
           </div>
-          <div class="form-group"><label id="lblRegHours">أوقات العمل *</label><input type="text" id="regHours" /></div>
+          <div class="form-group">
+            <label id="lblRegHours">أوقات العمل (تحديد آلي) *</label>
+            <div class="auto-hours-box" id="regAutoHoursBox"></div>
+          </div>
           <div class="form-group"><label id="lblRegPhone">رقم الهاتف المهني *</label><input type="tel" id="regPhone" /></div>
           <div class="form-group"><label id="lblRegEmail">البريد الإلكتروني للحساب *</label><input type="email" id="regEmail" /></div>
           <div class="form-group"><label id="lblRegPass">كلمة المرور (6 أحرف على الأقل) *</label><input type="password" id="regPass" /></div>
@@ -939,7 +874,10 @@
             <input type="text" id="editMapInput" onchange="parseProMapInput('edit', true)" placeholder="أو الصق رابط خرائط جوجل / الإحداثيات للتحديث التلقائي" style="width:100%;margin-top:7px;padding:8px 10px;border-radius:9px;border:1px solid var(--border);background:#fff;color:var(--text);font-size:.84rem;" />
             <div class="loc-coords-badge" id="editLocStatus"></div>
           </div>
-          <div class="form-group"><label id="lblEditHours">أوقات العمل وحالة المناوبة</label><input type="text" id="editHours" /></div>
+          <div class="form-group">
+            <label id="lblEditHours">أوقات العمل وحالة المناوبة (آلي)</label>
+            <div class="auto-hours-box" id="editAutoHoursBox"></div>
+          </div>
           <div class="form-group"><label id="lblEditPhone">رقم الهاتف</label><input type="tel" id="editPhone" /></div>
           <button class="btn-primary" id="btnSaveProfile" onclick="saveProProfile()">💾 حفظ التعديلات</button>
         </div>
@@ -991,7 +929,7 @@
 
         <div id="admUsersPanel" style="display:none;">
           <div class="adm-filter-bar">
-            <input type="text" id="admUserSearchInput" class="adm-search-inp" oninput="renderAdminUsers()" placeholder="🔍 بحث في المستخدمين بالاسم، البريد أو الهاتف..." />
+            <input type="text" id="admUserSearchInput" class="adm-search-inp" oninput="renderAdminUsers()" placeholder="🔍 بحث في المستخدمين بالاسم، الرقم التسلسلي أو الهاتف..." />
           </div>
           <div id="adminUsersList"></div>
         </div>
@@ -1020,10 +958,9 @@
           </div>
           <div class="form-group">
             <label>صوت آلة ECG المستمر لحالة مستقرة (داخل التطبيق فقط)</label>
-            <button type="button" id="adminEcgToggleBtn" onclick="toggleAdminEcgSound()" style="width:100%;padding:10px;border-radius:10px;border:1px solid var(--border);background:#0f766e;color:#fff;font-weight:800;cursor:pointer;">💓 تشغيل صوت آلة ECG الحاد</button>
+            <button type="button" id="adminEcgToggleBtn" onclick="toggleAdminEcgSound()" style="width:100%;padding:10px;border-radius:10px;border:1px solid var(--border);background:#0f766e;color:#fff;font-weight:800;cursor:pointer;">💓 تشغيل صوت آلة ECG</button>
           </div>
-          <div class="form-group"><label>رقم هاتفك للاتصال المباشر</label><input type="tel" id="newAdminPhone" placeholder="مثال: 0550123456" /></div>
-          <div class="form-group"><label>رقم واتساب الخاص بك (بصيغة 213 بدون صفر)</label><input type="tel" id="newAdminWa" placeholder="مثال: 213550123456" /></div>
+          <div class="form-group"><label>رقم واتساب الإدارة (بصيغة 213 بدون صفر)</label><input type="tel" id="newAdminWa" placeholder="مثال: 213550123456" /></div>
           <div class="form-group"><label>نص الإعلان / اللافتة الذهبية</label><textarea id="newAdText" rows="3"></textarea></div>
           <button class="btn-primary" onclick="saveAdminSettings()">💾 حفظ الإعدادات</button>
         </div>
@@ -1036,7 +973,7 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
     import { getFirestore, collection, getDocs, doc, getDoc, setDoc, updateDoc, deleteDoc, addDoc, query, where, writeBatch } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
-    import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendEmailVerification, onAuthStateChanged, signOut, getIdTokenResult } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+    import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut, getIdTokenResult } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 
     const firebaseConfig = { apiKey: "AIzaSyAdWXDD0whg8vgdBuULaGR1IkrXDRvKQgA", authDomain: "sehati-7eaba.firebaseapp.com", projectId: "sehati-7eaba", storageBucket: "sehati-7eaba.firebasestorage.app", messagingSenderId: "688720404426", appId: "1:688720404426:web:b05c9e67a60cc8c2773933" };
 
@@ -1067,7 +1004,7 @@
           db, auth,
           collection, getDocs, doc, getDoc, setDoc, updateDoc, deleteDoc, addDoc,
           query, where, writeBatch,
-          createUserWithEmailAndPassword, signInWithEmailAndPassword, sendEmailVerification, signOut,
+          createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut,
           checkAdminRoleForUser
         };
 
@@ -1081,15 +1018,9 @@
             const isAdm = await checkAdminRoleForUser(db, user);
             window.setAdminAuthState(isAdm);
             await window.loadProDashboard(user.uid);
-            if (window.syncFirebaseUserSession) {
-              await window.syncFirebaseUserSession(user);
-            }
           } else {
             window.currentProUser = null;
             window.setAdminAuthState(false);
-            if (window.clearActiveUserSessionOnSignOut) {
-              window.clearActiveUserSessionOnSignOut();
-            }
           }
           window.updateHeaderAlertBadges();
           window.updateHeaderProBadge();
@@ -1104,10 +1035,8 @@
 
   <script>
     localStorage.removeItem('sehatiAdSys_gh_token');
-    localStorage.removeItem('sehati_last_patient_phone');
 
     let adminConfig = JSON.parse(localStorage.getItem('sehati_admin_cfg') || 'null') || {
-      phone: "0550000000",
       wa: "213550000000",
       adText: "ضاعف عدد مرضاك وزبائنك! أعلن عن عيادتك، صيدليتك، أو مخبرك في الواجهة الرئيسية لتطبيق صحتي أمام آلاف الباحثين يومياً.",
       ecgSoundEnabled: false
@@ -1115,7 +1044,15 @@
 
     let lang = 'ar', currentCat = 'all', selectedPlaceForBooking = null, currentProProfile = null, isAdminUnlocked = false;
     let adminProFilter = 'all';
+    let selectedProPlanTier = 'pro';
     let regTempCoords = { lat: null, lng: null };
+    let notifiedApptReminderKeys = JSON.parse(localStorage.getItem('sehati_notified_reminders') || '[]');
+
+    let autoHoursState = {
+      reg: { is24: false, days: ['sat', 'sun', 'mon', 'tue', 'wed', 'thu'], start: '08:00', end: '17:00' },
+      edit: { is24: false, days: ['sat', 'sun', 'mon', 'tue', 'wed', 'thu'], start: '08:00', end: '17:00' }
+    };
+
     let favs = JSON.parse(localStorage.getItem('sehati_favs') || '[]'),
         localPlaces = JSON.parse(localStorage.getItem('sehati_pro_places') || '[]'),
         localAppointments = JSON.parse(localStorage.getItem('sehati_appointments') || '[]'),
@@ -1126,6 +1063,45 @@
         currentUserSession = JSON.parse(localStorage.getItem('sehati_current_user') || 'null'),
         medicineRequests = JSON.parse(localStorage.getItem('sehati_med_requests') || '[]'),
         editingMedId = null;
+
+    function normalizePhoneKey(raw) {
+      return String(raw || '').replace(/\s+/g, '').replace(/[^0-9+]/g, '').trim();
+    }
+
+    function generateAccountSerialCode() {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      let code = 'SH-';
+      for (let i = 0; i < 6; i++) {
+        code += chars.charAt(Math.floor(Math.random() * chars.length));
+      }
+      return code;
+    }
+
+    /* تنظيف أي تكرارات سابقة في الحجوزات لنفس المستخدم في نفس اليوم */
+    function deduplicateDailyAppointments() {
+      const seenKeys = new Set();
+      const sortedAsc = [...localAppointments].sort((a, b) => getApptSortTimestamp(a) - getApptSortTimestamp(b));
+      const clean = [];
+      for (const a of sortedAsc) {
+        if (!a) continue;
+        if (a.status === 'rejected') {
+          clean.push(a);
+          continue;
+        }
+        const userKey = normalizePhoneKey(a.patientPhone) || String(a.userId || '').trim() || String(a.patientName || '').trim().toLowerCase();
+        const key = `${a.placeId || ''}__${a.date || ''}__${userKey}`;
+        if (userKey && seenKeys.has(key)) {
+          continue;
+        }
+        if (userKey) seenKeys.add(key);
+        clean.push(a);
+      }
+      if (clean.length !== localAppointments.length) {
+        localAppointments = clean;
+        localStorage.setItem('sehati_appointments', JSON.stringify(localAppointments));
+      }
+    }
+    deduplicateDailyAppointments();
 
     function resolveActiveProProfile() {
       const candidates = [currentProProfile, localProSession].filter(Boolean);
@@ -1150,62 +1126,35 @@
     }
 
     function isUserAuthenticatedActive() {
-      return Boolean(currentUserSession && currentUserSession.id && currentUserSession.email && currentUserSession.emailVerified);
+      return Boolean(currentUserSession && currentUserSession.id && normalizePhoneKey(currentUserSession.phone));
     }
 
     function getActiveUserPhone() {
       if (!isUserAuthenticatedActive()) return '';
-      return String(currentUserSession.phone || '').trim();
+      return normalizePhoneKey(currentUserSession.phone);
+    }
+
+    function ensureCurrentUserHasSerial() {
+      if (!isUserAuthenticatedActive()) return '';
+      if (!currentUserSession.serialCode) {
+        currentUserSession.serialCode = generateAccountSerialCode();
+        userProfilesMap[currentUserSession.id] = currentUserSession;
+        localStorage.setItem('sehati_user_profiles', JSON.stringify(userProfilesMap));
+        localStorage.setItem('sehati_current_user', JSON.stringify(currentUserSession));
+        if (window.fbReady && window.fb.db) {
+          try { window.fb.setDoc(window.fb.doc(window.fb.db, "users", currentUserSession.id), currentUserSession, { merge: true }); } catch (_) {}
+        }
+      }
+      return currentUserSession.serialCode;
     }
 
     window.clearActiveUserSessionOnSignOut = function() {
       currentUserSession = null;
       localStorage.removeItem('sehati_current_user');
-      localStorage.removeItem('sehati_last_patient_phone');
       const apptsList = document.getElementById('myApptsList');
       if (apptsList) apptsList.innerHTML = '';
       updateMyApptsBadge();
       window.updateHeaderAlertBadges();
-      if (document.getElementById('userAccountModal').classList.contains('open')) {
-        renderUserAccountModal();
-      }
-      if (document.getElementById('myApptsModal').classList.contains('open')) {
-        renderMyAppointmentsModal();
-      }
-    };
-
-    window.syncFirebaseUserSession = async function(fbUser) {
-      if (!fbUser || !fbUser.email) return;
-      const isPro = Boolean(window.placesData.find(p => p.id === fbUser.uid || p.ownerUid === fbUser.uid));
-      if (isPro) return;
-
-      const existing = userProfilesMap[fbUser.uid] || {};
-      const syncedUser = {
-        id: fbUser.uid,
-        email: fbUser.email,
-        fullName: existing.fullName || fbUser.displayName || fbUser.email.split('@')[0],
-        phone: existing.phone || '',
-        emailVerified: Boolean(fbUser.emailVerified)
-      };
-      userProfilesMap[fbUser.uid] = syncedUser;
-      localStorage.setItem('sehati_user_profiles', JSON.stringify(userProfilesMap));
-
-      if (window.fbReady && window.fb.db && syncedUser.emailVerified) {
-        try {
-          await window.fb.setDoc(window.fb.doc(window.fb.db, "users", fbUser.uid), syncedUser, { merge: true });
-        } catch (_) {}
-      }
-
-      if (syncedUser.emailVerified) {
-        currentUserSession = syncedUser;
-        localStorage.setItem('sehati_current_user', JSON.stringify(syncedUser));
-      } else {
-        currentUserSession = null;
-        localStorage.removeItem('sehati_current_user');
-      }
-      updateMyApptsBadge();
-      window.updateHeaderAlertBadges();
-      if (isAdminUnlocked) renderAdminDashboardAll();
       if (document.getElementById('userAccountModal').classList.contains('open')) {
         renderUserAccountModal();
       }
@@ -1219,7 +1168,6 @@
       if (isAdminUnlocked && document.getElementById('secretAdminModal').classList.contains('open')) {
         document.getElementById('secretPinBox').style.display = 'none';
         document.getElementById('adminDashboardView').style.display = 'block';
-        document.getElementById('newAdminPhone').value = adminConfig.phone;
         document.getElementById('newAdminWa').value = adminConfig.wa;
         document.getElementById('newAdText').value = adminConfig.adText;
         syncEcgSoundLoop();
@@ -1230,10 +1178,10 @@
       }
     };
 
-    /* صوت آلة ECG أكثر حدة ووضوحاً */
+    /* صوت آلة ECG السابق المستقر (موجة جيبية منخفضة التردد مع نبضة مزدوجة وتمرير منخفض 140Hz) */
     let ecgAudioCtx = null, ecgSoundInterval = null;
 
-    function playSharpEcgMonitorPulse() {
+    function playStableEcgMonitorPulse() {
       if (document.hidden || !adminConfig.ecgSoundEnabled) return;
       try {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -1242,26 +1190,30 @@
         if (ecgAudioCtx.state === 'suspended') ecgAudioCtx.resume();
 
         const now = ecgAudioCtx.currentTime;
+        const filter = ecgAudioCtx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(140, now);
+        filter.connect(ecgAudioCtx.destination);
 
-        const playSharpBeep = (offset, freqStart, freqEnd, vol, dur) => {
+        const playSoftBeat = (offset, freqStart, freqEnd, vol, dur) => {
           const osc = ecgAudioCtx.createOscillator();
           const gain = ecgAudioCtx.createGain();
-          osc.type = 'triangle';
+          osc.type = 'sine';
           osc.frequency.setValueAtTime(freqStart, now + offset);
           osc.frequency.exponentialRampToValueAtTime(freqEnd, now + offset + dur);
 
           gain.gain.setValueAtTime(0.0001, now + offset);
-          gain.gain.linearRampToValueAtTime(vol, now + offset + 0.012);
+          gain.gain.linearRampToValueAtTime(vol, now + offset + 0.022);
           gain.gain.exponentialRampToValueAtTime(0.0001, now + offset + dur);
 
           osc.connect(gain);
-          gain.connect(ecgAudioCtx.destination);
+          gain.connect(filter);
           osc.start(now + offset);
-          osc.stop(now + offset + dur + 0.015);
+          osc.stop(now + offset + dur + 0.02);
         };
 
-        playSharpBeep(0, 1480, 1320, 0.22, 0.095);
-        playSharpBeep(0.14, 1760, 1580, 0.14, 0.075);
+        playSoftBeat(0, 96, 48, 0.24, 0.13);
+        playSoftBeat(0.16, 76, 40, 0.16, 0.11);
       } catch (_) {}
     }
 
@@ -1273,12 +1225,12 @@
       const admBtn = document.getElementById('adminEcgToggleBtn');
 
       if (adminConfig.ecgSoundEnabled && !document.hidden) {
-        playSharpEcgMonitorPulse();
-        ecgSoundInterval = setInterval(playSharpEcgMonitorPulse, 1120);
+        playStableEcgMonitorPulse();
+        ecgSoundInterval = setInterval(playStableEcgMonitorPulse, 1180);
       }
 
       if (admBtn) {
-        admBtn.textContent = adminConfig.ecgSoundEnabled ? '🔇 كتم صوت آلة ECG' : '💓 تشغيل صوت آلة ECG الحاد';
+        admBtn.textContent = adminConfig.ecgSoundEnabled ? '🔇 كتم صوت آلة ECG' : '💓 تشغيل صوت آلة ECG';
         admBtn.style.background = adminConfig.ecgSoundEnabled ? '#dc2626' : '#0f766e';
       }
     }
@@ -1308,7 +1260,25 @@
       }
     });
 
-    async function triggerPhoneSystemNotification(title, body, tag = 'sehati-alert') {
+    /* إشعارات الهاتف + شارة عدد الإشعارات على أيقونة التطبيق من الخارج */
+    function updateExternalAppIconBadge(count) {
+      const safeCount = Math.max(0, Number(count) || 0);
+      try {
+        if ('setAppBadge' in navigator) {
+          if (safeCount > 0) {
+            navigator.setAppBadge(safeCount).catch(() => {});
+          } else if ('clearAppBadge' in navigator) {
+            navigator.clearAppBadge().catch(() => {});
+          }
+        }
+        if ('serviceWorker' in navigator && navigator.serviceWorker.controller) {
+          navigator.serviceWorker.controller.postMessage({ type: 'SET_APP_BADGE', count: safeCount });
+        }
+      } catch (_) {}
+    }
+
+    async function triggerPhoneSystemNotification(title, body, tag = 'sehati-alert', badgeCount = 1) {
+      updateExternalAppIconBadge(badgeCount);
       try {
         if (!('Notification' in window)) return;
         if (Notification.permission === 'default') {
@@ -1351,11 +1321,27 @@
       const uPhone = getActiveUserPhone();
       const uId = String(currentUserSession.id || '').trim();
       const approvedIds = localAppointments
-        .filter(a => a.status === 'confirmed' && ((uId && a.userId === uId) || (uPhone && a.patientPhone === uPhone)))
+        .filter(a => a.status === 'confirmed' && ((uId && a.userId === uId) || (uPhone && normalizePhoneKey(a.patientPhone) === uPhone)))
         .map(a => a.id);
       seenUserApprovedIds = Array.from(new Set([...seenUserApprovedIds, ...approvedIds]));
       localStorage.setItem('sehati_seen_user_approved', JSON.stringify(seenUserApprovedIds));
       window.updateHeaderAlertBadges();
+    }
+
+    function getUserImminentApptsCount() {
+      if (!isUserAuthenticatedActive()) return 0;
+      const uPhone = getActiveUserPhone();
+      const uId = String(currentUserSession.id || '').trim();
+      const now = Date.now();
+      return localAppointments.filter(a => {
+        if (a.status !== 'confirmed') return false;
+        const isMine = (uId && a.userId === uId) || (uPhone && normalizePhoneKey(a.patientPhone) === uPhone);
+        if (!isMine) return false;
+        const targetTs = getAppointmentTargetTimestamp(a);
+        if (!targetTs) return false;
+        const diff = targetTs - now;
+        return diff > 0 && diff <= (2 * 60 * 60 * 1000);
+      }).length;
     }
 
     window.updateHeaderAlertBadges = function() {
@@ -1380,13 +1366,19 @@
         unreadApprovedCount = localAppointments.filter(a =>
           a.status === 'confirmed' &&
           !seenUserApprovedIds.includes(a.id) &&
-          ((uId && a.userId === uId) || (uPhone && a.patientPhone === uPhone))
+          ((uId && a.userId === uId) || (uPhone && normalizePhoneKey(a.patientPhone) === uPhone))
         ).length;
       }
+      const imminentCount = getUserImminentApptsCount();
+      const totalUserAlerts = unreadApprovedCount + imminentCount;
+
       if (userBadge) {
-        userBadge.textContent = unreadApprovedCount;
-        userBadge.style.display = unreadApprovedCount > 0 ? 'inline-flex' : 'none';
+        userBadge.textContent = totalUserAlerts;
+        userBadge.style.display = totalUserAlerts > 0 ? 'inline-flex' : 'none';
       }
+
+      const externalTotalBadge = unreadProCount + totalUserAlerts;
+      updateExternalAppIconBadge(externalTotalBadge);
     };
 
     window.updateHeaderProBadge = function() {
@@ -1394,8 +1386,8 @@
       if (!badge) return;
       badge.textContent = tr('featuredProTag');
       const activePro = resolveActiveProProfile();
-      const isActiveAdminPro = Boolean(activePro && activePro.approved === true && getSubscriptionInfo(activePro).isActive);
-      badge.classList.toggle('visible', isActiveAdminPro);
+      const isMaxActive = Boolean(activePro && activePro.approved === true && getSubscriptionInfo(activePro).isActive && isProMaxTier(activePro));
+      badge.classList.toggle('visible', isMaxActive);
     };
 
     const T = {
@@ -1431,18 +1423,20 @@
           <h4>3. الغرض من المعالجة والأمان</h4>
           <p>تُستخدم هذه المعطيات حصراً لتقديم خدمة الدليل الصحي، تنظيم المواعيد، وإرسال التنبيهات داخل التطبيق، وتُحمى عبر قواعد صلاحيات Firebase دون بيعها أو تأجيرها لأطراف تجارية.</p>
           <h4>4. حقوقك وحذف بياناتك</h4>
-          <p>يحق لك الاطلاع على بياناتك وتصحيحها أو حذف بيانات جلستك وطلباتك المحلية فوراً من خلال الزر أدناه أو التواصل مع الإدارة.</p>
+          <p>يحق لك الاطلاع على بياناتك وتصحيحها أو حذف بيانات جلستك وطلباتك المحلية فوراً من خلال الزر أدناه أو التواصل مع الإدارة عبر واتساب.</p>
         `,
         deleteLocalDataBtn:'🗑️ مسح بيانات الجلسة وطلباتي المحلية',
         localDataDeletedMsg:'✅ تم مسح بيانات الجلسة والمواعيد والطلبات المحلية',
         adminAuthRequired:'⚠️ يتطلب تسجيل دخول حساب مدير موثّق في Firebase',
         adminLoginFailed:'❌ تعذّر التحقق من صلاحيات المدير لهذا الحساب',
-        ecgSoundOn:'💓 تم تشغيل صوت آلة ECG الحاد والمستمر للحالة المستقرة',
+        ecgSoundOn:'💓 تم تشغيل صوت آلة ECG المستمر للحالة المستقرة',
         ecgSoundOff:'🔇 تم كتم صوت آلة ECG',
         phoneNotifNewApptTitle:'حجز جديد في صحتي',
         phoneNotifNewApptBody:'تم تسجيل حجز جديد باسم {patient} بتاريخ {date} الساعة {time}.',
         phoneNotifApprovedTitle:'تمت الموافقة على حجزك',
         phoneNotifApprovedBody:'وافق الطبيب على حجزك لدى {place} • ترتيبك #{rank} • الوقت: {time}.',
+        phoneNotifReminderTitle:'⏰ تذكير بقرب موعدك الطبي',
+        phoneNotifReminderBody:'موعدك لدى {place} بعد {rem} (الساعة {time} • ترتيبك #{rank}).',
         search:'ابحث عن طبيب، صيدلية، عيادة، خدمة، أو ولاية...', emerg:'🚨 أرقام الطوارئ (اتصال مباشر)',
         e1:'الحماية المدنية', e2:'الشرطة', e3:'الدرك الوطني', e4:'الإسعاف',
         all:'الكل', fav:'المفضلة', d:'أطباء', c:'عيادات', p:'صيدليات', h:'مستشفيات', l:'مخابر', g:'أطباء أسنان', r:'أشعة',
@@ -1453,69 +1447,95 @@
         proDeletedFinalMsg:'🗑️ تم حذف حساب المهني نهائياً',
         userDeletedFinalMsg:'🗑️ تم حذف حساب المستخدم نهائياً',
         noUsersRegistered:'لا توجد حسابات مستخدمين مسجّلة حالياً.',
-        supTitle:'💬 الدعم الفني وطلبات الاشتراك والإعلان',
-        supPitch:'مرحباً بك في <b>صحتي (SEHATI.dz)</b>:<br>• لتفعيل حسابك المهني (طبيب / صيدلية / عيادة) والاستفادة من نظام حجز المواعيد.<br>• لحجز مساحة إعلانية مميزة في واجهة التطبيق.<br>• لأي استفسار أو دعم تقني، تواصل مباشرة مع الإدارة:',
-        supCall:'📞 اتصال مباشر بالإدارة', supWa:'💬 مراسلة فورية عبر واتساب',
+        supTitle:'💬 الدعم الفني وطلبات الاشتراك والإعلان (واتساب)',
+        supPitch:'مرحباً بك في <b>صحتي (SEHATI.dz)</b>:<br>• <b>باقة Base (2000 دج/شهرياً):</b> ظهور في الدليل واستقبال المواعيد وتنظيم الدور.<br>• <b>باقة Pro (2500 دج/شهرياً):</b> جميع مزايا Base + <b>علامة التوثيق الرسمية</b>.<br>• <b>باقة Max (3000 دج/شهرياً):</b> جميع مزايا Pro + <b>علامة التوثيق</b> + <b>شارة «مميز» الذهبية</b> وأولوية البحث.<br>• لحجز مساحة إعلانية أو تفعيل اشتراكك، راسل الإدارة مباشرة عبر واتساب فقط:',
+        supWa:'💬 مراسلة الإدارة عبر واتساب',
+        planChooseLbl:'اختر باقة الاشتراك الشهري *',
+        planBaseTitle:'باقة Base',
+        planBasePrice:'2000 DA / شهر',
+        planBaseDesc:'الظهور في الدليل العام والبحث حسب الولاية واستقبال المواعيد وتنظيم الدور (بدون علامة توثيق وبدون شارة مميز).',
+        planProTitle:'باقة Pro',
+        planProPrice:'2500 DA / شهر',
+        planProDesc:'جميع مزايا Base + علامة التوثيق الزرقاء الرسمية لزيادة ثقة المرضى ومصداقية الحساب.',
+        planMaxTitle:'باقة Max',
+        planMaxPrice:'3000 DA / شهر',
+        planMaxDesc:'جميع مزايا Pro + علامة التوثيق الرسمية + شارة «مميز» الذهبية مع أولوية الظهور في أعلى نتائج البحث.',
+        autoHours24:'مفتوح 24/24 ساعة - 7/7 أيام',
+        autoHoursFrom:'من الساعة',
+        autoHoursTo:'إلى الساعة',
+        daySat:'السبت', daySun:'الأحد', dayMon:'الإثنين', dayTue:'الثلاثاء', dayWed:'الأربعاء', dayThu:'الخميس', dayFri:'الجمعة',
         bookTitle:'📅 حجز موعد طبي', lblName:'الاسم واللقب *', lblPhone:'رقم الهاتف للتأكيد ومتابعة الترتيب (إجباري) *',
-        lblDate:'التاريخ المفضل *', lblExactTime:'الساعة المفضلة مبدئياً *',
+        lblDate:'التاريخ المفضل (حجز واحد في اليوم) *', lblExactTime:'الساعة الدقيقة المقترحة *',
         workingHoursLbl:'🕒 أوقات عمل المهني: {hours}',
-        timeTakenMsg:'⚠️ هذا التوقيت (<b>{time}</b>) محجوز مسبقاً في يوم <b>{date}</b> وغير متوفر. اختر من الأوقات المتاحة أدناه:',
+        alreadyBookedDayMsg:'⚠️ لديك حجز مسجّل مسبقاً في يوم <b>{date}</b>! يُسمح بحجز واحد فقط في اليوم الواحد؛ يرجى اختيار اليوم الموالي أو الأيام القادمة.',
+        timeTakenMsg:'⚠️ هذا التوقيت (<b>{time}</b>) محجوز مسبقاً في يوم <b>{date}</b>. اختر من الأوقات المتاحة أدناه:',
         availableSlotsTitle:'✅ الأوقات المتاحة للحجز في {date} (اضغط للاختيار):',
         noSlotsLeftMsg:'❌ لا توجد أوقات متاحة في هذا اليوم ضمن أوقات العمل. يرجى اختيار تاريخ آخر.',
         lblNote:'سبب الزيارة / الخدمة المطلوبة (اختياري)', confirmBook:'✅ تأكيد إرسال الموعد',
-        myApptsTitle:'📋 مواعيدي وترتيبي في الإنتظار',
-        myApptsLockedNotice:'🔒 المواعيد تظهر فقط للحساب النشط المسجّل دخوله. سجّل دخولك بالبريد الإلكتروني وكلمة المرور للاطلاع على مواعيدك.',
-        goLoginBtn:'تسجيل الدخول بالبريد الإلكتروني وكلمة المرور',
+        myApptsTitle:'📋 مواعيدي والعداد العكسي',
+        myApptsLockedNotice:'🔒 المواعيد والعداد العكسي تظهر للحساب النشط المسجّل دخوله. سجّل دخولك برقم الهاتف وكلمة المرور.',
+        goLoginBtn:'تسجيل الدخول برقم الهاتف وكلمة المرور',
         noApptsFound:'لا توجد مواعيد مسجلة لحسابك حالياً.',
         rankLabel:'رقم الترتيب', confirmedBadge:'✅ تمت الموافقة • في القائمة', rejectedBadge:'❌ غير مؤكد', pendingBadge:'⏳ قيد الإنتظار',
         arrivalTimeMsg:'⏰ الساعة المحددة لحضورك: {time} (لتفادي الإنتظار في القاعة)',
-        waitDoctorTimeMsg:'⏰ سيحدد المهني الساعة الدقيقة لقدومك قبل الموافقة على الحجز.',
+        waitDoctorTimeMsg:'⏰ اقترحت الساعة {time} — يمكن للمهني قبولها أو تعديلها قبل الموافقة.',
+        countdownLeftLbl:'⏳ المتبقي لموعدك: {rem}',
+        countdownArrivedLbl:'🔔 حان وقت موعدك الآن! يرجى التوجه إلى العيادة.',
+        countdownPassedLbl:'✔️ انتهى توقيت هذا الموعد',
         downloadReceiptBtn:'📥 تحميل وصل الموعد الرسمي',
         receiptDownloaded:'✅ تم تحميل وصل الموعد بنجاح!',
         queuePreview:'📌 الترتيب المتوقع لأسبقية تسجيلك في يوم <b>{date}</b>: <b>الرقم #{rank}</b> (يوجد حالياً {count} مسجل في هذا اليوم).',
-        proRankReminder:'📌 تذكير بالدور: ترتيب هذا المريض هو <b>#{rank}</b> في يوم <b>{date}</b> • التوقيت المقترح لدوره: <b>{suggested}</b> (حدّد الساعة بدقة قبل الموافقة).',
+        proRankReminder:'📌 تذكير بالدور: ترتيب المريض <b>#{rank}</b> في <b>{date}</b> • اقترح المريض الساعة <b>{patientTime}</b> (المقترح لدوره: <b>{suggested}</b>) — يمكنك قبول ساعته أو تعديلها قبل الموافقة.',
         proRankLateWarn:'⚠️ تنبيه منطقي: ترتيب المريض #{rank} متقدّم في الدور، بينما الساعة المختارة ({time}) متأخرة! يُفضّل تحديد توقيت مبكر يناسب ترتيبه (مثل {suggested}).',
         proTitle:'🩺 بوابة الأطباء والصيدليات والعيادات', tabLogin:'تسجيل الدخول', tabRegister:'انضم إلينا',
         loginEmail:'البريد الإلكتروني', loginPass:'كلمة المرور', loginBtn:'دخول إلى لوحة التحكم',
         regType:'نوع المؤسسة *', regOptD:'طبيب (عيادة خاصة)', regOptP:'صيدلية', regOptC:'عيادة متعددة الخدمات',
         regOptL:'مخبر تحاليل طبية', regOptG:'طبيب أسنان', regOptR:'مركز أشعة', regOptH:'مستشفى',
         regName:'اسم الطبيب أو الصيدلية أو العيادة *', regSpec:'التخصص الدقيق *', regServices:'الخدمات المقدمة *',
-        regAddr:'العنوان والولاية *', regHours:'أوقات العمل *', regPhone:'رقم الهاتف المهني *',
+        regAddr:'العنوان والولاية *', regHours:'أوقات العمل (تحديد آلي) *', regPhone:'رقم الهاتف المهني *',
         regEmail:'البريد الإلكتروني للحساب *', regPass:'كلمة المرور (6 أحرف على الأقل) *', regBtn:'إرسال طلب الانضمام',
         dashAppts:'المواعيد', dashEdit:'تعديل ملفي والموقع', saveProfileBtn:'💾 حفظ التعديلات', logoutBtn:'🚪 تسجيل الخروج',
         btnShareLocReg:'مشاركة موقعي على الخرائط', btnShareLocEdit:'تحديث ومشاركة موقعي على الخرائط تلقائياً',
         locFetching:'⏳ جاري تحديد موقعك الجغرافي...', locUpdatedAuto:'✅ تم تحديد موقعك وتحديثه تلقائياً في حسابك!',
         locCaptured:'✅ تم التقاط الإحداثيات بنجاح', locNotSet:'لم يتم تحديد إحداثيات الخريطة بعد', locUnsupported:'تحديد الموقع غير مدعوم أو مرفوض',
         kpiTotal:'إجمالي المواعيد', kpiConfirmed:'مواعيد مؤكدة', kpiPending:'قيد الإنتظار',
-        subDurationLbl:'مدة الاشتراك', subCountdownLbl:'العداد العكسي للمدة المتبقية', subExpiresLbl:'تاريخ الإنتهاء',
+        subDurationLbl:'الباقة والمدة', subCountdownLbl:'العداد العكسي للمدة المتبقية', subExpiresLbl:'تاريخ الإنتهاء',
         subStatusLbl:'حالة الاشتراك', subInactive:'غير مفعّل بعد', subExpired:'منتهي الصلاحية',
         plan1m:'شهر واحد (30 يوم)', plan3m:'3 أشهر (90 يوم)', plan6m:'6 أشهر (180 يوم)', plan12m:'سنة كاملة (365 يوم)',
-        daysUnit:'يوم', hoursUnit:'ساعة',
-        lastWeekWarn:'⚠️ <b>تنبيه هام:</b> اشتراكك سينتهي قريباً (متبقي <b>{rem}</b>). يرجى التواصل مع الإدارة لتجديد اشتراكك وضمان استمرار ظهور حسابك واستقبال مواعيد المرضى.',
-        renewContactBtn:'📞 تواصل مع الإدارة لتجديد الاشتراك',
-        pendingBoxHtml:'<b>🎉 تهانينا! تم استلام ملفك المهني بنجاح.</b><br>لظهور عيادتك أو صيدليتك أمام آلاف المرضى في ولايتك والاستفادة من المزايا الحصرية:<ul><li>✅ استقبال حجوزات المواعيد مباشرة على هاتفك مع ترتيب الأسبقية.</li><li>✅ ظهور أولوية في نتائج البحث مع موقعك على الخريطة.</li><li>✅ شارة التوثيق الرسمية وزيادة ثقة المرضى.</li></ul><b>تواصل معنا الآن لتفعيل اشتراكك فوراً:</b><button onclick="closeModal(\'proModal\'); openSupportModal();" class="btn-primary" style="margin-top:8px;">🚀 تفعيل حسابي الآن (اتصال / واتساب)</button>',
+        daysUnit:'يوم', hoursUnit:'ساعة', minsUnit:'دقيقة',
+        lastWeekWarn:'⚠️ <b>تنبيه هام:</b> اشتراكك سينتهي قريباً (متبقي <b>{rem}</b>). راسل الإدارة عبر واتساب لتجديد اشتراكك وضمان استمرار ظهور حسابك.',
+        renewContactBtn:'💬 مراسلة الإدارة عبر واتساب للتجديد',
+        pendingBoxHtml:'<b>🎉 تهانينا! تم استلام ملفك المهني بنجاح.</b><br>لتفعيل باقتك المختارة (<b>{plan}</b>) فوراً والاستفادة من استقبال المواعيد، راسل الإدارة عبر واتساب فقط (معلومات باقتك جاهزة في الرسالة):<button onclick="openProWhatsAppWithPlan()" class="btn-primary" style="margin-top:8px;background:#16a34a;">💬 تفعيل اشتراكي عبر واتساب</button>',
         noProAppts:'لا توجد مواعيد محجوزة حتى الآن.',
-        confirmTimeBtn:'✅ تحديد الساعة والموافقة',
+        confirmTimeBtn:'✅ اعتماد الساعة والموافقة',
         toastFillReq:'يرجى إدخال البيانات المطلوبة بشكل صحيح',
-        toastPhoneRequired:'يرجى إدخال رقم هاتف صحيح (إجباري لحجز المواعيد)',
-        toastLoginRequiredForBook:'يرجى تسجيل الدخول في حسابك أولاً وإضافة رقم الهاتف لحجز المواعيد',
-        toastPassShort:'كلمة المرور يجب أن تكون 6 أحرف على الأقل',
+        toastPhoneRequired:'يرجى إدخال رقم هاتف صحيح',
+        toastLoginRequiredForBook:'يرجى تسجيل الدخول في حسابك برقم الهاتف وكلمة المرور أولاً لحجز موعد',
+        toastPassShort:'كلمة المرور يجب أن تكون 4 أحرف/أرقام على الأقل',
         toastBooked:'✅ تم تسجيل موعدك في {date} الساعة {time}! ترتيبك هو #{rank}',
-        toastTimeSaved:'✅ تم تحديد الساعة والموافقة على الحجز بنجاح!',
+        toastTimeSaved:'✅ تم اعتماد الساعة والموافقة على الحجز بنجاح!',
         toastEnterTime:'يرجى تحديد الساعة بدقة (HH:MM) قبل الموافقة على الحجز',
         toastProfileSaved:'✅ تم حفظ وتحديث معلوماتك وموقعك!',
         toastLoggedOut:'تم تسجيل الخروج',
         defaultAdText:'ضاعف عدد مرضاك وزبائنك! أعلن عن عيادتك، صيدليتك، أو مخبرك في الواجهة الرئيسية لتطبيق صحتي أمام آلاف الباحثين يومياً.',
-        uModalTitle:'👤 حساب المستخدم', uTabLogin:'دخول', uTabRegister:'حساب جديد',
-        uLblLoginEmail:'البريد الإلكتروني *', uLblLoginPass:'كلمة المرور *', uBtnLogin:'دخول',
-        uLblRegName:'الاسم واللقب *', uLblRegEmail:'البريد الإلكتروني *', uLblRegPass:'إنشاء كلمة مرور (6 أحرف على الأقل) *',
-        uBtnRegister:'إنشاء الحساب وإرسال تأكيد البريد',
-        uBtnCheckEmailVerified:'✅ لقد أكدت بريدي الإلكتروني',
-        uEmailSentNotice:'📩 تم إرسال رابط التحقق إلى بريدك الإلكتروني ({email}). افتح صندوق البريد واضغط رابط التأكيد ثم اضغط «لقد أكدت بريدي الإلكتروني» أو سجّل دخولك.',
-        uEmailNotVerifiedYet:'⚠️ لم يتم تأكيد البريد الإلكتروني بعد. يرجى فتح رسالة التحقق في بريدك الإلكتروني أولاً.',
-        uPhoneRequiredNotice:'📱 أضف رقم هاتفك الآن؛ رقم الهاتف إجباري لإتمام حجز المواعيد.',
+        uModalTitle:'👤 حساب المستخدم', uTabLogin:'دخول', uTabRegister:'حساب جديد', uTabForgot:'نسيت كلمة المرور؟',
+        uLblLoginPhone:'رقم الهاتف *', uLblLoginPass:'كلمة المرور *', uBtnLogin:'دخول',
+        uBtnOpenForgotShortcut:'🔑 نسيت كلمة المرور؟ استرجاع بالرقم التسلسلي',
+        uLblRegName:'الاسم واللقب *', uLblRegPhone:'رقم الهاتف *', uLblRegPass:'إنشاء كلمة مرور (4 أحرف/أرقام على الأقل) *',
+        uBtnRegister:'إنشاء الحساب',
+        uForgotNotice:'🔑 أدخل رقم هاتفك والرقم التسلسلي الذي نسخته من حسابك لتعيين كلمة مرور جديدة فوراً.',
+        uLblForgotPhone:'رقم الهاتف المسجّل *', uLblForgotSerial:'الرقم التسلسلي للحساب *', uLblForgotNewPass:'كلمة المرور الجديدة *',
+        uBtnResetPass:'🔄 تعيين كلمة المرور الجديدة والدخول',
+        uSerialTitleLbl:'🔐 الرقم التسلسلي الخاص بحسابك',
+        uBtnCopySerial:'📋 نسخ',
+        uSerialCopiedMsg:'✅ تم نسخ الرقم التسلسلي! احتفظ به في مكان آمن لاستعادة حسابك عند نسيان كلمة المرور.',
+        uSerialWarnNote:'⚠️ <b>تنبيه هام:</b> انسخ هذا الرقم التسلسلي واحتفظ به لديك، ستحتاجه لاستعادة حسابك في حال نسيت كلمة المرور.',
+        uAccountCreatedSerialMsg:'✅ تم إنشاء حسابك! رقمك التسلسلي هو {serial} — يرجى نسخه والاحتفاظ به.',
+        uInvalidCredentials:'❌ رقم الهاتف أو كلمة المرور غير صحيحة',
+        uInvalidSerialReset:'❌ رقم الهاتف أو الرقم التسلسلي غير مطابق',
+        uPhoneAlreadyExists:'⚠️ هذا الرقم مسجّل مسبقاً، يمكنك تسجيل الدخول أو استعادة كلمة المرور.',
         uTabEditTxt:'تعديل الحساب', uTabApptsTxt:'مواعيدي', uTabMedsTxt:'أرشيف دوائي',
-        uLblEditFullName:'الاسم واللقب', uLblEditEmail:'البريد الإلكتروني', uLblEditPhone:'رقم الهاتف (إجباري لحجز المواعيد) *',
+        uLblEditFullName:'الاسم واللقب', uLblEditPhone:'رقم الهاتف *', uLblEditNewPass:'تغيير كلمة المرور (اختياري)',
         uBtnSaveEdit:'💾 حفظ التعديلات', uBtnLogout:'🚪 تسجيل الخروج', uSavedMsg:'✅ تم تحديث بيانات حسابك',
         uNoArchAppts:'لا توجد مواعيد في أرشيفك حتى الآن.', uNoArchMeds:'لا توجد طلبات دوائي في أرشيفك حتى الآن.',
         medModalTitle:'💊 دوائي — بحث عن دواء غير متوفر',
@@ -1567,12 +1587,14 @@
         localDataDeletedMsg:'✅ Données locales et session effacées',
         adminAuthRequired:'⚠️ Connexion avec un compte administrateur Firebase requise',
         adminLoginFailed:'❌ Droits administrateur refusés pour ce compte',
-        ecgSoundOn:'💓 Son ECG aigu continu activé dans l’application',
+        ecgSoundOn:'💓 Son ECG continu activé dans l’application',
         ecgSoundOff:'🔇 Son ECG coupé',
         phoneNotifNewApptTitle:'Nouvelle réservation SEHATI',
         phoneNotifNewApptBody:'Nouvelle demande de {patient} le {date} à {time}.',
         phoneNotifApprovedTitle:'Réservation approuvée',
         phoneNotifApprovedBody:'Votre RDV chez {place} est confirmé • Rang #{rank} • Heure : {time}.',
+        phoneNotifReminderTitle:'⏰ Rappel de rendez-vous médical',
+        phoneNotifReminderBody:'Votre RDV chez {place} est dans {rem} ({time} • Rang #{rank}).',
         search:'Rechercher un médecin, pharmacie, clinique, service ou wilaya...', emerg:"🚨 Numéros d'urgence (Appel direct)",
         e1:'Protection Civile', e2:'Police', e3:'Gendarmerie', e4:'SAMU',
         all:'Tout', fav:'Favoris', d:'Médecins', c:'Cliniques', p:'Pharmacies', h:'Hôpitaux', l:'Labos', g:'Dentistes', r:'Imagerie',
@@ -1583,69 +1605,95 @@
         proDeletedFinalMsg:'🗑️ Compte professionnel supprimé définitivement',
         userDeletedFinalMsg:'🗑️ Compte utilisateur supprimé définitivement',
         noUsersRegistered:'Aucun compte utilisateur enregistré.',
-        supTitle:'💬 Support & Demandes d’Abonnement / Pub',
-        supPitch:'Bienvenue sur <b>SEHATI.dz</b> :<br>• Pour activer votre compte pro (médecin / pharmacie / clinique) et la prise de RDV.<br>• Pour réserver un espace publicitaire en page d’accueil.<br>• Pour toute assistance, contactez l’administration :',
-        supCall:'📞 Appel direct administration', supWa:'💬 Message WhatsApp instantané',
+        supTitle:'💬 Support & Abonnements (WhatsApp uniquement)',
+        supPitch:'Bienvenue sur <b>SEHATI.dz</b> :<br>• <b>Pack Base (2000 DA/mois) :</b> visibilité annuaire et gestion des RDV.<br>• <b>Pack Pro (2500 DA/mois) :</b> avantages Base + <b>badge officiel vérifié</b>.<br>• <b>Pack Max (3000 DA/mois) :</b> avantages Pro + <b>badge vérifié</b> + <b>badge doré « En vedette »</b> et priorité recherche.<br>• Contactez l’administration directement via WhatsApp :',
+        supWa:'💬 Contacter l’administration sur WhatsApp',
+        planChooseLbl:'Choisissez votre formule mensuelle *',
+        planBaseTitle:'Pack Base',
+        planBasePrice:'2000 DA / mois',
+        planBaseDesc:'Visibilité dans l’annuaire par wilaya, réception des RDV et gestion du rang (sans badge vérifié ni En vedette).',
+        planProTitle:'Pack Pro',
+        planProPrice:'2500 DA / mois',
+        planProDesc:'Tous les avantages Base + badge officiel vérifié bleu pour renforcer la confiance des patients.',
+        planMaxTitle:'Pack Max',
+        planMaxPrice:'3000 DA / mois',
+        planMaxDesc:'Tous les avantages Pro + badge vérifié + badge doré « En vedette » et priorité en tête des recherches.',
+        autoHours24:'Ouvert 24h/24 - 7j/7',
+        autoHoursFrom:'De',
+        autoHoursTo:'À',
+        daySat:'Sam', daySun:'Dim', dayMon:'Lun', dayTue:'Mar', dayWed:'Mer', dayThu:'Jeu', dayFri:'Ven',
         bookTitle:'📅 Prendre un rendez-vous médical', lblName:'Nom et prénom *', lblPhone:'Téléphone de confirmation (obligatoire) *',
-        lblDate:'Date souhaitée *', lblExactTime:'Heure souhaitée *',
+        lblDate:'Date souhaitée (1 RDV par jour) *', lblExactTime:'Heure exacte souhaitée *',
         workingHoursLbl:'🕒 Horaires du praticien : {hours}',
+        alreadyBookedDayMsg:'⚠️ Vous avez déjà un RDV enregistré le <b>{date}</b> ! Un seul RDV par jour est autorisé ; choisissez le lendemain ou une date ultérieure.',
         timeTakenMsg:'⚠️ L’heure <b>{time}</b> est déjà réservée le <b>{date}</b>. Choisissez un créneau disponible :',
         availableSlotsTitle:'✅ Créneaux disponibles le {date} (cliquez pour choisir) :',
         noSlotsLeftMsg:'❌ Aucun créneau libre ce jour selon les horaires. Choisissez une autre date.',
         lblNote:'Motif de visite / Service (optionnel)', confirmBook:'✅ Confirmer la demande de RDV',
-        myApptsTitle:'📋 Mes RDV et mon rang d’attente',
-        myApptsLockedNotice:'🔒 Les RDV sont visibles uniquement pour le compte actif connecté. Connectez-vous avec votre e-mail et mot de passe.',
-        goLoginBtn:'Connexion par e-mail et mot de passe',
+        myApptsTitle:'📋 Mes RDV et compte à rebours',
+        myApptsLockedNotice:'🔒 Les RDV et le compte à rebours s’affichent pour le compte connecté. Connectez-vous avec votre téléphone et mot de passe.',
+        goLoginBtn:'Connexion par téléphone et mot de passe',
         noApptsFound:'Aucun RDV enregistré pour votre compte actuellement.',
         rankLabel:'Rang', confirmedBadge:'✅ Approuvé • Sur la liste', rejectedBadge:'❌ Non confirmé', pendingBadge:'⏳ En attente de confirmation',
         arrivalTimeMsg:'⏰ Heure fixée pour votre venue : {time} (pour éviter l’attente en salle)',
-        waitDoctorTimeMsg:'⏰ Le professionnel fixera l’heure exacte avant de valider le RDV.',
+        waitDoctorTimeMsg:'⏰ Heure proposée : {time} — le praticien peut l’accepter ou la modifier avant de valider.',
+        countdownLeftLbl:'⏳ Temps restant : {rem}',
+        countdownArrivedLbl:'🔔 C’est l’heure de votre rendez-vous !',
+        countdownPassedLbl:'✔️ Heure du rendez-vous passée',
         downloadReceiptBtn:'📥 Télécharger le reçu officiel',
         receiptDownloaded:'✅ Reçu du rendez-vous téléchargé !',
         queuePreview:'📌 Rang estimé selon l’ordre d’inscription le <b>{date}</b> : <b>N° #{rank}</b> ({count} inscrit(s) ce jour).',
-        proRankReminder:'📌 Rappel de file : ce patient a le rang <b>#{rank}</b> le <b>{date}</b> • Créneau conseillé : <b>{suggested}</b> (fixez l’heure exacte avant de valider).',
+        proRankReminder:'📌 Rappel de file : patient rang <b>#{rank}</b> le <b>{date}</b> • Heure proposée par le patient : <b>{patientTime}</b> (conseillée : <b>{suggested}</b>) — acceptez ou modifiez l’heure avant de valider.',
         proRankLateWarn:'⚠️ Alerte logique : le patient a le rang #{rank}, mais l’heure choisie ({time}) est tardive ! Privilégiez un créneau plus tôt (ex : {suggested}).',
         proTitle:'🩺 Espace Médecins, Pharmacies & Cliniques', tabLogin:'Connexion', tabRegister:'Rejoignez-nous',
         loginEmail:'Adresse e-mail', loginPass:'Mot de passe', loginBtn:'Accéder au tableau de bord',
         regType:'Type d’établissement *', regOptD:'Médecin (Cabinet privé)', regOptP:'Pharmacie', regOptC:'Clinique pluridisciplinaire',
         regOptL:'Laboratoire d’analyses', regOptG:'Chirurgien-dentiste', regOptR:'Centre d’imagerie / Radio', regOptH:'Hôpital',
         regName:'Nom du médecin, pharmacie ou clinique *', regSpec:'Spécialité *', regServices:'Services proposés *',
-        regAddr:'Adresse et Wilaya *', regHours:'Horaires d’ouverture *', regPhone:'Téléphone professionnel *',
+        regAddr:'Adresse et Wilaya *', regHours:'Horaires d’ouverture (sélection auto) *', regPhone:'Téléphone professionnel *',
         regEmail:'E-mail du compte *', regPass:'Mot de passe (6 caractères min.) *', regBtn:'Envoyer la demande',
         dashAppts:'Rendez-vous', dashEdit:'Profil & Carte', saveProfileBtn:'💾 Enregistrer les modifications', logoutBtn:'🚪 Déconnexion',
         btnShareLocReg:'Partager ma position sur la carte', btnShareLocEdit:'Mettre à jour ma position GPS automatiquement',
         locFetching:'⏳ Localisation GPS en cours...', locUpdatedAuto:'✅ Position mise à jour automatiquement dans votre compte !',
         locCaptured:'✅ Coordonnées enregistrées', locNotSet:'Position carte non définie', locUnsupported:'Géolocalisation indisponible',
         kpiTotal:'Total RDV', kpiConfirmed:'Confirmés', kpiPending:'En attente',
-        subDurationLbl:'Durée de l’abonnement', subCountdownLbl:'Compte à rebours restant', subExpiresLbl:'Date d’expiration',
+        subDurationLbl:'Pack & Durée', subCountdownLbl:'Compte à rebours restant', subExpiresLbl:'Date d’expiration',
         subStatusLbl:'Statut de l’abonnement', subInactive:'Non activé', subExpired:'Expiré',
         plan1m:'1 mois (30 jours)', plan3m:'3 mois (90 jours)', plan6m:'6 mois (180 jours)', plan12m:'1 an (365 jours)',
-        daysUnit:'j', hoursUnit:'h',
-        lastWeekWarn:'⚠️ <b>Alerte importante :</b> Votre abonnement expire bientôt (reste <b>{rem}</b>). Contactez l’administration pour renouveler afin de garder votre visibilité et vos RDV.',
-        renewContactBtn:'📞 Contacter l’administration pour renouveler',
-        pendingBoxHtml:'<b>🎉 Félicitations ! Votre dossier professionnel a été reçu.</b><br>Pour apparaître devant des milliers de patients dans votre wilaya :<ul><li>✅ Réception des RDV selon l’ordre d’arrivée.</li><li>✅ Priorité dans la recherche avec carte.</li><li>✅ Badge officiel de confiance.</li></ul><b>Contactez-nous maintenant pour activer votre abonnement :</b><button onclick="closeModal(\'proModal\'); openSupportModal();" class="btn-primary" style="margin-top:8px;">🚀 Activer mon compte (Appel / WhatsApp)</button>',
+        daysUnit:'j', hoursUnit:'h', minsUnit:'min',
+        lastWeekWarn:'⚠️ <b>Alerte importante :</b> Votre abonnement expire bientôt (reste <b>{rem}</b>). Contactez l’administration sur WhatsApp pour renouveler.',
+        renewContactBtn:'💬 Renouveler via WhatsApp',
+        pendingBoxHtml:'<b>🎉 Félicitations ! Votre dossier professionnel a été reçu.</b><br>Pour activer votre formule choisie (<b>{plan}</b>), contactez l’administration sur WhatsApp uniquement (infos pré-remplies) :<button onclick="openProWhatsAppWithPlan()" class="btn-primary" style="margin-top:8px;background:#16a34a;">💬 Activer via WhatsApp</button>',
         noProAppts:'Aucun rendez-vous enregistré pour le moment.',
-        confirmTimeBtn:'✅ Fixer l’heure & valider',
+        confirmTimeBtn:'✅ Valider l’heure & approuver',
         toastFillReq:'Veuillez remplir correctement les champs requis',
-        toastPhoneRequired:'Veuillez saisir un numéro de téléphone valide (obligatoire pour réserver)',
-        toastLoginRequiredForBook:'Veuillez vous connecter à votre compte et ajouter un numéro de téléphone pour réserver',
-        toastPassShort:'Le mot de passe doit contenir au moins 6 caractères',
+        toastPhoneRequired:'Veuillez saisir un numéro de téléphone valide',
+        toastLoginRequiredForBook:'Veuillez vous connecter avec votre téléphone et mot de passe pour réserver',
+        toastPassShort:'Le mot de passe doit contenir au moins 4 caractères',
         toastBooked:'✅ RDV enregistré le {date} à {time} ! Votre rang est #{rank}',
-        toastTimeSaved:'✅ Heure fixée et RDV validé pour le patient !',
+        toastTimeSaved:'✅ Heure validée et RDV approuvé pour le patient !',
         toastEnterTime:'Veuillez sélectionner l’heure exacte (HH:MM) avant de valider',
         toastProfileSaved:'✅ Informations et position mises à jour !',
         toastLoggedOut:'Déconnexion effectuée',
         defaultAdText:'Multipliez vos patients ! Affichez votre cabinet, pharmacie ou laboratoire sur l’accueil de SEHATI.',
-        uModalTitle:'👤 Compte utilisateur', uTabLogin:'Connexion', uTabRegister:'Nouveau compte',
-        uLblLoginEmail:'Adresse e-mail *', uLblLoginPass:'Mot de passe *', uBtnLogin:'Connexion',
-        uLblRegName:'Nom et prénom *', uLblRegEmail:'Adresse e-mail *', uLblRegPass:'Créer un mot de passe (6 car. min) *',
-        uBtnRegister:'Créer le compte et envoyer la vérification',
-        uBtnCheckEmailVerified:'✅ J’ai vérifié mon e-mail',
-        uEmailSentNotice:'📩 Un lien de vérification a été envoyé à ({email}). Validez-le dans votre boîte e-mail puis cliquez sur « J’ai vérifié mon e-mail » ou connectez-vous.',
-        uEmailNotVerifiedYet:'⚠️ Adresse e-mail non encore vérifiée. Ouvrez le lien reçu par e-mail d’abord.',
-        uPhoneRequiredNotice:'📱 Ajoutez votre numéro de téléphone ; il est obligatoire pour prendre un RDV.',
+        uModalTitle:'👤 Compte utilisateur', uTabLogin:'Connexion', uTabRegister:'Nouveau compte', uTabForgot:'Mot de passe oublié ?',
+        uLblLoginPhone:'Numéro de téléphone *', uLblLoginPass:'Mot de passe *', uBtnLogin:'Connexion',
+        uBtnOpenForgotShortcut:'🔑 Mot de passe oublié ? Récupérer avec le n° de série',
+        uLblRegName:'Nom et prénom *', uLblRegPhone:'Numéro de téléphone *', uLblRegPass:'Créer un mot de passe (4 car. min) *',
+        uBtnRegister:'Créer le compte',
+        uForgotNotice:'🔑 Saisissez votre numéro de téléphone et le numéro de série copié depuis votre compte pour réinitialiser le mot de passe.',
+        uLblForgotPhone:'Numéro de téléphone enregistré *', uLblForgotSerial:'Numéro de série du compte *', uLblForgotNewPass:'Nouveau mot de passe *',
+        uBtnResetPass:'🔄 Réinitialiser et se connecter',
+        uSerialTitleLbl:'🔐 Numéro de série de votre compte',
+        uBtnCopySerial:'📋 Copier',
+        uSerialCopiedMsg:'✅ Numéro de série copié ! Conservez-le en cas d’oubli du mot de passe.',
+        uSerialWarnNote:'⚠️ <b>Important :</b> Copiez et conservez ce numéro de série ; il est requis si vous oubliez votre mot de passe.',
+        uAccountCreatedSerialMsg:'✅ Compte créé ! Votre n° de série est {serial} — copiez-le et gardez-le.',
+        uInvalidCredentials:'❌ Numéro de téléphone ou mot de passe incorrect',
+        uInvalidSerialReset:'❌ Numéro de téléphone ou numéro de série invalide',
+        uPhoneAlreadyExists:'⚠️ Ce numéro est déjà inscrit. Connectez-vous ou utilisez Mot de passe oublié.',
         uTabEditTxt:'Modifier compte', uTabApptsTxt:'Mes RDV', uTabMedsTxt:'Archive Médocs',
-        uLblEditFullName:'Nom et prénom', uLblEditEmail:'Adresse e-mail', uLblEditPhone:'Téléphone (obligatoire pour RDV) *',
+        uLblEditFullName:'Nom et prénom', uLblEditPhone:'Téléphone *', uLblEditNewPass:'Nouveau mot de passe (optionnel)',
         uBtnSaveEdit:'💾 Enregistrer', uBtnLogout:'🚪 Déconnexion', uSavedMsg:'✅ Profil mis à jour',
         uNoArchAppts:'Aucun RDV dans votre archive.', uNoArchMeds:'Aucune recherche de médicament dans votre archive.',
         medModalTitle:'💊 Mon Médoc — Recherche de médicament indisponible',
@@ -1697,12 +1745,14 @@
         localDataDeletedMsg:'✅ Local session and request data cleared',
         adminAuthRequired:'⚠️ Verified Firebase administrator account required',
         adminLoginFailed:'❌ Administrator privileges denied for this account',
-        ecgSoundOn:'💓 Sharp continuous ECG monitor sound enabled in app',
+        ecgSoundOn:'💓 Continuous ECG monitor sound enabled in app',
         ecgSoundOff:'🔇 ECG sound muted',
         phoneNotifNewApptTitle:'New Booking on SEHATI',
         phoneNotifNewApptBody:'New booking from {patient} on {date} at {time}.',
         phoneNotifApprovedTitle:'Booking Approved',
         phoneNotifApprovedBody:'Your booking at {place} is confirmed • Rank #{rank} • Time: {time}.',
+        phoneNotifReminderTitle:'⏰ Upcoming Appointment Reminder',
+        phoneNotifReminderBody:'Your appointment at {place} is in {rem} ({time} • Rank #{rank}).',
         search:'Search doctor, pharmacy, clinic, service, or wilaya...', emerg:"🚨 Emergency Numbers (Direct Call)",
         e1:'Civil Protection', e2:'Police', e3:'Gendarmerie', e4:'Ambulance',
         all:'All', fav:'Favorites', d:'Doctors', c:'Clinics', p:'Pharmacies', h:'Hospitals', l:'Labs', g:'Dentists', r:'Radiology',
@@ -1713,69 +1763,95 @@
         proDeletedFinalMsg:'🗑️ Professional account deleted permanently',
         userDeletedFinalMsg:'🗑️ User account deleted permanently',
         noUsersRegistered:'No registered user accounts found.',
-        supTitle:'💬 Support, Subscriptions & Advertising',
-        supPitch:'Welcome to <b>SEHATI.dz</b>:<br>• Activate your pro account (doctor / pharmacy / clinic) for appointment booking.<br>• Book a featured ad slot on the home screen.<br>• For support or inquiries, contact administration directly:',
-        supCall:'📞 Direct Call to Admin', supWa:'💬 Instant WhatsApp Message',
+        supTitle:'💬 Support & Subscriptions (WhatsApp Only)',
+        supPitch:'Welcome to <b>SEHATI.dz</b>:<br>• <b>Base Plan (2000 DA/mo):</b> directory listing and appointment queue.<br>• <b>Pro Plan (2500 DA/mo):</b> Base features + <b>official verified badge</b>.<br>• <b>Max Plan (3000 DA/mo):</b> Pro features + <b>verified badge</b> + <b>gold « Featured » badge</b> & top search priority.<br>• Contact administration directly via WhatsApp only:',
+        supWa:'💬 Message Admin on WhatsApp',
+        planChooseLbl:'Choose Monthly Subscription Plan *',
+        planBaseTitle:'Base Plan',
+        planBasePrice:'2000 DA / mo',
+        planBaseDesc:'Public directory visibility by wilaya, appointment receiving & queue management (no verified or Featured badge).',
+        planProTitle:'Pro Plan',
+        planProPrice:'2500 DA / mo',
+        planProDesc:'All Base features + official blue verified badge to boost patient trust and credibility.',
+        planMaxTitle:'Max Plan',
+        planMaxPrice:'3000 DA / mo',
+        planMaxDesc:'All Pro features + verified badge + gold « Featured » badge with top search priority.',
+        autoHours24:'Open 24/7',
+        autoHoursFrom:'From',
+        autoHoursTo:'To',
+        daySat:'Sat', daySun:'Sun', dayMon:'Mon', dayTue:'Tue', dayWed:'Wed', dayThu:'Thu', dayFri:'Fri',
         bookTitle:'📅 Book a Medical Appointment', lblName:'Full Name *', lblPhone:'Phone Number for Confirmation (Required) *',
-        lblDate:'Preferred Date *', lblExactTime:'Preferred Time *',
+        lblDate:'Preferred Date (1 booking per day) *', lblExactTime:'Preferred Exact Hour *',
         workingHoursLbl:'🕒 Practitioner working hours: {hours}',
+        alreadyBookedDayMsg:'⚠️ You already have an appointment on <b>{date}</b>! Only 1 booking per day is allowed; please pick the next day or upcoming dates.',
         timeTakenMsg:'⚠️ Time <b>{time}</b> is already booked on <b>{date}</b>. Pick an available slot below:',
         availableSlotsTitle:'✅ Available slots on {date} (tap to select):',
         noSlotsLeftMsg:'❌ No open slots left on this date within working hours. Choose another date.',
         lblNote:'Visit Reason / Service (Optional)', confirmBook:'✅ Confirm Appointment Request',
-        myApptsTitle:'📋 My Appointments & Queue Position',
-        myApptsLockedNotice:'🔒 Appointments are visible only when signed in to an active account. Sign in with your email and password to view your appointments.',
-        goLoginBtn:'Sign In with Email & Password',
+        myApptsTitle:'📋 My Appointments & Countdown',
+        myApptsLockedNotice:'🔒 Appointments and countdown appear when signed in. Sign in with your phone number and password.',
+        goLoginBtn:'Sign In with Phone & Password',
         noApptsFound:'No appointments found for your account yet.',
         rankLabel:'Rank', confirmedBadge:'✅ Approved • On List', rejectedBadge:'❌ Not Confirmed', pendingBadge:'⏳ Pending Approval',
         arrivalTimeMsg:'⏰ Scheduled arrival time: {time} (to avoid waiting in the lobby)',
-        waitDoctorTimeMsg:'⏰ The professional will set the exact hour before approving.',
+        waitDoctorTimeMsg:'⏰ Proposed hour: {time} — the professional can accept or adjust it before approving.',
+        countdownLeftLbl:'⏳ Time remaining: {rem}',
+        countdownArrivedLbl:'🔔 It is time for your appointment!',
+        countdownPassedLbl:'✔️ Appointment time has passed',
         downloadReceiptBtn:'📥 Download Official Receipt',
         receiptDownloaded:'✅ Appointment receipt downloaded!',
         queuePreview:'📌 Estimated first-come queue rank on <b>{date}</b>: <b>#{rank}</b> ({count} registered on this day).',
-        proRankReminder:'📌 Queue Reminder: This patient is <b>#{rank}</b> on <b>{date}</b> • Suggested time for rank: <b>{suggested}</b> (set exact hour before approving).',
+        proRankReminder:'📌 Queue Reminder: Patient rank <b>#{rank}</b> on <b>{date}</b> • Patient proposed <b>{patientTime}</b> (suggested for rank: <b>{suggested}</b>) — accept or adjust the hour before approving.',
         proRankLateWarn:'⚠️ Logic Warning: Patient rank is #{rank}, yet selected hour ({time}) is late! Consider an earlier time matching their rank (e.g. {suggested}).',
         proTitle:'🩺 Doctors, Pharmacies & Clinics Portal', tabLogin:'Sign In', tabRegister:'Join Us',
         loginEmail:'Email Address', loginPass:'Password', loginBtn:'Enter Dashboard',
         regType:'Facility Type *', regOptD:'Doctor (Private Clinic)', regOptP:'Pharmacy', regOptC:'Multi-specialty Clinic',
         regOptL:'Medical Lab', regOptG:'Dentist', regOptR:'Radiology Center', regOptH:'Hospital',
         regName:'Doctor, Pharmacy, or Clinic Name *', regSpec:'Specialty *', regServices:'Services Offered *',
-        regAddr:'Address & Wilaya *', regHours:'Working Hours *', regPhone:'Professional Phone *',
+        regAddr:'Address & Wilaya *', regHours:'Working Hours (Auto Picker) *', regPhone:'Professional Phone *',
         regEmail:'Account Email *', regPass:'Password (min. 6 chars) *', regBtn:'Submit Request',
         dashAppts:'Appointments', dashEdit:'Profile & Map', saveProfileBtn:'💾 Save Changes', logoutBtn:'🚪 Sign Out',
         btnShareLocReg:'Share My Location on Maps', btnShareLocEdit:'Auto-Update & Share My Map Location',
         locFetching:'⏳ Detecting GPS location...', locUpdatedAuto:'✅ Location updated automatically in your profile!',
         locCaptured:'✅ Coordinates captured', locNotSet:'Map location not set yet', locUnsupported:'Geolocation unavailable or denied',
         kpiTotal:'Total Appts', kpiConfirmed:'Confirmed', kpiPending:'Pending',
-        subDurationLbl:'Subscription Duration', subCountdownLbl:'Remaining Countdown', subExpiresLbl:'Expires On',
+        subDurationLbl:'Plan & Duration', subCountdownLbl:'Remaining Countdown', subExpiresLbl:'Expires On',
         subStatusLbl:'Subscription Status', subInactive:'Not Activated', subExpired:'Expired',
         plan1m:'1 Month (30 days)', plan3m:'3 Months (90 days)', plan6m:'6 Months (180 days)', plan12m:'1 Year (365 days)',
-        daysUnit:'d', hoursUnit:'h',
-        lastWeekWarn:'⚠️ <b>Important Reminder:</b> Your subscription is ending soon (<b>{rem}</b> left). Contact administration to renew and keep your listing & bookings active.',
-        renewContactBtn:'📞 Contact Admin to Renew Subscription',
-        pendingBoxHtml:'<b>🎉 Congratulations! Your professional profile has been received.</b><br>To appear before thousands of patients in your wilaya:<ul><li>✅ Receive appointments in first-come order.</li><li>✅ Priority search placement with map location.</li><li>✅ Official verified badge.</li></ul><b>Contact us now to activate your subscription:</b><button onclick="closeModal(\'proModal\'); openSupportModal();" class="btn-primary" style="margin-top:8px;">🚀 Activate Account (Call / WhatsApp)</button>',
+        daysUnit:'d', hoursUnit:'h', minsUnit:'m',
+        lastWeekWarn:'⚠️ <b>Important Reminder:</b> Your subscription is ending soon (<b>{rem}</b> left). Message administration on WhatsApp to renew.',
+        renewContactBtn:'💬 Renew via WhatsApp',
+        pendingBoxHtml:'<b>🎉 Congratulations! Your professional profile has been received.</b><br>To activate your chosen plan (<b>{plan}</b>), message administration via WhatsApp only (plan details pre-filled):<button onclick="openProWhatsAppWithPlan()" class="btn-primary" style="margin-top:8px;background:#16a34a;">💬 Activate via WhatsApp</button>',
         noProAppts:'No appointments booked yet.',
-        confirmTimeBtn:'✅ Set Hour & Approve',
+        confirmTimeBtn:'✅ Confirm Hour & Approve',
         toastFillReq:'Please fill in required fields properly',
-        toastPhoneRequired:'Please enter a valid phone number (required for booking)',
-        toastLoginRequiredForBook:'Please sign in to your account and add your phone number to book an appointment',
-        toastPassShort:'Password must be at least 6 characters',
+        toastPhoneRequired:'Please enter a valid phone number',
+        toastLoginRequiredForBook:'Please sign in with your phone number and password first to book an appointment',
+        toastPassShort:'Password must be at least 4 characters',
         toastBooked:'✅ Appointment booked on {date} at {time}! Your rank is #{rank}',
-        toastTimeSaved:'✅ Exact time set and appointment approved!',
+        toastTimeSaved:'✅ Exact time confirmed and appointment approved!',
         toastEnterTime:'Please set the exact time (HH:MM) before approving',
         toastProfileSaved:'✅ Profile and location updated!',
         toastLoggedOut:'Signed out',
         defaultAdText:'Grow your patient reach! Feature your clinic, pharmacy, or lab on the main screen of SEHATI.',
-        uModalTitle:'👤 User Account', uTabLogin:'Sign In', uTabRegister:'New Account',
-        uLblLoginEmail:'Email Address *', uLblLoginPass:'Password *', uBtnLogin:'Sign In',
-        uLblRegName:'Full Name *', uLblRegEmail:'Email Address *', uLblRegPass:'Create Password (min 6 chars) *',
-        uBtnRegister:'Create Account & Send Verification',
-        uBtnCheckEmailVerified:'✅ I Verified My Email',
-        uEmailSentNotice:'📩 A verification link was sent to ({email}). Open your inbox, verify your email, then tap « I Verified My Email » or sign in.',
-        uEmailNotVerifiedYet:'⚠️ Email address not verified yet. Please open the verification link in your email first.',
-        uPhoneRequiredNotice:'📱 Add your phone number; a phone number is required to book appointments.',
+        uModalTitle:'👤 User Account', uTabLogin:'Sign In', uTabRegister:'New Account', uTabForgot:'Forgot Password?',
+        uLblLoginPhone:'Phone Number *', uLblLoginPass:'Password *', uBtnLogin:'Sign In',
+        uBtnOpenForgotShortcut:'🔑 Forgot password? Recover with Serial Number',
+        uLblRegName:'Full Name *', uLblRegPhone:'Phone Number *', uLblRegPass:'Create Password (min 4 chars) *',
+        uBtnRegister:'Create Account',
+        uForgotNotice:'🔑 Enter your phone number and the serial code copied from your account to set a new password immediately.',
+        uLblForgotPhone:'Registered Phone Number *', uLblForgotSerial:'Account Serial Number *', uLblForgotNewPass:'New Password *',
+        uBtnResetPass:'🔄 Set New Password & Sign In',
+        uSerialTitleLbl:'🔐 Your Account Serial Number',
+        uBtnCopySerial:'📋 Copy',
+        uSerialCopiedMsg:'✅ Serial number copied! Keep it safe to recover your account if you forget your password.',
+        uSerialWarnNote:'⚠️ <b>Important:</b> Copy and save this serial number; you will need it to recover your account if you forget your password.',
+        uAccountCreatedSerialMsg:'✅ Account created! Your serial number is {serial} — please copy and save it.',
+        uInvalidCredentials:'❌ Incorrect phone number or password',
+        uInvalidSerialReset:'❌ Phone number or serial number does not match',
+        uPhoneAlreadyExists:'⚠️ This phone number is already registered. Sign in or use Forgot Password.',
         uTabEditTxt:'Edit Account', uTabApptsTxt:'My Appts', uTabMedsTxt:'My Med Archive',
-        uLblEditFullName:'Full Name', uLblEditEmail:'Email Address', uLblEditPhone:'Phone Number (Required for Booking) *',
+        uLblEditFullName:'Full Name', uLblEditPhone:'Phone Number *', uLblEditNewPass:'New Password (optional)',
         uBtnSaveEdit:'💾 Save Changes', uBtnLogout:'🚪 Sign Out', uSavedMsg:'✅ Account details updated',
         uNoArchAppts:'No appointments in your archive yet.', uNoArchMeds:'No medicine requests in your archive yet.',
         medModalTitle:'💊 My Meds — Search Unavailable Medicine',
@@ -1798,10 +1874,7 @@
       document.getElementById('privacyModal').classList.add('open');
     }
 
-    async function deleteUserSessionAndData() {
-      if (window.fbReady && window.fb.auth && window.fb.auth.currentUser) {
-        try { await window.fb.signOut(window.fb.auth); } catch (_) {}
-      }
+    function deleteUserSessionAndData() {
       window.clearActiveUserSessionOnSignOut();
       showToast(tr('localDataDeletedMsg'));
     }
@@ -1835,23 +1908,12 @@
     }
 
     function applyAdminConfigToUI() {
-      document.getElementById('supCallLink').href = `tel:${adminConfig.phone}`;
-      document.getElementById('supWaLink').href = `https://wa.me/${adminConfig.wa}`;
+      const waClean = String(adminConfig.wa || '213550000000').replace(/[^0-9]/g, '');
+      const defaultWaText = encodeURIComponent('مرحباً إدارة صحتي SEHATI.dz، أرغب في الاستفسار حول الاشتراكات (Base 2000 DA / Pro 2500 DA / Max 3000 DA) أو الإعلان.');
+      document.getElementById('supWaLink').href = `https://wa.me/${waClean}?text=${defaultWaText}`;
       updateGoldTickerState();
       syncEcgSoundLoop();
     }
-
-    window.loadCloudAdminSettings = async function() {
-      if (!window.fbReady) return;
-      try {
-        const snap = await window.fb.getDoc(window.fb.doc(window.fb.db, "app_config", "admin"));
-        if (snap.exists()) {
-          adminConfig = { ...adminConfig, ...snap.data() };
-          localStorage.setItem('sehati_admin_cfg', JSON.stringify(adminConfig));
-          applyAdminConfigToUI();
-        }
-      } catch (e) {}
-    };
 
     let logoTapCount = 0, logoTapTimer = null;
     function handleSecretLogoTap() {
@@ -1877,7 +1939,7 @@
       {id:'dz_1',tp:'h',approved:true,verified:false,nm_ar:'المستشفى الجامعي مصطفى باشا',nm_fr:'CHU Mustapha Pacha',nm_en:'Mustapha Pacha University Hospital',sp_ar:'مستشفى جامعي - جميع التخصصات والإستعجالات',sp_fr:'CHU - Toutes spécialités & Urgences',sp_en:'University Hospital - All Specialties & ER',srv_ar:'إستعجالات 24/24، جراحة، طب القلب، طب الأطفال، تحاليل وأشعة',srv_fr:'Urgences 24/24, Chirurgie, Cardiologie, Pédiatrie, Labo & Imagerie',srv_en:'24/7 ER, Surgery, Cardiology, Pediatrics, Lab & Imaging',ad_ar:'ساحة أول ماي، الجزائر الوسطى، الجزائر',ad_fr:'Place du 1er Mai, Alger-Centre, Alger',ad_en:'1er Mai Square, Algiers Center, Algeria',hr_ar:'مفتوح 24 ساعة / 7 أيام',hr_fr:'Ouvert 24h/24 - 7j/7',hr_en:'Open 24/7',ph:'021235555',lat:36.7628,lng:3.0536,feat:false,canBook:false},
       {id:'dz_2',tp:'h',approved:true,verified:false,nm_ar:'المستشفى الجامعي فرانس فانون - البليدة',nm_fr:'CHU Frantz Fanon - Blida',nm_en:'Frantz Fanon University Hospital - Blida',sp_ar:'مستشفى جامعي - مركز مكافحة السرطان والإستعجالات',sp_fr:'CHU - Centre Anti-Cancer & Urgences',sp_en:'University Hospital - Cancer Center & ER',srv_ar:'إستعجالات، طب الأورام، جراحة الأعصاب، أمراض القلب، مخبر مركزي',srv_fr:'Urgences, Oncologie, Neurochirurgie, Cardiologie, Laboratoire central',srv_en:'ER, Oncology, Neurosurgery, Cardiology, Central Lab',ad_ar:'طريق زعبانة، البليدة',ad_fr:'Route de Zabana, Blida',ad_en:'Zabana Road, Blida',hr_ar:'مفتوح 24 ساعة / 7 أيام',hr_fr:'Ouvert 24h/24 - 7j/7',hr_en:'Open 24/7',ph:'025418888',lat:36.4795,lng:2.8124,feat:false,canBook:false},
       {id:'dz_3',tp:'h',approved:true,verified:false,nm_ar:'المؤسسة العمومية الإستشفائية - مفتاح',nm_fr:'EPH Meftah - Hôpital',nm_en:'Meftah Public Hospital',sp_ar:'مستشفى عمومي - إستعجالات طبية وجراحية',sp_fr:'Hôpital Public - Urgences',sp_en:'Public Hospital - Medical & Surgical ER',srv_ar:'إستعجالات 24/24، طب عام، أمومة وطفولة، أشعة وتحاليل',srv_fr:'Urgences 24/24, Médecine générale, Maternité, Radiologie',srv_en:'24/7 ER, General Medicine, Maternity, Radiology & Lab',ad_ar:'مفتاح، ولاية البليدة',ad_fr:'Meftah, Wilaya de Blida',ad_en:'Meftah, Blida Province',hr_ar:'مفتوح 24 ساعة / 7 أيام',hr_fr:'Ouvert 24h/24 - 7j/7',hr_en:'Open 24/7',ph:'025331212',lat:36.6203,lng:3.2225,feat:false,canBook:false},
-      {id:'dz_4',tp:'c',approved:true,verified:false,nm_ar:'عيادة الأزهر الطبية الجراحية - الجزائر',nm_fr:'Clinique El Azhar - Alger',nm_en:'El Azhar Medical & Surgical Clinic - Algiers',sp_ar:'عيادة خاصة متعددة التخصصات',sp_fr:'Clinique Médico-Chirurgicale',sp_en:'Multi-Specialty Private Clinic',srv_ar:'جراحة القلب، القسطرة، سكانير وإيريم (IRM)، إستعجالات 24/24',srv_fr:'Chirurgie cardiaque, Cathétérisme, Scanner & IRM, Urgences 24/24',srv_en:'Cardiac Surgery, Catheterization, CT & MRI, 24/7 ER',ad_ar:'دالي إبراهيم، الجزائر العاصمة',ad_fr:'Dely Ibrahim, Alger',ad_en:'Dely Ibrahim, Algiers',hr_ar:'مفتوح 24 ساعة / 7 أيام',hr_fr:'Ouvert 24h/24',hr_en:'Open 24/7',ph:'023304040',lat:36.7575,lng:2.9814,feat:false,canBook:true}
+      {id:'dz_4',tp:'c',approved:true,verified:false,nm_ar:'عيادة الأزهر الطبية الجراحية - الجزائر',nm_fr:'Clinique El Azhar - Alger',nm_en:'El Azhar Medical & Surgical Clinic - Algiers',sp_ar:'عيادة خاصة متعددة التخصصات',sp_fr:'Clinique Médico-Chirurgicale',sp_en:'Multi-Specialty Private Clinic',srv_ar:'جراحة القلب، القسطرة، سكانير وإيريم (IRM)، إستعجالات 24/24',srv_fr:'Chirurgie cardiaque, Cathétérisme, Scanner & IRM, Urgences 24/24',srv_en:'Cardiac Surgery, Catheterization, CT & MRI, 24/7 ER',ad_ar:'دالي إبراهيم، الجزائر العاصمة',ad_fr:'Dely Ibrahim, Alger',ad_en:'Dely Ibrahim, Algiers',hr_ar:'مفتوح 24 ساعة / 7 أيام',hr_fr:'Ouvert 24h/24 - 7j/7',hr_en:'Open 24/7',ph:'023304040',lat:36.7575,lng:2.9814,feat:false,canBook:true}
     ];
 
     function getLocalizedField(item, prefix) {
@@ -1895,6 +1957,21 @@
       return Number(item.subscriptionExpiresAt) > Date.now();
     }
 
+    function isProMaxTier(item) {
+      if (!isAdminActivatedPro(item)) return false;
+      const tier = String(item.planTier || '').toLowerCase();
+      if (tier === 'max') return true;
+      if (!tier && item.feat === true) return true;
+      return false;
+    }
+
+    function getPlanDisplayInfo(tierKey) {
+      const t = String(tierKey || 'pro').toLowerCase();
+      if (t === 'base') return { key: 'base', name: 'Base (2000 DA)', price: '2000 DA' };
+      if (t === 'max') return { key: 'max', name: 'Max (3000 DA)', price: '3000 DA' };
+      return { key: 'pro', name: 'Pro (2500 DA)', price: '2500 DA' };
+    }
+
     function getSubscriptionInfo(item) {
       const isDefaultOrImported = !item || String(item.id || '').startsWith('dz_') || String(item.id || '').startsWith('imp_');
       if (isDefaultOrImported) {
@@ -1903,11 +1980,13 @@
       const now = Date.now();
       const expiresAt = item.subscriptionExpiresAt ? Number(item.subscriptionExpiresAt) : null;
       const planMonths = Number(item.subscriptionMonths || 0);
-      const planLabel = planMonths === 1 ? tr('plan1m') :
-                        planMonths === 3 ? tr('plan3m') :
-                        planMonths === 6 ? tr('plan6m') :
-                        planMonths === 12 ? tr('plan12m') :
-                        (item.subscriptionLabel || '-');
+      const tierBadge = getPlanDisplayInfo(item.planTier || 'pro').name;
+      const durLabel = planMonths === 1 ? tr('plan1m') :
+                       planMonths === 3 ? tr('plan3m') :
+                       planMonths === 6 ? tr('plan6m') :
+                       planMonths === 12 ? tr('plan12m') :
+                       (item.subscriptionLabel || '-');
+      const planLabel = `${tierBadge} • ${durLabel}`;
 
       if (!item.approved || !expiresAt) {
         return { isPro: true, isActive: false, label: planLabel, remainingDays: 0, remainingText: tr('subInactive'), expiresAt, isLastWeek: false };
@@ -2003,6 +2082,7 @@
         apptSnap.forEach(d => remoteAppts.push({ id: d.id, ...d.data() }));
         if (remoteAppts.length) {
           localAppointments = remoteAppts;
+          deduplicateDailyAppointments();
           localStorage.setItem('sehati_appointments', JSON.stringify(localAppointments));
         }
 
@@ -2011,6 +2091,7 @@
         updateMyApptsBadge();
         window.updateHeaderAlertBadges();
         window.updateHeaderProBadge();
+        checkUpcomingAppointmentReminders();
         if (isAdminUnlocked) {
           renderAdminDashboardAll();
         }
@@ -2035,6 +2116,146 @@
       const leftPos = btn.offsetLeft + 9;
       ind.style.width = w + 'px';
       ind.style.transform = `translateX(${leftPos}px)`;
+    }
+
+    /* بناء بطاقات باقات الاشتراك Base / Pro / Max */
+    function renderSubscriptionPlanCards() {
+      const box = document.getElementById('regPlansGrid');
+      if (!box) return;
+      const plans = [
+        {
+          key: 'base',
+          title: tr('planBaseTitle'),
+          price: tr('planBasePrice'),
+          desc: tr('planBaseDesc'),
+          badges: ''
+        },
+        {
+          key: 'pro',
+          title: tr('planProTitle'),
+          price: tr('planProPrice'),
+          desc: tr('planProDesc'),
+          badges: renderVerifiedBadgeHtml(tr('verifiedLbl'))
+        },
+        {
+          key: 'max',
+          title: tr('planMaxTitle'),
+          price: tr('planMaxPrice'),
+          desc: tr('planMaxDesc'),
+          badges: `${renderVerifiedBadgeHtml(tr('verifiedLbl'))} <span class="pro-gold-badge card-inline">${tr('featuredProTag')}</span>`
+        }
+      ];
+
+      box.innerHTML = plans.map(p => `
+        <div class="plan-card ${selectedProPlanTier === p.key ? 'selected' : ''}" onclick="selectProPlanTier('${p.key}')">
+          <div class="plan-card-head">
+            <span class="plan-title">${p.title} ${p.badges}</span>
+            <span class="plan-price">${p.price}</span>
+          </div>
+          <div class="plan-desc">${p.desc}</div>
+        </div>
+      `).join('');
+    }
+
+    function selectProPlanTier(tierKey) {
+      selectedProPlanTier = tierKey;
+      renderSubscriptionPlanCards();
+    }
+
+    /* بناء محدد أوقات العمل الآلي */
+    const ALL_WEEK_DAYS = ['sat', 'sun', 'mon', 'tue', 'wed', 'thu', 'fri'];
+    const DAY_KEYS_MAP = {
+      sat: 'daySat', sun: 'daySun', mon: 'dayMon', tue: 'dayTue', wed: 'dayWed', thu: 'dayThu', fri: 'dayFri'
+    };
+
+    function formatAutoWorkingHours(mode, targetLang = lang) {
+      const st = autoHoursState[mode];
+      const pack = T[targetLang] || T.ar;
+      if (st.is24) {
+        return pack.autoHours24;
+      }
+      const chosenDays = ALL_WEEK_DAYS.filter(d => st.days.includes(d));
+      const daysStr = chosenDays.length
+        ? chosenDays.map(d => pack[DAY_KEYS_MAP[d]]).join('، ')
+        : pack.daySat;
+      return `${daysStr} (${st.start} - ${st.end})`;
+    }
+
+    function toggleAutoHours24(mode) {
+      autoHoursState[mode].is24 = !autoHoursState[mode].is24;
+      renderAutoHoursPicker(mode);
+    }
+
+    function toggleAutoWorkDay(mode, dayKey) {
+      const list = autoHoursState[mode].days;
+      if (list.includes(dayKey)) {
+        if (list.length > 1) {
+          autoHoursState[mode].days = list.filter(d => d !== dayKey);
+        }
+      } else {
+        autoHoursState[mode].days = [...list, dayKey];
+      }
+      renderAutoHoursPicker(mode);
+    }
+
+    function updateAutoWorkTime(mode, bound, val) {
+      const clean = normalizeTimeToHHMM(val);
+      if (!clean) return;
+      autoHoursState[mode][bound] = clean;
+      renderAutoHoursPicker(mode);
+    }
+
+    function renderAutoHoursPicker(mode) {
+      const box = document.getElementById(mode === 'reg' ? 'regAutoHoursBox' : 'editAutoHoursBox');
+      if (!box) return;
+      const st = autoHoursState[mode];
+      const previewText = formatAutoWorkingHours(mode, lang);
+
+      box.innerHTML = `
+        <div style="margin-bottom:8px;">
+          <button type="button" class="day-chip ${st.is24 ? 'on' : ''}" onclick="toggleAutoHours24('${mode}')">🕒 ${tr('autoHours24')}</button>
+        </div>
+        ${!st.is24 ? `
+          <div class="days-chips-row">
+            ${ALL_WEEK_DAYS.map(d => `
+              <button type="button" class="day-chip ${st.days.includes(d) ? 'on' : ''}" onclick="toggleAutoWorkDay('${mode}', '${d}')">${tr(DAY_KEYS_MAP[d])}</button>
+            `).join('')}
+          </div>
+          <div class="hours-time-grid">
+            <div>
+              <span style="font-size:.74rem;color:var(--muted);font-weight:700;display:block;">${tr('autoHoursFrom')}</span>
+              <input type="time" value="${st.start}" onchange="updateAutoWorkTime('${mode}', 'start', this.value)" style="padding:7px;border-radius:8px;border:1px solid var(--border);width:100%;" />
+            </div>
+            <div>
+              <span style="font-size:.74rem;color:var(--muted);font-weight:700;display:block;">${tr('autoHoursTo')}</span>
+              <input type="time" value="${st.end}" onchange="updateAutoWorkTime('${mode}', 'end', this.value)" style="padding:7px;border-radius:8px;border:1px solid var(--border);width:100%;" />
+            </div>
+          </div>
+        ` : ''}
+        <div class="hours-preview-pill">🕒 ${previewText}</div>
+      `;
+    }
+
+    function openProWhatsAppWithPlan() {
+      const prof = resolveActiveProProfile();
+      const waClean = String(adminConfig.wa || '213550000000').replace(/[^0-9]/g, '');
+      const planInfo = getPlanDisplayInfo(prof?.planTier || selectedProPlanTier || 'pro');
+      const proName = prof ? (getLocalizedField(prof, 'nm') || prof.nm_ar || '') : '';
+      const proSpec = prof ? (getLocalizedField(prof, 'sp') || prof.sp_ar || '') : '';
+      const msg = [
+        `السلام عليكم إدارة صحتي SEHATI.dz،`,
+        `أرغب في تفعيل حسابي المهني:`,
+        proName ? `• الاسم/المرفق: ${proName}` : '',
+        proSpec ? `• التخصص: ${proSpec}` : '',
+        `• الباقة المختارة: ${planInfo.name}`,
+        `---`,
+        `معلومات الباقات المتوفرة:`,
+        `- Base: 2000 DA/شهر (بدون توثيق أو مميز)`,
+        `- Pro: 2500 DA/شهر (علامة التوثيق)`,
+        `- Max: 3000 DA/شهر (علامة التوثيق + شارة مميز)`
+      ].filter(Boolean).join('\n');
+
+      window.open(`https://wa.me/${waClean}?text=${encodeURIComponent(msg)}`, '_blank');
     }
 
     function applyTranslationsToStaticUI() {
@@ -2062,7 +2283,6 @@
 
       document.getElementById('supTitle').textContent = tr('supTitle');
       document.getElementById('supPitchBox').innerHTML = tr('supPitch');
-      document.getElementById('supCallLink').textContent = tr('supCall');
       document.getElementById('supWaLink').textContent = tr('supWa');
 
       document.getElementById('bookTitle').textContent = tr('bookTitle');
@@ -2080,21 +2300,30 @@
       document.getElementById('userAccModalTitle').textContent = tr('uModalTitle');
       document.getElementById('uTabLogin').textContent = tr('uTabLogin');
       document.getElementById('uTabRegister').textContent = tr('uTabRegister');
-      document.getElementById('uLblLoginEmail').textContent = tr('uLblLoginEmail');
+      document.getElementById('uTabForgot').textContent = tr('uTabForgot');
+      document.getElementById('uLblLoginPhone').textContent = tr('uLblLoginPhone');
       document.getElementById('uLblLoginPass').textContent = tr('uLblLoginPass');
       document.getElementById('uBtnLogin').textContent = tr('uBtnLogin');
+      document.getElementById('uBtnOpenForgotShortcut').textContent = tr('uBtnOpenForgotShortcut');
       document.getElementById('uLblRegName').textContent = tr('uLblRegName');
-      document.getElementById('uLblRegEmail').textContent = tr('uLblRegEmail');
+      document.getElementById('uLblRegPhone').textContent = tr('uLblRegPhone');
       document.getElementById('uLblRegPass').textContent = tr('uLblRegPass');
       document.getElementById('uBtnRegister').textContent = tr('uBtnRegister');
-      document.getElementById('uBtnCheckEmailVerified').textContent = tr('uBtnCheckEmailVerified');
+      document.getElementById('uForgotNotice').textContent = tr('uForgotNotice');
+      document.getElementById('uLblForgotPhone').textContent = tr('uLblForgotPhone');
+      document.getElementById('uLblForgotSerial').textContent = tr('uLblForgotSerial');
+      document.getElementById('uLblForgotNewPass').textContent = tr('uLblForgotNewPass');
+      document.getElementById('uBtnResetPass').textContent = tr('uBtnResetPass');
+      document.getElementById('uSerialTitleLbl').textContent = tr('uSerialTitleLbl');
+      document.getElementById('uBtnCopySerial').textContent = tr('uBtnCopySerial');
+      document.getElementById('uSerialWarnNote').innerHTML = tr('uSerialWarnNote');
 
       document.getElementById('uTabEditTxt').textContent = tr('uTabEditTxt');
       document.getElementById('uTabApptsTxt').textContent = tr('uTabApptsTxt');
       document.getElementById('uTabMedsTxt').textContent = tr('uTabMedsTxt');
       document.getElementById('uLblEditFullName').textContent = tr('uLblEditFullName');
-      document.getElementById('uLblEditEmail').textContent = tr('uLblEditEmail');
       document.getElementById('uLblEditPhone').textContent = tr('uLblEditPhone');
+      document.getElementById('uLblEditNewPass').textContent = tr('uLblEditNewPass');
       document.getElementById('uBtnSaveEdit').textContent = tr('uBtnSaveEdit');
       document.getElementById('uBtnLogout').textContent = tr('uBtnLogout');
 
@@ -2114,6 +2343,7 @@
       document.getElementById('lblLoginEmail').textContent = tr('loginEmail');
       document.getElementById('lblLoginPass').textContent = tr('loginPass');
       document.getElementById('btnLoginSubmit').textContent = tr('loginBtn');
+      document.getElementById('lblChooseSubPlan').textContent = tr('planChooseLbl');
 
       document.getElementById('lblRegType').textContent = tr('regType');
       document.getElementById('regOptD').textContent = tr('regOptD');
@@ -2145,7 +2375,10 @@
       document.getElementById('lblEditPhone').textContent = tr('regPhone').replace(' *', '');
       document.getElementById('btnSaveProfile').textContent = tr('saveProfileBtn');
       document.getElementById('btnProLogout').textContent = tr('logoutBtn');
-      document.getElementById('pendingWarningBox').innerHTML = tr('pendingBoxHtml');
+
+      renderSubscriptionPlanCards();
+      renderAutoHoursPicker('reg');
+      renderAutoHoursPicker('edit');
 
       if (document.getElementById('privacyModal').classList.contains('open')) {
         openPrivacyModal();
@@ -2193,7 +2426,7 @@
     function closeModal(id) { document.getElementById(id).classList.remove('open'); }
     function openSupportModal() { document.getElementById('supportModal').classList.add('open'); }
 
-    /* رسوم جميع التخصصات الطبية على خلفية الوصل */
+    /* وصل الموعد الرسمي */
     function drawSpecialtyMotif(ctx, type, x, y, scale = 1, angle = 0) {
       ctx.save();
       ctx.translate(x, y);
@@ -2285,7 +2518,6 @@
         ctx.lineTo(9, 5);
         ctx.stroke();
       }
-
       ctx.restore();
     }
 
@@ -2412,6 +2644,75 @@
       showToast(tr('receiptDownloaded'));
     }
 
+    /* العدّاد العكسي للموعد والتذكير التلقائي بقرب الموعد */
+    function getAppointmentTargetTimestamp(appt) {
+      if (!appt || !appt.date) return null;
+      const timeStr = normalizeTimeToHHMM(appt.assignedTime) || normalizeTimeToHHMM(appt.exactTime) || '09:00';
+      const ts = Date.parse(`${appt.date}T${timeStr}:00`);
+      return Number.isNaN(ts) ? null : ts;
+    }
+
+    function formatApptCountdownString(diffMs) {
+      if (diffMs <= 0) return '';
+      const totalMins = Math.floor(diffMs / (1000 * 60));
+      const days = Math.floor(totalMins / (60 * 24));
+      const hours = Math.floor((totalMins % (60 * 24)) / 60);
+      const mins = totalMins % 60;
+      const parts = [];
+      if (days > 0) parts.push(`${days} ${tr('daysUnit')}`);
+      if (hours > 0 || days > 0) parts.push(`${hours} ${tr('hoursUnit')}`);
+      parts.push(`${mins} ${tr('minsUnit')}`);
+      return parts.join(' • ');
+    }
+
+    function checkUpcomingAppointmentReminders() {
+      if (!isUserAuthenticatedActive()) return;
+      const uPhone = getActiveUserPhone();
+      const uId = String(currentUserSession.id || '').trim();
+      const now = Date.now();
+
+      localAppointments.forEach(a => {
+        if (a.status !== 'confirmed') return;
+        const isMine = (uId && a.userId === uId) || (uPhone && normalizePhoneKey(a.patientPhone) === uPhone);
+        if (!isMine) return;
+
+        const targetTs = getAppointmentTargetTimestamp(a);
+        if (!targetTs) return;
+        const diffMs = targetTs - now;
+        if (diffMs <= 0 || diffMs > (2 * 60 * 60 * 1000)) return;
+
+        const remKey = `${a.id}_${a.date}_${a.assignedTime || a.exactTime}`;
+        if (notifiedApptReminderKeys.includes(remKey)) return;
+
+        notifiedApptReminderKeys.push(remKey);
+        localStorage.setItem('sehati_notified_reminders', JSON.stringify(notifiedApptReminderKeys));
+
+        const rank = getAppointmentQueueNumber(a);
+        const timeStr = normalizeTimeToHHMM(a.assignedTime) || a.assignedTime || normalizeTimeToHHMM(a.exactTime) || '';
+        const remStr = formatApptCountdownString(diffMs);
+
+        showToast(tr('phoneNotifReminderBody', { place: a.placeName || '', rem: remStr, time: timeStr, rank }));
+        triggerPhoneSystemNotification(
+          tr('phoneNotifReminderTitle'),
+          tr('phoneNotifReminderBody', { place: a.placeName || '', rem: remStr, time: timeStr, rank }),
+          `reminder-${a.id}`,
+          1
+        );
+      });
+    }
+
+    setInterval(() => {
+      checkUpcomingAppointmentReminders();
+      window.updateHeaderAlertBadges();
+      if (document.getElementById('myApptsModal').classList.contains('open') && isUserAuthenticatedActive()) {
+        renderMyAppointmentsModal();
+      }
+      if (document.getElementById('userAccountModal').classList.contains('open') && isUserAuthenticatedActive()) {
+        renderUserArchiveAppts();
+      }
+    }, 30000);
+
+    /* نظام حساب المستخدم المطور برقم الهاتف + كلمة المرور + الرقم التسلسلي */
     function openUserAccountModal() {
       markUserApprovedBookingsAsChecked();
       renderUserAccountModal();
@@ -2422,16 +2723,18 @@
     function switchUserAuthTab(tab) {
       document.getElementById('uTabLogin').classList.toggle('active', tab === 'login');
       document.getElementById('uTabRegister').classList.toggle('active', tab === 'register');
+      document.getElementById('uTabForgot').classList.toggle('active', tab === 'forgot');
       document.getElementById('uLoginPanel').style.display = tab === 'login' ? 'block' : 'none';
       document.getElementById('uRegisterPanel').style.display = tab === 'register' ? 'block' : 'none';
+      document.getElementById('uForgotPanel').style.display = tab === 'forgot' ? 'block' : 'none';
     }
 
     function switchUserDashTab(tab) {
-      document.getElementById('uDashTabEdit').classList.toggle('active', tab === 'edit');
       document.getElementById('uDashTabAppts').classList.toggle('active', tab === 'appts');
+      document.getElementById('uDashTabEdit').classList.toggle('active', tab === 'edit');
       document.getElementById('uDashTabMeds').classList.toggle('active', tab === 'meds');
-      document.getElementById('uDashEditPanel').style.display = tab === 'edit' ? 'block' : 'none';
       document.getElementById('uDashApptsPanel').style.display = tab === 'appts' ? 'block' : 'none';
+      document.getElementById('uDashEditPanel').style.display = tab === 'edit' ? 'block' : 'none';
       document.getElementById('uDashMedsPanel').style.display = tab === 'meds' ? 'block' : 'none';
       if (tab === 'appts') {
         markUserApprovedBookingsAsChecked();
@@ -2440,18 +2743,28 @@
       if (tab === 'meds') renderUserArchiveMeds();
     }
 
+    function copyUserSerialCode() {
+      const code = ensureCurrentUserHasSerial();
+      if (!code) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).catch(() => {});
+      }
+      showToast(tr('uSerialCopiedMsg'));
+    }
+
     function buildUserAppointmentsHtml() {
       if (!isUserAuthenticatedActive()) return '';
       const phone = getActiveUserPhone();
       const uId = String(currentUserSession.id || '').trim();
       const mine = localAppointments
-        .filter(a => (uId && a.userId === uId) || (phone && a.patientPhone === phone))
+        .filter(a => (uId && a.userId === uId) || (phone && normalizePhoneKey(a.patientPhone) === phone))
         .sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
 
       if (!mine.length) {
         return `<p style="text-align:center;color:var(--muted);padding:16px;">${tr('noApptsFound')}</p>`;
       }
 
+      const now = Date.now();
       return mine.map(a => {
         const rank = getAppointmentQueueNumber(a);
         const isConfirmed = a.status === 'confirmed';
@@ -2463,9 +2776,23 @@
             : `<span class="status-badge status-pending">${tr('pendingBadge')}</span>`;
 
         const timeLabel = normalizeTimeToHHMM(a.assignedTime) || a.assignedTime || normalizeTimeToHHMM(a.exactTime) || a.exactTime || '';
+        const targetTs = getAppointmentTargetTimestamp(a);
+        let countdownHtml = '';
+        if (!isRejected && targetTs) {
+          const diffMs = targetTs - now;
+          if (diffMs > 0) {
+            const isImminent = diffMs <= (2 * 60 * 60 * 1000);
+            countdownHtml = `<div class="appt-countdown-box ${isImminent ? 'imminent' : ''}"><span>${tr('countdownLeftLbl', { rem: formatApptCountdownString(diffMs) })}</span></div>`;
+          } else if (diffMs > -(2 * 60 * 60 * 1000)) {
+            countdownHtml = `<div class="appt-countdown-box imminent"><span>${tr('countdownArrivedLbl')}</span></div>`;
+          } else {
+            countdownHtml = `<div class="appt-countdown-box"><span>${tr('countdownPassedLbl')}</span></div>`;
+          }
+        }
+
         const arrivalTimeHtml = a.assignedTime
           ? `<div style="margin-top:6px;background:rgba(15,118,110,.12);border-inline-start:3px solid var(--primary);padding:6px 10px;border-radius:8px;font-weight:800;color:var(--primary);">${tr('arrivalTimeMsg', { time: a.assignedTime })}</div>`
-          : `<div style="margin-top:6px;color:var(--muted);font-size:.8rem;">${tr('waitDoctorTimeMsg')}</div>`;
+          : `<div style="margin-top:6px;color:var(--muted);font-size:.8rem;">${tr('waitDoctorTimeMsg', { time: timeLabel || '--:--' })}</div>`;
 
         return `
           <div class="appt-item">
@@ -2477,6 +2804,7 @@
               <span>📅 ${a.date} ${timeLabel ? `• 🕒 ${timeLabel}` : ''}</span>
               ${statusHtml}
             </div>
+            ${countdownHtml}
             ${arrivalTimeHtml}
             ${isConfirmed ? `<button type="button" onclick="downloadAppointmentReceipt('${a.id}')" class="btn-receipt">${tr('downloadReceiptBtn')}</button>` : ''}
           </div>
@@ -2498,7 +2826,7 @@
       if (!r || !isUserAuthenticatedActive()) return false;
       const uPhone = getActiveUserPhone();
       const uId = String(currentUserSession.id || '').trim();
-      return Boolean((uId && r.userId === uId) || (uPhone && r.phone === uPhone));
+      return Boolean((uId && r.userId === uId) || (uPhone && normalizePhoneKey(r.phone) === uPhone));
     }
 
     function canDeleteMedicineRequest(r) {
@@ -2538,7 +2866,7 @@
       const phone = getActiveUserPhone();
       const uId = String(currentUserSession.id || '').trim();
       const mine = medicineRequests.filter(r =>
-        (uId && r.userId === uId) || (phone && r.phone === phone)
+        (uId && r.userId === uId) || (phone && normalizePhoneKey(r.phone) === phone)
       );
 
       if (!mine.length) {
@@ -2551,21 +2879,24 @@
 
     function renderUserAccountModal() {
       if (isUserAuthenticatedActive()) {
+        const serialCode = ensureCurrentUserHasSerial();
         document.getElementById('userAuthBox').style.display = 'none';
         document.getElementById('userProfileBox').style.display = 'block';
-        document.getElementById('uActiveSummary').innerHTML = `👤 <b>${currentUserSession.fullName || ''}</b> • 📧 ${currentUserSession.email || ''}${currentUserSession.phone ? ` • 📞 ${currentUserSession.phone}` : ''}`;
-        document.getElementById('uEditFullName').value = currentUserSession.fullName || '';
-        document.getElementById('uEditEmail').value = currentUserSession.email || '';
-        document.getElementById('uEditPhone').value = currentUserSession.phone || '';
 
-        const phoneBanner = document.getElementById('uPhoneRequiredBanner');
-        if (!currentUserSession.phone || !String(currentUserSession.phone).trim()) {
-          phoneBanner.style.display = 'block';
-          phoneBanner.textContent = tr('uPhoneRequiredNotice');
-        } else {
-          phoneBanner.style.display = 'none';
-          phoneBanner.textContent = '';
-        }
+        document.getElementById('uHeroBanner').innerHTML = `
+          <div class="user-hero-top">
+            <div class="user-avatar-badge">👤</div>
+            <div>
+              <div style="font-size:1.05rem;font-weight:900;">${currentUserSession.fullName || '-'}</div>
+              <div style="font-size:.82rem;opacity:.92;">📞 ${currentUserSession.phone || '-'}</div>
+              <div style="font-size:.76rem;opacity:.88;margin-top:2px;">🔐 ${serialCode}</div>
+            </div>
+          </div>
+        `;
+        document.getElementById('uSerialCodeDisplay').textContent = serialCode;
+        document.getElementById('uEditFullName').value = currentUserSession.fullName || '';
+        document.getElementById('uEditPhone').value = currentUserSession.phone || '';
+        document.getElementById('uEditNewPass').value = '';
 
         renderUserArchiveAppts();
         renderUserArchiveMeds();
@@ -2577,108 +2908,126 @@
       }
       updateMyApptsBadge();
       window.updateHeaderAlertBadges();
-      window.updateHeaderProBadge();
     }
 
-    async function registerUserByEmail() {
+    async function registerUserByPhone() {
       const fullName = document.getElementById('uRegFullName').value.trim();
-      const email = document.getElementById('uRegEmail').value.trim();
-      const pass = document.getElementById('uRegPass').value;
+      const phone = normalizePhoneKey(document.getElementById('uRegPhone').value);
+      const pass = document.getElementById('uRegPass').value.trim();
 
-      if (!fullName || !email || !pass) { showToast(tr('toastFillReq')); return; }
-      if (pass.length < 6) { showToast(tr('toastPassShort')); return; }
-      if (!window.fbReady || !window.fb.auth) { showToast(tr('adminAuthRequired')); return; }
+      if (!fullName || !phone || phone.length < 6) { showToast(tr('toastPhoneRequired')); return; }
+      if (pass.length < 4) { showToast(tr('toastPassShort')); return; }
 
-      try {
-        const cred = await window.fb.createUserWithEmailAndPassword(window.fb.auth, email, pass);
-        const fbUser = cred.user;
-        await window.fb.sendEmailVerification(fbUser);
-
-        const profileObj = {
-          id: fbUser.uid,
-          email: fbUser.email,
-          fullName,
-          phone: '',
-          emailVerified: false,
-          createdAt: new Date().toISOString()
-        };
-        userProfilesMap[fbUser.uid] = profileObj;
-        localStorage.setItem('sehati_user_profiles', JSON.stringify(userProfilesMap));
-        if (window.fb.db) {
-          try { await window.fb.setDoc(window.fb.doc(window.fb.db, "users", fbUser.uid), profileObj, { merge: true }); } catch (_) {}
-        }
-
-        const box = document.getElementById('uEmailVerifyBox');
-        box.style.display = 'block';
-        box.textContent = tr('uEmailSentNotice', { email: fbUser.email });
-        document.getElementById('uBtnCheckEmailVerified').style.display = 'block';
-        showToast(tr('uEmailSentNotice', { email: fbUser.email }));
-      } catch (err) {
-        showToast('❌ ' + (err.message || tr('toastFillReq')));
-      }
-    }
-
-    async function verifyEmailStatusNow() {
-      if (!window.fbReady || !window.fb.auth || !window.fb.auth.currentUser) {
-        showToast(tr('uEmailNotVerifiedYet'));
+      await window.refreshUsersCloud();
+      const exists = Object.values(userProfilesMap || {}).find(u => normalizePhoneKey(u.phone) === phone);
+      if (exists) {
+        showToast(tr('uPhoneAlreadyExists'));
+        switchUserAuthTab('login');
+        document.getElementById('uLoginPhone').value = phone;
         return;
       }
-      try {
-        await window.fb.auth.currentUser.reload();
-        const fbUser = window.fb.auth.currentUser;
-        if (!fbUser.emailVerified) {
-          showToast(tr('uEmailNotVerifiedYet'));
-          return;
-        }
-        await window.syncFirebaseUserSession(fbUser);
-        document.getElementById('uEmailVerifyBox').style.display = 'none';
-        document.getElementById('uBtnCheckEmailVerified').style.display = 'none';
-        switchUserDashTab('edit');
-        renderUserAccountModal();
-        showToast('✅');
-      } catch (_) {
-        showToast(tr('uEmailNotVerifiedYet'));
+
+      const uid = 'usr_' + phone + '_' + Date.now();
+      const serialCode = generateAccountSerialCode();
+      const profileObj = {
+        id: uid,
+        fullName,
+        phone,
+        password: pass,
+        serialCode,
+        createdAt: new Date().toISOString()
+      };
+
+      userProfilesMap[uid] = profileObj;
+      localStorage.setItem('sehati_user_profiles', JSON.stringify(userProfilesMap));
+      currentUserSession = profileObj;
+      localStorage.setItem('sehati_current_user', JSON.stringify(profileObj));
+
+      if (window.fbReady && window.fb.db) {
+        try { await window.fb.setDoc(window.fb.doc(window.fb.db, "users", uid), profileObj, { merge: true }); } catch (_) {}
       }
+
+      document.getElementById('uRegPass').value = '';
+      renderUserAccountModal();
+      if (isAdminUnlocked) renderAdminDashboardAll();
+      showToast(tr('uAccountCreatedSerialMsg', { serial: serialCode }));
     }
 
-    async function userLogin() {
-      const email = document.getElementById('uLoginEmail').value.trim();
-      const pass = document.getElementById('uLoginPass').value;
-      if (!email || !pass) { showToast(tr('toastFillReq')); return; }
-      if (!window.fbReady || !window.fb.auth) { showToast(tr('adminAuthRequired')); return; }
+    async function userLoginByPhone() {
+      const phone = normalizePhoneKey(document.getElementById('uLoginPhone').value);
+      const pass = document.getElementById('uLoginPass').value.trim();
+      if (!phone || !pass) { showToast(tr('toastFillReq')); return; }
 
-      try {
-        const cred = await window.fb.signInWithEmailAndPassword(window.fb.auth, email, pass);
-        await cred.user.reload();
-        const fbUser = window.fb.auth.currentUser || cred.user;
-        if (!fbUser.emailVerified) {
-          await window.fb.sendEmailVerification(fbUser).catch(() => {});
-          const box = document.getElementById('uEmailVerifyBox');
-          box.style.display = 'block';
-          box.textContent = tr('uEmailSentNotice', { email: fbUser.email });
-          document.getElementById('uBtnCheckEmailVerified').style.display = 'block';
-          showToast(tr('uEmailNotVerifiedYet'));
-          return;
-        }
-
-        await window.syncFirebaseUserSession(fbUser);
-        document.getElementById('uLoginPass').value = '';
-        renderUserAccountModal();
-        if (!getActiveUserPhone()) {
-          switchUserDashTab('edit');
-        }
-        showToast('✅');
-      } catch (err) {
-        showToast('❌ ' + (err.message || tr('toastFillReq')));
+      await window.refreshUsersCloud();
+      const found = Object.values(userProfilesMap || {}).find(u =>
+        normalizePhoneKey(u.phone) === phone && String(u.password || '') === pass
+      );
+      if (!found) {
+        showToast(tr('uInvalidCredentials'));
+        return;
       }
+
+      if (!found.serialCode) {
+        found.serialCode = generateAccountSerialCode();
+        userProfilesMap[found.id] = found;
+        localStorage.setItem('sehati_user_profiles', JSON.stringify(userProfilesMap));
+        if (window.fbReady && window.fb.db) {
+          try { await window.fb.setDoc(window.fb.doc(window.fb.db, "users", found.id), found, { merge: true }); } catch (_) {}
+        }
+      }
+
+      currentUserSession = found;
+      localStorage.setItem('sehati_current_user', JSON.stringify(found));
+      document.getElementById('uLoginPass').value = '';
+      renderUserAccountModal();
+      checkUpcomingAppointmentReminders();
+      showToast('✅');
+    }
+
+    async function resetUserPasswordBySerial() {
+      const phone = normalizePhoneKey(document.getElementById('uForgotPhone').value);
+      const serial = String(document.getElementById('uForgotSerial').value || '').trim().toUpperCase();
+      const newPass = document.getElementById('uForgotNewPass').value.trim();
+
+      if (!phone || !serial) { showToast(tr('toastFillReq')); return; }
+      if (newPass.length < 4) { showToast(tr('toastPassShort')); return; }
+
+      await window.refreshUsersCloud();
+      const found = Object.values(userProfilesMap || {}).find(u =>
+        normalizePhoneKey(u.phone) === phone && String(u.serialCode || '').trim().toUpperCase() === serial
+      );
+      if (!found) {
+        showToast(tr('uInvalidSerialReset'));
+        return;
+      }
+
+      const updated = { ...found, password: newPass };
+      userProfilesMap[updated.id] = updated;
+      localStorage.setItem('sehati_user_profiles', JSON.stringify(userProfilesMap));
+      currentUserSession = updated;
+      localStorage.setItem('sehati_current_user', JSON.stringify(updated));
+
+      if (window.fbReady && window.fb.db) {
+        try { await window.fb.setDoc(window.fb.doc(window.fb.db, "users", updated.id), updated, { merge: true }); } catch (_) {}
+      }
+
+      document.getElementById('uForgotSerial').value = '';
+      document.getElementById('uForgotNewPass').value = '';
+      renderUserAccountModal();
+      showToast(tr('uSavedMsg'));
     }
 
     async function saveUserProfileChanges() {
       if (!isUserAuthenticatedActive()) return;
       const fullName = document.getElementById('uEditFullName').value.trim();
-      const phone = document.getElementById('uEditPhone').value.trim();
+      const phone = normalizePhoneKey(document.getElementById('uEditPhone').value);
+      const newPass = document.getElementById('uEditNewPass').value.trim();
       if (!phone || phone.length < 6) {
         showToast(tr('toastPhoneRequired'));
+        return;
+      }
+      if (newPass && newPass.length < 4) {
+        showToast(tr('toastPassShort'));
         return;
       }
 
@@ -2686,7 +3035,7 @@
         ...currentUserSession,
         fullName: fullName || currentUserSession.fullName,
         phone,
-        emailVerified: true
+        password: newPass ? newPass : currentUserSession.password
       };
 
       userProfilesMap[updated.id] = updated;
@@ -2699,18 +3048,13 @@
       }
 
       updateMyApptsBadge();
-      applyTranslationsToStaticUI();
       renderUserAccountModal();
       if (isAdminUnlocked) renderAdminDashboardAll();
       showToast(tr('uSavedMsg'));
     }
 
-    async function userLogout() {
-      if (window.fbReady && window.fb.auth) {
-        try { await window.fb.signOut(window.fb.auth); } catch (_) {}
-      }
+    function userLogout() {
       window.clearActiveUserSessionOnSignOut();
-      applyTranslationsToStaticUI();
       showToast(tr('toastLoggedOut'));
     }
 
@@ -2868,10 +3212,10 @@
         listEl.innerHTML = `<p style="text-align:center;color:var(--muted);padding:12px;">${tr('medNoReqs')}</p>`;
         return;
       }
-
       listEl.innerHTML = medicineRequests.map(r => renderMedRequestCardHtml(r)).join('');
     }
 
+    /* نظام الحجز مرة في اليوم الواحد للمستخدم + اختيار الساعة الدقيقة */
     function getApptSortTimestamp(a) {
       if (a && a.createdAt) {
         const parsed = Date.parse(a.createdAt);
@@ -2899,16 +3243,7 @@
       const sameDayList = getSortedDayAppointments(appt.placeId, appt.date, sourceList);
       const pos = sameDayList.findIndex(x => x.id === appt.id);
       if (pos >= 0) return pos + 1;
-
-      const samePlaceAll = (sourceList || [])
-        .filter(a => a && a.placeId === appt.placeId && a.status !== 'rejected')
-        .sort((a, b) => {
-          const diff = getApptSortTimestamp(a) - getApptSortTimestamp(b);
-          if (diff !== 0) return diff;
-          return String(a.id || '').localeCompare(String(b.id || ''));
-        });
-      const placePos = samePlaceAll.findIndex(x => x.id === appt.id);
-      return placePos >= 0 ? (placePos + 1) : (sameDayList.length + 1);
+      return sameDayList.length + 1;
     }
 
     function parseWorkingWindowMinutes(hoursStr) {
@@ -2990,6 +3325,18 @@
       }
     }
 
+    function hasUserAlreadyBookedOnDate(placeId, dateStr, phoneVal) {
+      if (!placeId || !dateStr) return false;
+      const cleanPhone = normalizePhoneKey(phoneVal || getActiveUserPhone());
+      const uId = isUserAuthenticatedActive() ? String(currentUserSession.id || '').trim() : '';
+      return localAppointments.some(a => {
+        if (!a || a.placeId !== placeId || a.date !== dateStr || a.status === 'rejected') return false;
+        if (uId && a.userId === uId) return true;
+        if (cleanPhone && normalizePhoneKey(a.patientPhone) === cleanPhone) return true;
+        return false;
+      });
+    }
+
     function getBookedTimesForPlaceDate(placeId, dateStr) {
       if (!placeId || !dateStr) return [];
       const set = new Set();
@@ -3030,6 +3377,22 @@
       if (whEl) whEl.textContent = tr('workingHoursLbl', { hours: hoursText });
 
       const dateStr = document.getElementById('bDate').value;
+      const phoneVal = document.getElementById('bPhone').value;
+      const dailyWarnBox = document.getElementById('bookDailyLimitWarn');
+      const confirmBtn = document.getElementById('btnConfirmBook');
+
+      if (dailyWarnBox) {
+        if (dateStr && hasUserAlreadyBookedOnDate(selectedPlaceForBooking.id, dateStr, phoneVal)) {
+          dailyWarnBox.style.display = 'block';
+          dailyWarnBox.innerHTML = tr('alreadyBookedDayMsg', { date: dateStr });
+          if (confirmBtn) confirmBtn.disabled = true;
+        } else {
+          dailyWarnBox.style.display = 'none';
+          dailyWarnBox.innerHTML = '';
+          if (confirmBtn) confirmBtn.disabled = false;
+        }
+      }
+
       const chosenTime = normalizeTimeToHHMM(document.getElementById('bTime').value);
       const conflictBox = document.getElementById('timeConflictBox');
       if (!conflictBox) return;
@@ -3085,7 +3448,7 @@
       }
       const phone = getActiveUserPhone();
       const uId = String(currentUserSession.id || '').trim();
-      const mine = localAppointments.filter(a => (uId && a.userId === uId) || (phone && a.patientPhone === phone));
+      const mine = localAppointments.filter(a => (uId && a.userId === uId) || (phone && normalizePhoneKey(a.patientPhone) === phone));
       badge.textContent = mine.length;
     }
 
@@ -3118,13 +3481,6 @@
         return;
       }
       const activePhone = getActiveUserPhone();
-      if (!activePhone) {
-        showToast(tr('toastPhoneRequired'));
-        openUserAccountModal();
-        switchUserDashTab('edit');
-        return;
-      }
-
       const place = window.placesData.find(p => p.id === placeId);
       if (!place) return;
       selectedPlaceForBooking = place;
@@ -3152,7 +3508,7 @@
       }
 
       const fullName = document.getElementById('bFullName').value.trim(),
-            phone = document.getElementById('bPhone').value.trim(),
+            phone = normalizePhoneKey(document.getElementById('bPhone').value),
             date = document.getElementById('bDate').value,
             rawTime = document.getElementById('bTime').value.trim(),
             exactTime = normalizeTimeToHHMM(rawTime) || rawTime,
@@ -3167,6 +3523,12 @@
         return;
       }
 
+      if (hasUserAlreadyBookedOnDate(selectedPlaceForBooking.id, date, phone)) {
+        refreshBookingHoursAndAvailability();
+        showToast(tr('alreadyBookedDayMsg', { date }).replace(/<[^>]*>/g, ''));
+        return;
+      }
+
       const bookedTimes = getBookedTimesForPlaceDate(selectedPlaceForBooking.id, date);
       if (bookedTimes.includes(exactTime)) {
         refreshBookingHoursAndAvailability();
@@ -3174,20 +3536,9 @@
         return;
       }
 
-      if (currentUserSession.phone !== phone) {
-        currentUserSession = { ...currentUserSession, phone };
-        userProfilesMap[currentUserSession.id] = currentUserSession;
-        localStorage.setItem('sehati_user_profiles', JSON.stringify(userProfilesMap));
-        localStorage.setItem('sehati_current_user', JSON.stringify(currentUserSession));
-        if (window.fbReady && window.fb.db) {
-          try { await window.fb.setDoc(window.fb.doc(window.fb.db, "users", currentUserSession.id), currentUserSession, { merge: true }); } catch (_) {}
-        }
-      }
-
       const appt = {
         id: 'appt_' + Date.now() + '_' + Math.floor(Math.random() * 10000),
         userId: currentUserSession.id,
-        userEmail: currentUserSession.email,
         placeId: selectedPlaceForBooking.id,
         placeName: getLocalizedField(selectedPlaceForBooking, 'nm'),
         patientName: fullName,
@@ -3202,6 +3553,7 @@
       };
 
       localAppointments.push(appt);
+      deduplicateDailyAppointments();
       localStorage.setItem('sehati_appointments', JSON.stringify(localAppointments));
       updateMyApptsBadge();
       window.updateHeaderAlertBadges();
@@ -3215,7 +3567,8 @@
       triggerPhoneSystemNotification(
         tr('phoneNotifNewApptTitle'),
         tr('phoneNotifNewApptBody', { patient: fullName, date, time: exactTime }),
-        `pro-appt-${appt.id}`
+        `pro-appt-${appt.id}`,
+        1
       );
 
       document.getElementById('bNote').value = '';
@@ -3330,6 +3683,9 @@
     function openProPortal() {
       markProBookingsAsChecked();
       window.updateHeaderProBadge();
+      renderSubscriptionPlanCards();
+      renderAutoHoursPicker('reg');
+      renderAutoHoursPicker('edit');
       document.getElementById('proModal').classList.add('open');
       const activePro = resolveActiveProProfile();
       if (activePro) {
@@ -3345,6 +3701,10 @@
       document.getElementById('tabRegister').classList.toggle('active', tab === 'register');
       document.getElementById('loginForm').style.display = tab === 'login' ? 'block' : 'none';
       document.getElementById('registerForm').style.display = tab === 'register' ? 'block' : 'none';
+      if (tab === 'register') {
+        renderSubscriptionPlanCards();
+        renderAutoHoursPicker('reg');
+      }
     }
 
     function switchDashTab(tab) {
@@ -3353,11 +3713,24 @@
       document.getElementById('dashApptsPanel').style.display = tab === 'appts' ? 'block' : 'none';
       document.getElementById('dashEditPanel').style.display = tab === 'edit' ? 'block' : 'none';
       if (tab === 'appts') markProBookingsAsChecked();
+      if (tab === 'edit') renderAutoHoursPicker('edit');
     }
 
     async function proRegister() {
-      const tp = document.getElementById('regType').value, nm = document.getElementById('regName').value.trim(), sp = document.getElementById('regSpec').value.trim(), srv = document.getElementById('regServices').value.trim(), ad = document.getElementById('regAddr').value.trim(), hr = document.getElementById('regHours').value.trim(), ph = document.getElementById('regPhone').value.trim(), email = document.getElementById('regEmail').value.trim(), pass = document.getElementById('regPass').value.trim();
+      const tp = document.getElementById('regType').value,
+            nm = document.getElementById('regName').value.trim(),
+            sp = document.getElementById('regSpec').value.trim(),
+            srv = document.getElementById('regServices').value.trim(),
+            ad = document.getElementById('regAddr').value.trim(),
+            ph = document.getElementById('regPhone').value.trim(),
+            email = document.getElementById('regEmail').value.trim(),
+            pass = document.getElementById('regPass').value.trim();
+
       if (!nm || !sp || !ph || !email || pass.length < 6) { showToast(tr('toastFillReq')); return; }
+
+      const hrAr = formatAutoWorkingHours('reg', 'ar');
+      const hrFr = formatAutoWorkingHours('reg', 'fr');
+      const hrEn = formatAutoWorkingHours('reg', 'en');
 
       const parsedManual = extractLatLngFromText(document.getElementById('regMapInput').value);
       const finalLat = regTempCoords.lat !== null ? regTempCoords.lat : (parsedManual ? parsedManual.lat : null);
@@ -3369,16 +3742,21 @@
         catch (err) { showToast(err.message); return; }
       }
       const profileData = {
-        id: uid, ownerUid: uid, email, tp, approved: false, verified: false,
+        id: uid, ownerUid: uid, email, tp,
+        planTier: selectedProPlanTier || 'pro',
+        approved: false, verified: false,
         subscriptionMonths: 0, subscriptionLabel: '', subscriptionExpiresAt: null,
         nm_ar: nm, nm_fr: nm, nm_en: nm,
         sp_ar: sp, sp_fr: sp, sp_en: sp,
         srv_ar: srv || '-', srv_fr: srv || '-', srv_en: srv || '-',
         ad_ar: ad || '-', ad_fr: ad || '-', ad_en: ad || '-',
-        hr_ar: hr || '08:00 - 17:00', hr_fr: hr || '08:00 - 17:00', hr_en: hr || '08:00 - 17:00',
+        hr_ar: hrAr, hr_fr: hrFr, hr_en: hrEn,
+        autoHoursConfig: JSON.parse(JSON.stringify(autoHoursState.reg)),
         ph, lat: finalLat, lng: finalLng,
         mapUrl: (finalLat !== null && finalLng !== null) ? `https://maps.google.com/?q=${finalLat},${finalLng}` : '',
-        feat: false, canBook: tp !== 'p' && tp !== 'h', createdAt: new Date().toISOString()
+        feat: selectedProPlanTier === 'max',
+        canBook: tp !== 'p' && tp !== 'h',
+        createdAt: new Date().toISOString()
       };
       localPlaces.push(profileData);
       localStorage.setItem('sehati_pro_places', JSON.stringify(localPlaces));
@@ -3466,7 +3844,8 @@
             rank,
             time: assignedTime
           }),
-          `user-approved-${apptId}`
+          `user-approved-${apptId}`,
+          1
         );
       }
 
@@ -3491,6 +3870,25 @@
       await showProDashboard();
     }
 
+    function syncEditAutoHoursFromProfile(prof) {
+      if (prof && prof.autoHoursConfig) {
+        autoHoursState.edit = JSON.parse(JSON.stringify(prof.autoHoursConfig));
+        return;
+      }
+      const hrText = String(prof?.hr_ar || prof?.hr_fr || prof?.hr_en || '').toLowerCase();
+      if (hrText.includes('24')) {
+        autoHoursState.edit = { is24: true, days: ['sat', 'sun', 'mon', 'tue', 'wed', 'thu', 'fri'], start: '08:00', end: '17:00' };
+      } else {
+        const win = parseWorkingWindowMinutes(hrText);
+        autoHoursState.edit = {
+          is24: false,
+          days: ['sat', 'sun', 'mon', 'tue', 'wed', 'thu'],
+          start: formatMinutesToHHMM(win.startMin),
+          end: formatMinutesToHHMM(win.endMin)
+        };
+      }
+    }
+
     async function showProDashboard() {
       const prof = resolveActiveProProfile();
       if (!prof) {
@@ -3507,7 +3905,7 @@
       const proIcon = typeIcons[prof.tp] || '🩺';
       const showVerBadge = prof.verified === true && isAdminActivatedPro(prof);
       const verBadge = showVerBadge ? renderVerifiedBadgeHtml(tr('verifiedLbl')) : '';
-      const proTagHtml = isAdminActivatedPro(prof) ? `<span class="pro-gold-badge card-inline">${tr('featuredProTag')}</span>` : '';
+      const proTagHtml = isProMaxTier(prof) ? `<span class="pro-gold-badge card-inline">${tr('featuredProTag')}</span>` : '';
       const hasCoords = typeof prof.lat === 'number' && typeof prof.lng === 'number';
       const locText = hasCoords ? `${prof.lat}, ${prof.lng}` : tr('locNotSet');
       const dispName = getLocalizedField(prof, 'nm') || prof.nm_ar || prof.email || '-';
@@ -3539,26 +3937,30 @@
         `;
       } else {
         subBox.style.display = 'block';
-        subBox.innerHTML = `📦 <b>${tr('subStatusLbl')}:</b> <span style="color:#b45309;font-weight:800;">${sub.remainingText || tr('subInactive')}</span>`;
+        subBox.innerHTML = `📦 <b>${tr('subStatusLbl')}:</b> <span style="color:#b45309;font-weight:800;">${sub.label} (${sub.remainingText || tr('subInactive')})</span>`;
       }
 
       if (sub.isActive && sub.isLastWeek) {
         weekAlert.style.display = 'block';
         weekAlert.innerHTML = `
           ${tr('lastWeekWarn', { rem: sub.remainingText })}
-          <button type="button" onclick="closeModal('proModal'); openSupportModal();" class="btn-primary" style="margin-top:8px;">${tr('renewContactBtn')}</button>
+          <button type="button" onclick="openProWhatsAppWithPlan()" class="btn-primary" style="margin-top:8px;background:#16a34a;">${tr('renewContactBtn')}</button>
         `;
       } else {
         weekAlert.style.display = 'none';
       }
 
-      document.getElementById('pendingWarningBox').style.display = sub.isActive ? 'none' : 'block';
+      const pendingBox = document.getElementById('pendingWarningBox');
+      pendingBox.innerHTML = tr('pendingBoxHtml', { plan: getPlanDisplayInfo(prof.planTier || 'pro').name });
+      pendingBox.style.display = sub.isActive ? 'none' : 'block';
+
       document.getElementById('editName').value = dispName === '-' ? '' : dispName;
       document.getElementById('editSpec').value = dispSpec === '-' ? '' : dispSpec;
       document.getElementById('editServices').value = getLocalizedField(prof, 'srv');
       document.getElementById('editAddr').value = dispAddr === '-' ? '' : dispAddr;
-      document.getElementById('editHours').value = getLocalizedField(prof, 'hr');
       document.getElementById('editPhone').value = prof.ph || '';
+      syncEditAutoHoursFromProfile(prof);
+      renderAutoHoursPicker('edit');
 
       const editMapInput = document.getElementById('editMapInput');
       const editLocStatus = document.getElementById('editLocStatus');
@@ -3583,11 +3985,13 @@
             myAppts = fetched;
             const otherIds = new Set(fetched.map(x => x.id));
             localAppointments = [...localAppointments.filter(x => x.placeId !== prof.id && !otherIds.has(x.id)), ...fetched];
+            deduplicateDailyAppointments();
             localStorage.setItem('sehati_appointments', JSON.stringify(localAppointments));
           }
         } catch (e) {}
       }
 
+      myAppts = localAppointments.filter(a => a.placeId === prof.id);
       const activeSortedAppts = [...myAppts]
         .filter(a => a.status !== 'rejected')
         .sort((a, b) => {
@@ -3619,7 +4023,8 @@
             const dayIdx = sameDayActive.findIndex(x => x.id === a.id);
             const rank = dayIdx >= 0 ? (dayIdx + 1) : (activeSortedAppts.findIndex(x => x.id === a.id) + 1 || (idx + 1));
             const suggestedHour = getSuggestedTimeForRank(prof, rank);
-            const initialHour = normalizeTimeToHHMM(a.assignedTime) || normalizeTimeToHHMM(a.exactTime) || suggestedHour;
+            const patientRequestedHour = normalizeTimeToHHMM(a.exactTime) || suggestedHour;
+            const initialHour = normalizeTimeToHHMM(a.assignedTime) || patientRequestedHour;
 
             const isConfirmed = a.status === 'confirmed';
             const isRejected = a.status === 'rejected';
@@ -3641,7 +4046,7 @@
                   <a href="tel:${a.patientPhone}" style="display:inline-block;background:var(--primary);color:#fff;padding:3px 9px;border-radius:7px;text-decoration:none;font-size:.78rem;font-weight:700;">📞 ${a.patientPhone}</a>
                 </div>
                 ${!isRejected ? `
-                  <div class="rank-reminder-box">${tr('proRankReminder', { rank, date: a.date, suggested: suggestedHour })}</div>
+                  <div class="rank-reminder-box">${tr('proRankReminder', { rank, date: a.date, patientTime: patientRequestedHour, suggested: suggestedHour })}</div>
                   <div id="rankWarn_${a.id}" class="rank-logic-warn"></div>
                   <div style="margin-top:8px;display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
                     <input type="time" id="apptTime_${a.id}" value="${initialHour}" onchange="checkProRankTimeConsistency('${a.id}', ${rank}, '${suggestedHour}')" oninput="checkProRankTimeConsistency('${a.id}', ${rank}, '${suggestedHour}')" style="flex:1;min-width:130px;padding:6px 8px;border-radius:8px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:.86rem;font-weight:800;" />
@@ -3661,8 +4066,11 @@
             sp = document.getElementById('editSpec').value.trim(),
             srv = document.getElementById('editServices').value.trim(),
             ad = document.getElementById('editAddr').value.trim(),
-            hr = document.getElementById('editHours').value.trim(),
             ph = document.getElementById('editPhone').value.trim();
+
+      const hrAr = formatAutoWorkingHours('edit', 'ar');
+      const hrFr = formatAutoWorkingHours('edit', 'fr');
+      const hrEn = formatAutoWorkingHours('edit', 'en');
 
       const manualCoords = extractLatLngFromText(document.getElementById('editMapInput').value);
       if (manualCoords) {
@@ -3675,7 +4083,10 @@
       prof.sp_ar = prof.sp_fr = prof.sp_en = sp;
       prof.srv_ar = prof.srv_fr = prof.srv_en = srv;
       prof.ad_ar = prof.ad_fr = prof.ad_en = ad;
-      prof.hr_ar = prof.hr_fr = prof.hr_en = hr;
+      prof.hr_ar = hrAr;
+      prof.hr_fr = hrFr;
+      prof.hr_en = hrEn;
+      prof.autoHoursConfig = JSON.parse(JSON.stringify(autoHoursState.edit));
       prof.ph = ph;
 
       localPlaces = localPlaces.map(p => p.id === prof.id ? prof : p);
@@ -3689,7 +4100,8 @@
             sp_ar: sp, sp_fr: sp, sp_en: sp,
             srv_ar: srv, srv_fr: srv, srv_en: srv,
             ad_ar: ad, ad_fr: ad, ad_en: ad,
-            hr_ar: hr, hr_fr: hr, hr_en: hr,
+            hr_ar: hrAr, hr_fr: hrFr, hr_en: hrEn,
+            autoHoursConfig: prof.autoHoursConfig,
             ph,
             lat: prof.lat ?? null,
             lng: prof.lng ?? null,
@@ -3713,6 +4125,7 @@
       showToast(tr('toastLoggedOut'));
     }
 
+    /* لوحة تحكم المدير المتطورة */
     function setAdminProFilter(filterKey, btnEl) {
       adminProFilter = filterKey;
       document.querySelectorAll('.adm-filter-btn').forEach(b => b.classList.remove('active'));
@@ -3730,7 +4143,7 @@
       const apptsCount = localAppointments.length;
 
       statsEl.innerHTML = `
-        <div class="adm-stat-card"><b style="color:#16a34a;">${activePros}</b><span>مهنيون مميزون</span></div>
+        <div class="adm-stat-card"><b style="color:#16a34a;">${activePros}</b><span>مهنيون مفعّلون</span></div>
         <div class="adm-stat-card"><b style="color:#d97706;">${pendingPros}</b><span>قيد التفعيل</span></div>
         <div class="adm-stat-card"><b>${usersCount}</b><span>المستخدمون</span></div>
         <div class="adm-stat-card"><b style="color:#0284c7;">${apptsCount}</b><span>المواعيد</span></div>
@@ -3761,7 +4174,6 @@
         document.getElementById('adminPinInput').value = '';
         document.getElementById('secretPinBox').style.display = 'none';
         document.getElementById('adminDashboardView').style.display = 'block';
-        document.getElementById('newAdminPhone').value = adminConfig.phone;
         document.getElementById('newAdminWa').value = adminConfig.wa;
         document.getElementById('newAdText').value = adminConfig.adText;
         syncEcgSoundLoop();
@@ -3791,8 +4203,8 @@
 
     async function saveAdminSettings() {
       if (!isAdminUnlocked || !window.fbReady) { showToast(tr('adminAuthRequired')); return; }
-      const newPhone = document.getElementById('newAdminPhone').value.trim(), newWa = document.getElementById('newAdminWa').value.trim(), newAd = document.getElementById('newAdText').value.trim();
-      adminConfig = { ...adminConfig, phone: newPhone || adminConfig.phone, wa: newWa || adminConfig.wa, adText: newAd || adminConfig.adText };
+      const newWa = document.getElementById('newAdminWa').value.trim(), newAd = document.getElementById('newAdText').value.trim();
+      adminConfig = { ...adminConfig, wa: newWa || adminConfig.wa, adText: newAd || adminConfig.adText };
       localStorage.setItem('sehati_admin_cfg', JSON.stringify(adminConfig));
       applyAdminConfigToUI();
       try { await window.fb.setDoc(window.fb.doc(window.fb.db, "app_config", "admin"), adminConfig, { merge: true }); } catch (e) {}
@@ -3827,27 +4239,34 @@
         const sub = getSubscriptionInfo(acc);
         const activatedPro = isAdminActivatedPro(acc);
         const defaultMonths = Number(acc.subscriptionMonths || 1);
+        const currentTier = String(acc.planTier || 'pro').toLowerCase();
         const isVer = acc.verified === true && activatedPro;
+        const isMax = isProMaxTier(acc);
         return `
           <div class="appt-item">
             <header>
-              <span>${acc.nm_ar} ${isVer ? renderVerifiedBadgeHtml(tr('verifiedLbl')) : ''} ${activatedPro ? `<span class="pro-gold-badge card-inline">${tr('featuredProTag')}</span>` : ''}</span>
-              <span class="status-badge ${activatedPro ? 'status-active' : 'status-pending'}">${activatedPro ? '✅ مميز' : '⏳ قيد التفعيل'}</span>
+              <span>${acc.nm_ar} ${isVer ? renderVerifiedBadgeHtml(tr('verifiedLbl')) : ''} ${isMax ? `<span class="pro-gold-badge card-inline">${tr('featuredProTag')}</span>` : ''}</span>
+              <span class="status-badge ${activatedPro ? 'status-active' : 'status-pending'}">${activatedPro ? getPlanDisplayInfo(currentTier).name : '⏳ قيد التفعيل'}</span>
             </header>
             <div>🩺 ${acc.sp_ar} | 📍 ${acc.ad_ar}</div>
             <div>📞 <a href="tel:${acc.ph}">${acc.ph}</a> | 📧 ${acc.email || ''}</div>
             <div style="margin-top:6px;font-size:.8rem;color:var(--primary);font-weight:700;">
               ⏳ ${sub.remainingText} ${sub.isLastWeek && sub.isActive ? '⚠️' : ''}
             </div>
-            <div style="margin-top:8px;display:flex;gap:6px;align-items:center;">
-              <select id="subMonths_${acc.id}" style="padding:6px;border-radius:8px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:.8rem;font-weight:700;">
+            <div style="margin-top:8px;display:flex;gap:5px;align-items:center;flex-wrap:wrap;">
+              <select id="subTier_${acc.id}" style="padding:6px;border-radius:8px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:.78rem;font-weight:800;">
+                <option value="base" ${currentTier === 'base' ? 'selected' : ''}>Base (2000 DA)</option>
+                <option value="pro" ${currentTier === 'pro' ? 'selected' : ''}>Pro (2500 DA)</option>
+                <option value="max" ${currentTier === 'max' ? 'selected' : ''}>Max (3000 DA)</option>
+              </select>
+              <select id="subMonths_${acc.id}" style="padding:6px;border-radius:8px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:.78rem;font-weight:700;">
                 <option value="1" ${defaultMonths === 1 ? 'selected' : ''}>1M (30d)</option>
                 <option value="3" ${defaultMonths === 3 ? 'selected' : ''}>3M (90d)</option>
                 <option value="6" ${defaultMonths === 6 ? 'selected' : ''}>6M (180d)</option>
                 <option value="12" ${defaultMonths === 12 ? 'selected' : ''}>1Y (365d)</option>
               </select>
-              <button onclick="adminActivateSubscription('${acc.id}')" style="flex:1;padding:6px;border:none;border-radius:8px;background:#16a34a;color:#fff;font-weight:700;cursor:pointer;font-size:.8rem;">✅ تفعيل المدة</button>
-              <button onclick="adminToggleApprove('${acc.id}', false)" style="padding:6px 8px;border:none;border-radius:8px;background:#ef4444;color:#fff;font-weight:700;cursor:pointer;font-size:.8rem;">⛔</button>
+              <button onclick="adminActivateSubscription('${acc.id}')" style="flex:1;padding:6px;border:none;border-radius:8px;background:#16a34a;color:#fff;font-weight:700;cursor:pointer;font-size:.78rem;">✅ تفعيل الباقة</button>
+              <button onclick="adminToggleApprove('${acc.id}', false)" style="padding:6px 8px;border:none;border-radius:8px;background:#ef4444;color:#fff;font-weight:700;cursor:pointer;font-size:.78rem;">⛔</button>
             </div>
             <div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap;">
               <button onclick="adminToggleVerified('${acc.id}', ${!(acc.verified === true)})" style="flex:1;padding:6px;border:none;border-radius:8px;background:${acc.verified === true ? '#334155' : '#1877f2'};color:#fff;font-weight:700;cursor:pointer;font-size:.8rem;">${acc.verified === true ? tr('unverifyAction') : tr('verifyAction')}</button>
@@ -3904,7 +4323,7 @@
       const q = (document.getElementById('admUserSearchInput')?.value || '').toLowerCase().trim();
       const filteredUsers = usersArr.filter(u => {
         if (!q) return true;
-        return `${u.fullName || ''} ${u.email || ''} ${u.phone || ''}`.toLowerCase().includes(q);
+        return `${u.fullName || ''} ${u.phone || ''} ${u.serialCode || ''}`.toLowerCase().includes(q);
       });
       if (!filteredUsers.length) {
         box.innerHTML = `<p style="text-align:center;color:var(--muted);padding:18px;">${tr('noUsersRegistered')}</p>`;
@@ -3916,8 +4335,7 @@
             <span>👤 ${u.fullName || '-'}</span>
             <button type="button" onclick="adminDeleteUserAccountPermanently('${u.id}')" style="padding:4px 10px;border:none;border-radius:8px;background:#991b1b;color:#fff;font-weight:800;cursor:pointer;font-size:.78rem;">${tr('deleteFinalBtn')}</button>
           </header>
-          <div>📧 ${u.email || '-'}</div>
-          <div>📞 ${u.phone || '-'}</div>
+          <div>📞 ${u.phone || '-'} | 🔐 <b>${u.serialCode || '-'}</b></div>
         </div>
       `).join('');
     }
@@ -3932,11 +4350,11 @@
         window.clearActiveUserSessionOnSignOut();
       }
 
-      const removedMeds = medicineRequests.filter(r => r.userId === userId || (targetUser && targetUser.phone && r.phone === targetUser.phone));
+      const removedMeds = medicineRequests.filter(r => r.userId === userId || (targetUser && targetUser.phone && normalizePhoneKey(r.phone) === normalizePhoneKey(targetUser.phone)));
       medicineRequests = medicineRequests.filter(r => !removedMeds.some(m => m.id === r.id));
       localStorage.setItem('sehati_med_requests', JSON.stringify(medicineRequests));
 
-      const removedAppts = localAppointments.filter(a => a.userId === userId || (targetUser && targetUser.phone && a.patientPhone === targetUser.phone));
+      const removedAppts = localAppointments.filter(a => a.userId === userId || (targetUser && targetUser.phone && normalizePhoneKey(a.patientPhone) === normalizePhoneKey(targetUser.phone)));
       localAppointments = localAppointments.filter(a => !removedAppts.some(ap => ap.id === a.id));
       localStorage.setItem('sehati_appointments', JSON.stringify(localAppointments));
 
@@ -3999,12 +4417,24 @@
     }
 
     async function adminActivateSubscription(id) {
-      const sel = document.getElementById(`subMonths_${id}`);
-      const months = parseInt(sel ? sel.value : '1', 10) || 1;
+      const selMonths = document.getElementById(`subMonths_${id}`);
+      const selTier = document.getElementById(`subTier_${id}`);
+      const months = parseInt(selMonths ? selMonths.value : '1', 10) || 1;
+      const tier = String(selTier ? selTier.value : 'pro').toLowerCase();
       const daysMap = { 1: 30, 3: 90, 6: 180, 12: 365 };
       const days = daysMap[months] || (months * 30);
       const expiresAt = Date.now() + (days * 24 * 60 * 60 * 1000);
-      const patch = { approved: true, subscriptionMonths: months, subscriptionExpiresAt: expiresAt };
+
+      const autoVerified = tier === 'pro' || tier === 'max';
+      const autoFeatured = tier === 'max';
+      const patch = {
+        approved: true,
+        planTier: tier,
+        verified: autoVerified,
+        feat: autoFeatured,
+        subscriptionMonths: months,
+        subscriptionExpiresAt: expiresAt
+      };
 
       window.placesData = window.placesData.map(p => p.id === id ? { ...p, ...patch } : p);
       localPlaces = localPlaces.map(p => p.id === id ? { ...p, ...patch } : p);
@@ -4113,7 +4543,7 @@
       const box = document.getElementById('listContainer'),
             q = document.getElementById('searchInput').value.toLowerCase().trim(),
             publicPlaces = window.placesData.filter(item => isItemPubliclyVisible(item)),
-            sorted = [...publicPlaces].sort((a, b) => (isAdminActivatedPro(b) && b.feat === true) - (isAdminActivatedPro(a) && a.feat === true)),
+            sorted = [...publicPlaces].sort((a, b) => ((isProMaxTier(b) || b.feat === true) ? 1 : 0) - ((isProMaxTier(a) || a.feat === true) ? 1 : 0)),
             filtered = sorted.filter(item => {
               if (currentCat === 'fav' && !favs.includes(item.id)) return false;
               if (currentCat !== 'all' && currentCat !== 'fav' && item.tp !== currentCat) return false;
@@ -4138,8 +4568,9 @@
               isFav = favs.includes(item.id),
               activatedPro = isAdminActivatedPro(item),
               isVer = item.verified === true && activatedPro,
+              isMax = isProMaxTier(item),
               verBadge = isVer ? renderVerifiedBadgeHtml(tr('verifiedLbl')) : '',
-              proCardBadge = activatedPro ? `<span class="pro-gold-badge card-inline">${tr('featuredProTag')}</span>` : '',
+              proCardBadge = isMax ? `<span class="pro-gold-badge card-inline">${tr('featuredProTag')}</span>` : '',
               cardClasses = ['item-card'].filter(Boolean).join(' '),
               allowBook = item.canBook !== false && item.tp !== 'p' && item.tp !== 'h',
               hasPhone = item.ph && item.ph.trim().length > 3,
@@ -4504,6 +4935,7 @@
     updateMyApptsBadge();
     window.updateHeaderAlertBadges();
     window.updateHeaderProBadge();
+    checkUpcomingAppointmentReminders();
     render();
     window.addEventListener('resize', () => updateCatIndicator(document.querySelector('.cat-pill.active')));
     setTimeout(() => updateCatIndicator(document.querySelector('.cat-pill.active')), 80);
