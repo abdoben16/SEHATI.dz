@@ -110,16 +110,30 @@
     .tool-btn{border:0;background:rgba(255,255,255,.22);color:#fff;padding:6px 10px;border-radius:10px;font-weight:700;font-size:.78rem;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:4px}
 
     .quick-nav-bar{display:grid;grid-template-columns:1.25fr 1fr .9fr;gap:7px;width:100%;padding:0;margin-top:6px;background:transparent;border:none}
-    .quick-nav-bar .bar-item{position:relative;border:0;border-radius:11px;padding:8px 6px;font-size:.8rem;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap;overflow:visible;box-shadow:0 3px 9px rgba(0,0,0,.12)}
+    .quick-nav-bar .bar-item{position:relative;border:0;border-radius:11px;padding:8px 6px;font-size:.8rem;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;overflow:visible;box-shadow:0 3px 9px rgba(0,0,0,.12)}
     .portal-btn{background:#fff;color:#0f766e}
     .my-appts-btn{background:rgba(255,255,255,.22);color:#fff;backdrop-filter:blur(4px)}
     .user-acc-btn{background:rgba(255,255,255,.22);color:#fff;backdrop-filter:blur(4px)}
 
+    /* توسيط الرقم داخل الدائرة الحمراء تماماً في المركز */
     .red-count-badge{
-      display:inline-flex;align-items:center;justify-content:center;
-      min-width:19px;height:19px;padding:0 5px;border-radius:999px;
-      background:#dc2626;color:#ffffff;font-size:.72rem;font-weight:900;line-height:1;
-      box-shadow:0 2px 6px rgba(220,38,38,.45);border:1.5px solid #ffffff;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      min-width:20px;
+      height:20px;
+      padding:0 5px;
+      border-radius:999px;
+      background:#dc2626;
+      color:#ffffff;
+      font-size:.72rem;
+      font-weight:900;
+      line-height:20px;
+      vertical-align:middle;
+      box-shadow:0 2px 6px rgba(220,38,38,.45);
+      border:1.5px solid #ffffff;
+      flex-shrink:0;
     }
 
     .queue-badge-lg{
@@ -220,7 +234,6 @@
     .btn-danger{width:100%;padding:10px;border-radius:11px;border:none;background:var(--danger);color:#fff;font-weight:700;font-size:.9rem;cursor:pointer;margin-top:8px}
     .btn-secondary{width:100%;padding:10px;border-radius:11px;border:1px solid var(--border);background:transparent;color:var(--text);font-weight:700;font-size:.92rem;cursor:pointer;margin-top:8px}
 
-    /* أزرار الاختيار السريع الجاهزة (إدخال آلي بدون كتابة) */
     .quick-presets-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
     .quick-preset-chip{
       border:1px solid var(--border);
@@ -235,7 +248,6 @@
     body.dark .quick-preset-chip{background:#0b221e;color:var(--primary-light)}
     .quick-preset-chip:hover{border-color:var(--primary)}
 
-    /* عدّاد عكسي وتنبيه قرب الموعد */
     .appt-countdown-box{
       margin-top:7px;padding:7px 10px;border-radius:10px;
       background:linear-gradient(135deg,rgba(2,132,199,.12),rgba(15,118,110,.12));
@@ -244,7 +256,6 @@
     }
     .appt-countdown-box.imminent{background:rgba(234,179,8,.18);border-color:#ca8a04;color:#b45309}
 
-    /* واجهة المستخدم المطورة والرقم التسلسلي */
     .user-hero-card{
       background:linear-gradient(135deg,#0f766e 0%,#0d9488 58%,#0284c7 100%);
       color:#fff;border-radius:16px;padding:14px;margin-bottom:12px;
@@ -275,7 +286,6 @@
       padding:5px 10px;font-size:.78rem;font-weight:800;cursor:pointer;
     }
 
-    /* بطاقات باقات الاشتراك للمهني (تظهر بعد التسجيل فقط) */
     .plans-grid{display:grid;grid-template-columns:1fr;gap:8px;margin:8px 0}
     .plan-card{
       border:1.5px solid var(--border);
@@ -299,7 +309,6 @@
     .plan-card.selected .plan-price{background:#ca8a04}
     .plan-desc{font-size:.8rem;color:var(--muted);line-height:1.45}
 
-    /* صندوق الإثبات المهني */
     .proof-upload-box{
       background:rgba(15,118,110,.08);
       border:1.5px dashed var(--primary);
@@ -324,7 +333,6 @@
       background:#fff;
     }
 
-    /* محدد أوقات العمل الآلي */
     .auto-hours-box{
       background:rgba(255,255,255,.82);
       border:1px solid var(--border);
@@ -463,7 +471,8 @@
           <span class="red-count-badge" id="proBookingsBadge">0</span>
         </button>
         <button class="bar-item my-appts-btn" onclick="openMyAppointments()" id="myApptsBtn">
-          <span id="myApptsLabel">📋 مواعيدي</span> (<span id="myApptsBadge">0</span>)
+          <span id="myApptsLabel">📋 مواعيدي</span>
+          <span class="red-count-badge" id="myApptsBadge">0</span>
         </button>
         <button class="bar-item user-acc-btn" onclick="openUserAccountModal()" id="userAccBtn">
           <span>👤 <span id="userAccLabel">حسابي</span></span>
@@ -598,7 +607,7 @@
     </div>
   </div>
 
-  <!-- نافذة حساب المستخدم: رقم الهاتف + كلمة المرور + الرقم التسلسلي + نسيت كلمة المرور -->
+  <!-- نافذة حساب المستخدم -->
   <div class="modal" id="userAccountModal">
     <div class="modal-card">
       <div class="modal-header">
@@ -707,7 +716,7 @@
     </div>
   </div>
 
-  <!-- نافذة دوائي: تخضع لموافقة المدير قبل النشر العام + خيارات سريعة آلية -->
+  <!-- نافذة دوائي -->
   <div class="modal" id="medicineModal">
     <div class="modal-card">
       <div class="modal-header">
@@ -799,7 +808,7 @@
     </div>
   </div>
 
-  <!-- الدعم والإعلان: واتساب فقط برسالة "مرحبا إدارة SEHATI" -->
+  <!-- الدعم والإعلان -->
   <div class="modal" id="supportModal">
     <div class="modal-card">
       <div class="modal-header">
@@ -811,7 +820,7 @@
     </div>
   </div>
 
-  <!-- نافذة حجز موعد: مرة في اليوم للمستخدم + ساعة دقيقة + أسباب جاهزة -->
+  <!-- نافذة حجز موعد -->
   <div class="modal" id="bookModal">
     <div class="modal-card">
       <div class="modal-header">
@@ -841,7 +850,7 @@
     </div>
   </div>
 
-  <!-- بوابة المهنيين: هاتف + كلمة مرور + رقم تسلسلي (بدون إيميل) + إثبات مهني + أوقات عمل آلية + باقات بعد التسجيل -->
+  <!-- بوابة المهنيين -->
   <div class="modal" id="proModal">
     <div class="modal-card">
       <div class="modal-header">
@@ -930,7 +939,6 @@
       <div id="proDashboardView" style="display:none;">
         <div class="pro-hero-banner" id="proHeroBanner"></div>
 
-        <!-- الرقم التسلسلي الخاص بحساب المهني -->
         <div class="serial-vault-box">
           <div style="font-size:.82rem;font-weight:800;color:#92400e;" id="proSerialTitleLbl">🔐 الرقم التسلسلي الخاص بحسابك المهني</div>
           <div class="serial-code-row">
@@ -944,7 +952,6 @@
         <div id="proSubStatusBox" class="sub-box"></div>
         <div id="proLastWeekAlert" class="sub-alert-week" style="display:none;"></div>
 
-        <!-- باقات الاشتراك تظهر للمهني بعد التسجيل فقط، وتُقفل بعد الاشتراك -->
         <div id="proPostRegPlansBox" class="vip-pitch-box" style="display:none;"></div>
         <div id="proLockedSubChangeBox" class="sub-box" style="display:none;"></div>
 
@@ -1062,6 +1069,7 @@
           <div class="form-group"><label>رقم واتساب الإدارة (بصيغة 213 بدون صفر)</label><input type="tel" id="newAdminWa" placeholder="مثال: 213550123456" /></div>
           <div class="form-group"><label>نص الإعلان / اللافتة الذهبية</label><textarea id="newAdText" rows="3"></textarea></div>
           <button class="btn-primary" onclick="saveAdminSettings()">💾 حفظ الإعدادات</button>
+          <button type="button" class="btn-secondary" onclick="adminLogout()">🚪 تسجيل خروج حساب المدير</button>
         </div>
       </div>
     </div>
@@ -1114,9 +1122,15 @@
         onAuthStateChanged(auth, async (user) => {
           if (user) {
             const isAdm = await checkAdminRoleForUser(db, user);
-            window.setAdminAuthState(isAdm);
+            if (isAdm) {
+              localStorage.setItem('sehati_admin_session_active', '1');
+              window.setAdminAuthState(true);
+            }
           } else {
-            window.setAdminAuthState(false);
+            const persistedAdmin = localStorage.getItem('sehati_admin_session_active') === '1';
+            if (persistedAdmin) {
+              window.setAdminAuthState(true);
+            }
           }
           window.updateHeaderAlertBadges();
           window.updateHeaderProBadge();
@@ -1138,13 +1152,13 @@
       ecgSoundEnabled: false
     };
 
-    let lang = 'ar', currentCat = 'all', selectedPlaceForBooking = null, currentProProfile = null, isAdminUnlocked = false;
+    let lang = 'ar', currentCat = 'all', selectedPlaceForBooking = null, currentProProfile = null;
+    let isAdminUnlocked = localStorage.getItem('sehati_admin_session_active') === '1';
     let adminProFilter = 'all';
     let selectedProPlanTier = 'pro';
     let regTempCoords = { lat: null, lng: null };
     let notifiedApptReminderKeys = JSON.parse(localStorage.getItem('sehati_notified_reminders') || '[]');
 
-    /* أوقات العمل الآلية: تتغير حسب الأيام المختارة أو 24/24 عند تفعيل خيار 24/24 */
     let autoHoursState = {
       reg: { is24: false, days: ['sat', 'sun', 'mon', 'tue', 'wed', 'thu'], start: '08:00', end: '17:00' },
       edit: { is24: false, days: ['sat', 'sun', 'mon', 'tue', 'wed', 'thu'], start: '08:00', end: '17:00' }
@@ -1246,6 +1260,10 @@
         medicineRequests = JSON.parse(localStorage.getItem('sehati_med_requests') || '[]'),
         editingMedId = null;
 
+    if (localProSession && !currentProProfile) {
+      currentProProfile = localProSession;
+    }
+
     function normalizePhoneKey(raw) {
       return String(raw || '').replace(/\s+/g, '').replace(/[^0-9+]/g, '').trim();
     }
@@ -1259,7 +1277,6 @@
       return code;
     }
 
-    /* تنظيف أي تكرارات سابقة في الحجوزات لنفس المستخدم في نفس اليوم */
     function deduplicateDailyAppointments() {
       const seenKeys = new Set();
       const sortedAsc = [...localAppointments].sort((a, b) => getApptSortTimestamp(a) - getApptSortTimestamp(b));
@@ -1463,7 +1480,6 @@
       }
     });
 
-    /* إشعارات الهاتف + شارة عدد الإشعارات على أيقونة التطبيق من الخارج */
     function updateExternalAppIconBadge(count) {
       const safeCount = Math.max(0, Number(count) || 0);
       try {
@@ -2185,7 +2201,6 @@
       tickerBar.style.display = 'block';
     }
 
-    /* رسالة واتساب موحدة: "مرحبا إدارة SEHATI" فقط */
     function getStandardAdminWhatsAppUrl() {
       const waClean = String(adminConfig.wa || '213550000000').replace(/[^0-9]/g, '');
       const standardText = encodeURIComponent('مرحبا إدارة SEHATI');
@@ -2318,10 +2333,9 @@
           const uid = data.id || d.id;
           remoteUsers[uid] = { ...userProfilesMap[uid], ...data, id: uid };
         });
-        userProfilesMap = remoteUsers;
-        localStorage.setItem('sehati_user_profiles', JSON.stringify(userProfilesMap));
-        if (currentUserSession && currentUserSession.id && !userProfilesMap[currentUserSession.id]) {
-          window.clearActiveUserSessionOnSignOut();
+        if (Object.keys(remoteUsers).length > 0) {
+          userProfilesMap = { ...userProfilesMap, ...remoteUsers };
+          localStorage.setItem('sehati_user_profiles', JSON.stringify(userProfilesMap));
         }
         if (isAdminUnlocked) renderAdminDashboardAll();
       } catch (_) {}
@@ -2336,9 +2350,11 @@
           const data = d.data() || {};
           remoteMeds.push({ id: data.id || d.id, modStatus: data.modStatus || 'pending', ...data });
         });
-        remoteMeds.sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
-        medicineRequests = remoteMeds;
-        localStorage.setItem('sehati_med_requests', JSON.stringify(medicineRequests));
+        if (remoteMeds.length > 0) {
+          remoteMeds.sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
+          medicineRequests = remoteMeds;
+          localStorage.setItem('sehati_med_requests', JSON.stringify(medicineRequests));
+        }
         if (document.getElementById('medicineModal').classList.contains('open')) {
           renderMedicineRequests();
         }
@@ -2357,25 +2373,22 @@
         const snap = await window.fb.getDocs(window.fb.collection(window.fb.db, "health_places"));
         const remote = [];
         snap.forEach(d => remote.push({ id: d.id, ...d.data() }));
-        localPlaces = remote;
-        localStorage.setItem('sehati_pro_places', JSON.stringify(localPlaces));
-        window.placesData = [...window.defaultPlacesList, ...remote];
-
-        if (localProSession && localProSession.id) {
-          const stillExists = remote.find(p => p.id === localProSession.id || p.ownerUid === localProSession.id);
-          if (!stillExists && !String(localProSession.id).startsWith('dz_')) {
-            localProSession = null;
-            currentProProfile = null;
-            localStorage.removeItem('sehati_pro_session');
-          }
+        if (remote.length > 0) {
+          localPlaces = remote;
+          localStorage.setItem('sehati_pro_places', JSON.stringify(localPlaces));
+          window.placesData = [...window.defaultPlacesList, ...remote];
+        } else if (localPlaces.length > 0) {
+          window.placesData = [...window.defaultPlacesList, ...localPlaces];
         }
 
         const apptSnap = await window.fb.getDocs(window.fb.collection(window.fb.db, "appointments"));
         const remoteAppts = [];
         apptSnap.forEach(d => remoteAppts.push({ id: d.id, ...d.data() }));
-        localAppointments = remoteAppts;
-        deduplicateDailyAppointments();
-        localStorage.setItem('sehati_appointments', JSON.stringify(localAppointments));
+        if (remoteAppts.length > 0) {
+          localAppointments = remoteAppts;
+          deduplicateDailyAppointments();
+          localStorage.setItem('sehati_appointments', JSON.stringify(localAppointments));
+        }
 
         await window.refreshUsersCloud();
         await window.refreshMedicineRequestsCloud();
@@ -2409,7 +2422,6 @@
       ind.style.transform = `translateX(${leftPos}px)`;
     }
 
-    /* بناء بطاقات باقات الاشتراك للمهني بعد التسجيل فقط */
     function renderPostRegSubscriptionCards(containerId) {
       const box = document.getElementById(containerId);
       if (!box) return;
@@ -2469,7 +2481,6 @@
       renderPostRegSubscriptionCards('proPostRegPlansBox');
     }
 
-    /* محدد أوقات العمل الآلي: يتغير آلياً حسب الأيام المختارة أو 24/24 عند تفعيلها */
     const ALL_WEEK_DAYS = ['sat', 'sun', 'mon', 'tue', 'wed', 'thu', 'fri'];
     const DAY_KEYS_MAP = {
       sat: 'daySat', sun: 'daySun', mon: 'dayMon', tue: 'dayTue', wed: 'dayWed', thu: 'dayThu', fri: 'dayFri'
@@ -2559,7 +2570,6 @@
       `;
     }
 
-    /* فتح واتساب الإدارة برسالة موحدة: "مرحبا إدارة SEHATI" فقط */
     function openProWhatsAppStandard() {
       window.open(getStandardAdminWhatsAppUrl(), '_blank');
     }
@@ -2747,7 +2757,6 @@
       document.getElementById('supportModal').classList.add('open');
     }
 
-    /* وصل الموعد الرسمي */
     function drawSpecialtyMotif(ctx, type, x, y, scale = 1, angle = 0) {
       ctx.save();
       ctx.translate(x, y);
@@ -2965,7 +2974,6 @@
       showToast(tr('receiptDownloaded'));
     }
 
-    /* العدّاد العكسي للموعد والتذكير التلقائي بقرب الموعد */
     function getAppointmentTargetTimestamp(appt) {
       if (!appt || !appt.date) return null;
       const timeStr = normalizeTimeToHHMM(appt.assignedTime) || normalizeTimeToHHMM(appt.exactTime) || '09:00';
@@ -3033,7 +3041,6 @@
       }
     }, 30000);
 
-    /* نظام حساب المستخدم برقم الهاتف + كلمة المرور + الرقم التسلسلي */
     function openUserAccountModal() {
       markUserApprovedBookingsAsChecked();
       renderUserAccountModal();
@@ -3397,7 +3404,6 @@
       showToast(tr('toastLoggedOut'));
     }
 
-    /* نظام دوائي: تخضع كل الطلبات لمعاينة وموافقة المدير قبل النشر العام */
     function toggleMedFormDrawer() {
       const drawer = document.getElementById('medFormDrawer');
       if (!drawer) return;
@@ -3573,7 +3579,6 @@
       listEl.innerHTML = publicApprovedMeds.map(r => renderMedRequestCardHtml(r, false)).join('');
     }
 
-    /* نظام الحجز مرة في اليوم الواحد للمستخدم + اختيار الساعة الدقيقة */
     function getApptSortTimestamp(a) {
       if (a && a.createdAt) {
         const parsed = Date.parse(a.createdAt);
@@ -4079,7 +4084,6 @@
       }
     }
 
-    /* تسجيل حساب مهني بالهاتف وكلمة المرور والرقم التسلسلي وإثبات الهوية المهنية (بدون إيميل) */
     async function proRegister() {
       const tp = document.getElementById('regType').value,
             nm = document.getElementById('regName').value.trim(),
@@ -4175,7 +4179,6 @@
       showProDashboard();
     }
 
-    /* دخول المهني برقم الهاتف وكلمة المرور (بدون إيميل) */
     async function proLogin() {
       const phone = normalizePhoneKey(document.getElementById('loginPhone').value);
       const pass = document.getElementById('loginPass').value.trim();
@@ -4213,7 +4216,6 @@
       showProDashboard();
     }
 
-    /* استعادة كلمة المرور للمهني باستخدام رقم الهاتف المهني والرقم التسلسلي */
     async function resetProPasswordBySerial() {
       const phone = normalizePhoneKey(document.getElementById('proForgotPhone').value);
       const serial = String(document.getElementById('proForgotSerial').value || '').trim().toUpperCase();
@@ -4393,7 +4395,7 @@
         `;
       } else {
         subBox.style.display = 'block';
-        subBox.innerHTML = `📦 <b>${tr('subStatusLbl')}:</b> <span style="color:#b45309;font-weight:800;">${sub.remainingText || tr('subInactive')}</span>`;
+        subBox.innerHTML = `📦 <b>${tr('subStatusLbl')}:</b> <span style="color:#b45309;font-weight:800;">${sub.label} (${sub.remainingText || tr('subInactive')})</span>`;
         selectedProPlanTier = prof.planTier || selectedProPlanTier || 'pro';
         postRegPlansBox.style.display = 'block';
         renderPostRegSubscriptionCards('proPostRegPlansBox');
@@ -4581,7 +4583,6 @@
       showToast(tr('toastLoggedOut'));
     }
 
-    /* لوحة تحكم المدير المتطورة */
     function setAdminProFilter(filterKey, btnEl) {
       adminProFilter = filterKey;
       document.querySelectorAll('.adm-filter-btn').forEach(b => b.classList.remove('active'));
@@ -4627,6 +4628,7 @@
           return;
         }
         isAdminUnlocked = true;
+        localStorage.setItem('sehati_admin_session_active', '1');
         document.getElementById('adminPinInput').value = '';
         document.getElementById('secretPinBox').style.display = 'none';
         document.getElementById('adminDashboardView').style.display = 'block';
@@ -4639,6 +4641,18 @@
       } catch (err) {
         showToast('❌ ' + (err.message || tr('adminLoginFailed')));
       }
+    }
+
+    async function adminLogout() {
+      isAdminUnlocked = false;
+      localStorage.removeItem('sehati_admin_session_active');
+      if (window.fbReady && window.fb.signOut) {
+        try { await window.fb.signOut(window.fb.auth); } catch (_) {}
+      }
+      document.getElementById('secretPinBox').style.display = 'block';
+      document.getElementById('adminDashboardView').style.display = 'none';
+      closeModal('secretAdminModal');
+      showToast(tr('toastLoggedOut'));
     }
 
     function switchAdminTab(tab) {
@@ -4743,7 +4757,6 @@
       }).join('');
     }
 
-    /* حذف شامل لكافة بيانات وسجلات المهني من قاعدة البيانات والتخزين المحلي */
     async function adminDeleteProAccountPermanently(proId) {
       if (!isAdminUnlocked || !proId) return;
       const targetPro = window.placesData.find(p => p.id === proId || p.ownerUid === proId);
@@ -4878,7 +4891,6 @@
       `).join('');
     }
 
-    /* حذف شامل لحساب المستخدم وكل ما هو مسجّل باسمه من قاعدة البيانات والتخزين المحلي */
     async function adminDeleteUserAccountPermanently(userId) {
       if (!isAdminUnlocked || !userId) return;
       const targetUser = userProfilesMap[userId];
@@ -4972,7 +4984,6 @@
       showToast(tr('allUsersPurgedMsg'));
     }
 
-    /* مراجعة المدير وموافقته على طلبات دوائي قبل النشر */
     async function adminModerateMedicineRequest(reqId, newStatus) {
       if (!isAdminUnlocked || !reqId) return;
       medicineRequests = medicineRequests.map(r =>
@@ -5214,7 +5225,6 @@
       }).join('');
     };
 
-    /* نظام الإعلانات: يُفتح حصراً من داخل واجهة لوحة تحكم المدير */
     (function() {
       const emptyPlaceholder = document.getElementById("adEmptyPlaceholder");
       const modal = document.getElementById("sehatiQuickModal");
