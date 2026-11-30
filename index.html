@@ -200,6 +200,7 @@
 
     .list{padding:0 15px;display:flex;flex-direction:column;gap:12px}
     .item-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:15px;box-shadow:var(--shadow);position:relative}
+    .item-card.featured{border:2px solid #eab308;box-shadow:0 6px 18px rgba(234,179,8,.18)}
     .item-title{font-size:1.1rem;font-weight:800;margin-bottom:2px;display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap}
 
     .fb-verify-badge{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;transform:translateY(-2.5px);flex-shrink:0;vertical-align:middle}
@@ -368,6 +369,19 @@
       display:none;background:rgba(220,38,38,.1);border:1.5px solid #dc2626;
       border-radius:12px;padding:10px 12px;margin-bottom:11px;font-size:.84rem;line-height:1.55;color:var(--text);
     }
+    .med-pending-banner{
+      display:none;
+      background:rgba(22,163,74,.14);
+      border:1.5px solid #16a34a;
+      border-radius:12px;
+      padding:10px 12px;
+      margin-bottom:11px;
+      font-size:.85rem;
+      font-weight:800;
+      color:#15803d;
+      line-height:1.55;
+    }
+    body.dark .med-pending-banner{color:#4ade80}
     .available-slots-wrap{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
     .slot-chip-btn{border:1px solid var(--primary);background:#ffffff;color:var(--primary);border-radius:8px;padding:4px 9px;font-size:.8rem;font-weight:800;cursor:pointer}
     body.dark .slot-chip-btn{background:#0b221e;color:var(--primary-light)}
@@ -743,6 +757,8 @@
         <button class="close-x" onclick="closeModal('medicineModal')">✕</button>
       </div>
 
+      <div class="med-pending-banner" id="medSubmittedBanner"></div>
+
       <button type="button" class="med-create-toggle-btn" id="medCreateToggleBtn" onclick="toggleMedFormDrawer()">
         ➕ <span id="medCreateToggleTxt">إنشاء طلب بحث عن دواء</span>
       </button>
@@ -798,7 +814,7 @@
     </div>
   </div>
 
-  <!-- نافذة إدارة الإعلانات (تُفتح من واجهة المدير فقط) -->
+  <!-- نافذة إدارة الإعلانات (تُفتح من واجهة المدير فقط مع رسائل تأكيد واضحة للرفع والحذف) -->
   <div id="sehatiQuickModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.82);z-index:999999;padding:14px;overflow-y:auto;">
     <div style="max-width:440px;margin:24px auto;background:#102521;color:#fff;border:1px solid #1de9b6;border-radius:14px;padding:14px;font-size:13px;">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
@@ -822,7 +838,7 @@
       </label>
       <button id="sehatiQuickAdd" type="button" style="width:100%;background:#00bfa5;color:#051613;font-weight:bold;border:none;border-radius:9px;padding:9px;cursor:pointer;">إضافة ونشر الإعلان</button>
       <button id="sehatiQuickCancelEdit" type="button" style="display:none;width:100%;margin-top:6px;background:#37474f;color:#fff;font-weight:bold;border:none;border-radius:9px;padding:8px;cursor:pointer;">إلغاء التعديل</button>
-      <div id="sehatiQuickStatus" style="margin-top:8px;color:#fef08a;font-size:12px;"></div>
+      <div id="sehatiQuickStatus" style="margin-top:8px;padding:8px 10px;border-radius:8px;background:rgba(29,233,182,.12);color:#fef08a;font-size:12px;font-weight:800;display:none;"></div>
       <div id="sehatiQuickList" style="margin-top:10px;display:flex;flex-direction:column;gap:6px;"></div>
     </div>
   </div>
@@ -839,7 +855,7 @@
     </div>
   </div>
 
-  <!-- نافذة حجز موعد: مرة في اليوم + فترة صباحية/مسائية + ساعة دقيقة + منع الأوقات الفائتة -->
+  <!-- نافذة حجز موعد -->
   <div class="modal" id="bookModal">
     <div class="modal-card">
       <div class="modal-header">
@@ -1017,12 +1033,12 @@
     </div>
   </div>
 
-  <!-- لوحة تحكم المدير المتطورة -->
+  <!-- لوحة تحكم المدير: تُفتح مرة واحدة وتنتهي الجلسة عند الإغلاق لإعادة تسجيل الدخول لاحقاً -->
   <div class="modal" id="secretAdminModal">
     <div class="modal-card">
       <div class="modal-header">
         <h3>👑 لوحة تحكم المدير (SEHATI Admin)</h3>
-        <button class="close-x" onclick="closeModal('secretAdminModal')">✕</button>
+        <button class="close-x" onclick="closeAdminPanelAndEndSession()">✕</button>
       </div>
       <div id="secretPinBox">
         <div class="form-group"><label>البريد الإلكتروني لحساب المدير</label><input type="email" id="adminEmailInput" placeholder="admin@sehati.dz" /></div>
@@ -1087,7 +1103,7 @@
           <div class="sub-box" style="margin-bottom:10px;">
             <b>🖼️ إدارة إعلانات الواجهة الرئيسية</b>
             <p style="font-size:.8rem;color:var(--muted);margin:3px 0 8px;">إضافة أو تعديل أو حذف الإعلانات الظاهرة في الواجهة الرئيسية.</p>
-            <button type="button" onclick="closeModal('secretAdminModal'); window.openSehatiAdsManager();" class="btn-primary" style="background:#0284c7;margin-top:0;">🖼️ فتح مدير الإعلانات</button>
+            <button type="button" onclick="window.openSehatiAdsManager();" class="btn-primary" style="background:#0284c7;margin-top:0;">🖼️ فتح مدير الإعلانات</button>
           </div>
           <div class="form-group">
             <label>صوت آلة ECG المستمر لحالة مستقرة (داخل التطبيق فقط)</label>
@@ -1096,7 +1112,7 @@
           <div class="form-group"><label>رقم واتساب الإدارة (بصيغة 213 بدون صفر)</label><input type="tel" id="newAdminWa" placeholder="مثال: 213550123456" /></div>
           <div class="form-group"><label>نص الإعلان / اللافتة الذهبية</label><textarea id="newAdText" rows="3"></textarea></div>
           <button class="btn-primary" onclick="saveAdminSettings()">💾 حفظ الإعدادات</button>
-          <button type="button" class="btn-secondary" onclick="adminLogout()">🚪 تسجيل خروج حساب المدير</button>
+          <button type="button" class="btn-secondary" onclick="closeAdminPanelAndEndSession()">🚪 إنهاء الجلسة والخروج</button>
         </div>
       </div>
     </div>
@@ -1107,7 +1123,7 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
     import { getFirestore, collection, getDocs, doc, getDoc, setDoc, updateDoc, deleteDoc, addDoc, query, where, writeBatch } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
-    import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut, getIdTokenResult } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+    import { getAuth, signInWithEmailAndPassword, signOut, getIdTokenResult } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 
     const firebaseConfig = { apiKey: "AIzaSyAdWXDD0whg8vgdBuULaGR1IkrXDRvKQgA", authDomain: "sehati-7eaba.firebaseapp.com", projectId: "sehati-7eaba", storageBucket: "sehati-7eaba.firebasestorage.app", messagingSenderId: "688720404426", appId: "1:688720404426:web:b05c9e67a60cc8c2773933" };
 
@@ -1127,6 +1143,19 @@
       return false;
     }
 
+    window.loadCloudAdminSettings = async function() {
+      if (!window.fbReady || !window.fb.db) return;
+      try {
+        const snap = await window.fb.getDoc(window.fb.doc(window.fb.db, "app_config", "admin"));
+        if (snap.exists()) {
+          const data = snap.data() || {};
+          window.adminConfig = { ...window.adminConfig, ...data };
+          localStorage.setItem('sehati_admin_cfg', JSON.stringify(window.adminConfig));
+          window.applyAdminConfigToUI();
+        }
+      } catch (_) {}
+    };
+
     async function setupFirebase() {
       try {
         const app = initializeApp(firebaseConfig);
@@ -1145,23 +1174,6 @@
         await window.loadCloudAdminSettings();
         await window.refreshCloudData();
         if (window.initStorageAdsSystem) await window.initStorageAdsSystem();
-
-        onAuthStateChanged(auth, async (user) => {
-          if (user) {
-            const isAdm = await checkAdminRoleForUser(db, user);
-            if (isAdm) {
-              localStorage.setItem('sehati_admin_session_active', '1');
-              window.setAdminAuthState(true);
-            }
-          } else {
-            const persistedAdmin = localStorage.getItem('sehati_admin_session_active') === '1';
-            if (persistedAdmin) {
-              window.setAdminAuthState(true);
-            }
-          }
-          window.updateHeaderAlertBadges();
-          window.updateHeaderProBadge();
-        });
       } catch (err) {}
       window.updateHeaderAlertBadges();
       window.updateHeaderProBadge();
@@ -1172,15 +1184,16 @@
 
   <script>
     localStorage.removeItem('sehatiAdSys_gh_token');
+    localStorage.removeItem('sehati_admin_session_active');
 
-    let adminConfig = JSON.parse(localStorage.getItem('sehati_admin_cfg') || 'null') || {
+    window.adminConfig = JSON.parse(localStorage.getItem('sehati_admin_cfg') || 'null') || {
       wa: "213550000000",
       adText: "ضاعف عدد مرضاك وزبائنك! أعلن عن عيادتك، صيدليتك، أو مخبرك في الواجهة الرئيسية لتطبيق صحتي أمام آلاف الباحثين يومياً.",
       ecgSoundEnabled: false
     };
 
     let lang = 'ar', currentCat = 'all', selectedPlaceForBooking = null, currentProProfile = null;
-    let isAdminUnlocked = localStorage.getItem('sehati_admin_session_active') === '1';
+    let isAdminUnlocked = false;
     let adminProFilter = 'all';
     let selectedProPlanTier = 'pro';
     let selectedBookingShift = 'morning';
@@ -1302,6 +1315,16 @@
       return String(raw || '').replace(/\s+/g, '').replace(/[^0-9+]/g, '').trim();
     }
 
+    function phonesMatchLoose(a, b) {
+      const na = normalizePhoneKey(a).replace(/^00/, '').replace(/^\+/, '');
+      const nb = normalizePhoneKey(b).replace(/^00/, '').replace(/^\+/, '');
+      if (!na || !nb) return false;
+      if (na === nb) return true;
+      const tailA = na.length >= 9 ? na.slice(-9) : na;
+      const tailB = nb.length >= 9 ? nb.slice(-9) : nb;
+      return tailA.length >= 8 && tailA === tailB;
+    }
+
     function generateAccountSerialCode(prefix = 'SH-') {
       const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
       let code = prefix;
@@ -1321,7 +1344,9 @@
           clean.push(a);
           continue;
         }
-        const userKey = normalizePhoneKey(a.patientPhone) || String(a.userId || '').trim() || String(a.patientName || '').trim().toLowerCase();
+        const rawPhone = normalizePhoneKey(a.patientPhone).replace(/^00/, '').replace(/^\+/, '');
+        const phoneKey = rawPhone.length >= 9 ? rawPhone.slice(-9) : rawPhone;
+        const userKey = phoneKey || String(a.userId || '').trim() || String(a.patientName || '').trim().toLowerCase();
         const key = `${a.placeId || ''}__${a.date || ''}__${userKey}`;
         if (userKey && seenKeys.has(key)) {
           continue;
@@ -1342,7 +1367,7 @@
         const match = (window.placesData || []).find(p =>
           p.id === cand.id ||
           (cand.ownerUid && p.ownerUid === cand.ownerUid) ||
-          (cand.ph && p.ph && normalizePhoneKey(p.ph) === normalizePhoneKey(cand.ph))
+          (cand.ph && p.ph && phonesMatchLoose(p.ph, cand.ph))
         );
         if (match) {
           currentProProfile = { ...cand, ...match };
@@ -1409,6 +1434,7 @@
       if (apptsList) apptsList.innerHTML = '';
       updateMyApptsBadge();
       window.updateHeaderAlertBadges();
+      window.updateHeaderProBadge();
       if (document.getElementById('userAccountModal').classList.contains('open')) {
         renderUserAccountModal();
       }
@@ -1422,8 +1448,8 @@
       if (isAdminUnlocked && document.getElementById('secretAdminModal').classList.contains('open')) {
         document.getElementById('secretPinBox').style.display = 'none';
         document.getElementById('adminDashboardView').style.display = 'block';
-        document.getElementById('newAdminWa').value = adminConfig.wa;
-        document.getElementById('newAdText').value = adminConfig.adText;
+        document.getElementById('newAdminWa').value = window.adminConfig.wa;
+        document.getElementById('newAdText').value = window.adminConfig.adText;
         syncEcgSoundLoop();
         renderAdminDashboardAll();
       }
@@ -1432,11 +1458,10 @@
       }
     };
 
-    /* صوت آلة ECG السابق المستقر */
     let ecgAudioCtx = null, ecgSoundInterval = null;
 
     function playStableEcgMonitorPulse() {
-      if (document.hidden || !adminConfig.ecgSoundEnabled) return;
+      if (document.hidden || !window.adminConfig.ecgSoundEnabled) return;
       try {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         if (!AudioCtx) return;
@@ -1478,31 +1503,31 @@
       }
       const admBtn = document.getElementById('adminEcgToggleBtn');
 
-      if (adminConfig.ecgSoundEnabled && !document.hidden) {
+      if (window.adminConfig.ecgSoundEnabled && !document.hidden) {
         playStableEcgMonitorPulse();
         ecgSoundInterval = setInterval(playStableEcgMonitorPulse, 1180);
       }
 
       if (admBtn) {
-        admBtn.textContent = adminConfig.ecgSoundEnabled ? '🔇 كتم صوت آلة ECG' : '💓 تشغيل صوت آلة ECG';
-        admBtn.style.background = adminConfig.ecgSoundEnabled ? '#dc2626' : '#0f766e';
+        admBtn.textContent = window.adminConfig.ecgSoundEnabled ? '🔇 كتم صوت آلة ECG' : '💓 تشغيل صوت آلة ECG';
+        admBtn.style.background = window.adminConfig.ecgSoundEnabled ? '#dc2626' : '#0f766e';
       }
     }
 
     async function toggleAdminEcgSound() {
       if (!isAdminUnlocked || !window.fbReady) { showToast(tr('adminAuthRequired')); return; }
-      adminConfig.ecgSoundEnabled = !adminConfig.ecgSoundEnabled;
-      localStorage.setItem('sehati_admin_cfg', JSON.stringify(adminConfig));
+      window.adminConfig.ecgSoundEnabled = !window.adminConfig.ecgSoundEnabled;
+      localStorage.setItem('sehati_admin_cfg', JSON.stringify(window.adminConfig));
       syncEcgSoundLoop();
-      try { await window.fb.setDoc(window.fb.doc(window.fb.db, "app_config", "admin"), adminConfig, { merge: true }); } catch (e) {}
-      showToast(adminConfig.ecgSoundEnabled ? tr('ecgSoundOn') : tr('ecgSoundOff'));
+      try { await window.fb.setDoc(window.fb.doc(window.fb.db, "app_config", "admin"), window.adminConfig, { merge: true }); } catch (e) {}
+      showToast(window.adminConfig.ecgSoundEnabled ? tr('ecgSoundOn') : tr('ecgSoundOff'));
     }
 
     document.addEventListener('visibilitychange', () => {
       if (document.hidden && ecgSoundInterval) {
         clearInterval(ecgSoundInterval);
         ecgSoundInterval = null;
-      } else if (!document.hidden && adminConfig.ecgSoundEnabled) {
+      } else if (!document.hidden && window.adminConfig.ecgSoundEnabled) {
         syncEcgSoundLoop();
       }
     });
@@ -1574,7 +1599,7 @@
       const uPhone = getActiveUserPhone();
       const uId = String(currentUserSession.id || '').trim();
       const approvedIds = localAppointments
-        .filter(a => a.status === 'confirmed' && ((uId && a.userId === uId) || (uPhone && normalizePhoneKey(a.patientPhone) === uPhone)))
+        .filter(a => a.status === 'confirmed' && ((uId && a.userId === uId) || (uPhone && phonesMatchLoose(a.patientPhone, uPhone))))
         .map(a => a.id);
       seenUserApprovedIds = Array.from(new Set([...seenUserApprovedIds, ...approvedIds]));
       localStorage.setItem('sehati_seen_user_approved', JSON.stringify(seenUserApprovedIds));
@@ -1588,7 +1613,7 @@
       const now = Date.now();
       return localAppointments.filter(a => {
         if (a.status !== 'confirmed') return false;
-        const isMine = (uId && a.userId === uId) || (uPhone && normalizePhoneKey(a.patientPhone) === uPhone);
+        const isMine = (uId && a.userId === uId) || (uPhone && phonesMatchLoose(a.patientPhone, uPhone));
         if (!isMine) return false;
         const targetTs = getAppointmentTargetTimestamp(a);
         if (!targetTs) return false;
@@ -1618,7 +1643,7 @@
       if (isUserAuthenticatedActive()) {
         const uPhone = getActiveUserPhone();
         const uId = String(currentUserSession.id || '').trim();
-        const mineAppts = localAppointments.filter(a => (uId && a.userId === uId) || (uPhone && normalizePhoneKey(a.patientPhone) === uPhone));
+        const mineAppts = localAppointments.filter(a => (uId && a.userId === uId) || (uPhone && phonesMatchLoose(a.patientPhone, uPhone)));
         totalUserApptsCount = mineAppts.length;
         unreadApprovedCount = mineAppts.filter(a => a.status === 'confirmed' && !seenUserApprovedIds.includes(a.id)).length;
       }
@@ -1640,7 +1665,6 @@
       updateExternalAppIconBadge(externalTotalBadge);
     };
 
-    /* استبدال كلمة "مميز" بجانب مربع ECG بنوع اشتراك المهني وتطبيق اللمسة الذهبية للمستخدم */
     window.updateHeaderProBadge = function() {
       const badge = document.getElementById('headerProBadge');
       const userPillWrap = document.getElementById('userAccPillWrap');
@@ -1799,7 +1823,8 @@
         renewContactBtn:'💬 مراسلة الإدارة عبر واتساب',
         lockedSubChangeMsg:'🔒 <b>اشتراكك مفعّل حالياً ({plan}).</b><br>لا يمكن تغيير باقة الاشتراك ذاتياً بعد التفعيل؛ في حال رغبت في ترقية أو تغيير باقتك، تواصل مجدداً مع الإدارة عبر واتساب:',
         lockedSubChangeBtn:'💬 طلب تغيير الاشتراك عبر واتساب',
-        postRegSelectPlanBtn:'💬 تفعيل الباقة المختارة عبر واتساب',
+        postRegSelectPlanBtn:'💬 مراسلة الإدارة عبر واتساب لتفعيل الباقة',
+        postRegSavedTierMsg:'✅ تم حفظ اختيارك لباقة {plan} في حسابك بانتظار تفعيل المدير.',
         noProAppts:'لا توجد مواعيد محجوزة حتى الآن.',
         confirmTimeBtn:'✅ اعتماد الساعة والموافقة',
         toastFillReq:'يرجى إدخال البيانات المطلوبة بشكل صحيح',
@@ -1835,6 +1860,7 @@
         uNoArchAppts:'لا توجد مواعيد في أرشيفك حتى الآن.', uNoArchMeds:'لا توجد طلبات دوائي في أرشيفك حتى الآن.',
         medModalTitle:'💊 دوائي — بحث عن دواء غير متوفر',
         medModerationNotice:'🛡️ لحماية الجميع من المحتوى المسيء، يخضع كل طلب لمعاينة وموافقة المدير قبل نشره في القائمة العامة.',
+        medSubmittedBannerMsg:'✅ تم نشر طلبك بنجاح وهو الآن <b>قيد المراجعة والموافقة من طرف المدير</b> قبل ظهوره للعموم.',
         medCreateToggleTxt:'إنشاء طلب بحث عن دواء',
         medCancelFormBtn:'✕ إلغاء',
         medLblName:'اسم الدواء (اختياري إذا أرفقت صورة)',
@@ -1846,377 +1872,7 @@
         medStatusApproved:'✅ منشور للعموم',
         medStatusRejected:'❌ مرفوض من الإدارة',
         medListTitle:'📋 طلبات بحث عن دواء غير متوفر (المعتمدة)', medNeedNameOrImg:'يرجى كتابة اسم الدواء أو إرفاق صورة له',
-        medPostedMsg:'✅ تم إرسال طلبك بنجاح وهو الآن قيد معاينة وموافقة المدير قبل النشر العام.', medUpdatedMsg:'✅ تم تعديل الطلب وإرساله للمراجعة', medDeletedMsg:'🗑️ تم حذف طلب البحث عن الدواء نهائياً', medNoReqs:'لا توجد طلبات أدوية معتمدة حتى الآن.'
-      },
-      fr: {
-        sub:'Votre guide santé et prise de RDV en Algérie', proBtn:'🩺 Espace Pro', userAccBtn:'Mon compte', myAppts:'📋 Mes RDV',
-        medFab:'Mon Médoc', privacyTop:'Confidentialité',
-        featuredProTag:'En vedette',
-        adPlaceholderSub:'Espace publicitaire pour cabinets, cliniques et pharmacies',
-        receiptBrand:'SEHATI.dz | صحتي',
-        receiptSub:'Reçu officiel de confirmation de rendez-vous',
-        receiptRankBanner:'Rang d’attente : #{rank}',
-        receiptTimeBanner:'Heure fixée : {time}',
-        receiptLblRank:'Rang',
-        receiptLblName:'Nom et prénom',
-        receiptLblPhone:'Téléphone patient',
-        receiptLblDate:'Date',
-        receiptLblTime:'Heure fixée',
-        receiptLblPlace:'Professionnel / Établissement',
-        receiptLblSpec:'Spécialité',
-        receiptLblAddr:'Adresse',
-        receiptLblProPhone:'Numéro du professionnel',
-        receiptFooter:'Merci de vous présenter à l’heure indiquée afin d’éviter l’attente.',
-        privacyTitle:'🛡️ Politique de confidentialité (Loi 18-07)',
-        privacyHtml:`
-          <h4>1. Cadre légal (Loi algérienne 18-07 & Google Play)</h4>
-          <p><b>SEHATI.dz</b> respecte la loi n° <b>18-07</b> relative à la protection des personnes physiques dans le traitement des données à caractère personnel en Algérie ainsi que les exigences Google Play Data Safety.</p>
-          <h4>2. Données traitées</h4>
-          <ul>
-            <li><b>RDV & Patient :</b> nom, prénom, téléphone, date, heure exacte et motif de visite.</li>
-            <li><b>Mon Médoc :</b> nom ou photo du médicament recherché, téléphone et remarques (soumis à validation de l’administrateur avant publication).</li>
-            <li><b>Professionnels de santé :</b> nom, spécialité, justificatif professionnel, adresse, horaires et coordonnées GPS.</li>
-          </ul>
-          <h4>3. Finalité & sécurité</h4>
-          <p>Les données servent uniquement à l’annuaire santé, la gestion des files d’attente et les notifications, protégées par des règles d’accès Firebase.</p>
-          <h4>4. Vos droits</h4>
-          <p>Vous pouvez effacer vos données locales et demandes enregistrées sur cet appareil via le bouton ci-dessous.</p>
-        `,
-        deleteLocalDataBtn:'🗑️ Effacer ma session et mes données locales',
-        localDataDeletedMsg:'✅ Données locales et session effacées',
-        adminAuthRequired:'⚠️ Connexion avec un compte administrateur Firebase requise',
-        adminLoginFailed:'❌ Droits administrateur refusés pour ce compte',
-        ecgSoundOn:'💓 Son ECG continu activé dans l’application',
-        ecgSoundOff:'🔇 Son ECG coupé',
-        phoneNotifNewApptTitle:'Nouvelle réservation SEHATI',
-        phoneNotifNewApptBody:'Nouvelle demande de {patient} le {date} à {time}.',
-        phoneNotifApprovedTitle:'Réservation approuvée',
-        phoneNotifApprovedBody:'Votre RDV chez {place} est confirmé • Rang #{rank} • Heure : {time}.',
-        phoneNotifReminderTitle:'⏰ Rappel de rendez-vous médical',
-        phoneNotifReminderBody:'Votre RDV chez {place} est dans {rem} ({time} • Rang #{rank}).',
-        search:'Rechercher un médecin, pharmacie, clinique, service ou wilaya...', emerg:"🚨 Numéros d'urgence (Appel direct)",
-        e1:'Protection Civile', e2:'Police', e3:'Gendarmerie', e4:'SAMU',
-        all:'Tout', fav:'Favoris', d:'Médecins', c:'Cliniques', p:'Pharmacies', h:'Hôpitaux', l:'Labos', g:'Dentistes', r:'Imagerie',
-        book:'📅 RDV', call:'📞 Appeler', map:'📍 Carte', feat:'En vedette', supFab:'Support & Pub',
-        empty:'Aucun résultat trouvé.',
-        verifiedLbl:'Compte vérifié', verifyAction:'✓ Certifier', unverifyAction:'Retirer badge',
-        deleteFinalBtn:'🗑️ Suppression totale',
-        proDeletedFinalMsg:'🗑️ Compte pro et toutes ses données supprimés (local + Firebase)',
-        userDeletedFinalMsg:'🗑️ Compte utilisateur et toutes ses données supprimés (local + Firebase)',
-        allProsPurgedMsg:'🧹 Tous les comptes pros et leurs données supprimés (local + Firebase)',
-        allUsersPurgedMsg:'🧹 Tous les comptes utilisateurs et leurs données supprimés (local + Firebase)',
-        noUsersRegistered:'Aucun compte utilisateur enregistré.',
-        supTitle:'💬 Support & Abonnements',
-        supPitch:'Bienvenue sur <b>SEHATI.dz</b>.<br>Pour toute assistance, activation de compte pro ou espace publicitaire, contactez l’administration sur WhatsApp :',
-        supWa:'💬 Contacter l’administration sur WhatsApp',
-        planChooseLbl:'Choisissez votre formule mensuelle après inscription :',
-        planBaseTitle:'Pack Base',
-        planBasePrice:'2000 DA / mois',
-        planBaseDesc:'Visibilité dans l’annuaire par wilaya, réception des RDV et gestion du rang (sans badge vérifié ni En vedette).',
-        planProTitle:'Pack Pro',
-        planProPrice:'2500 DA / mois',
-        planProDesc:'Tous les avantages Base + badge officiel vérifié bleu pour renforcer la confiance des patients.',
-        planMaxTitle:'Pack Max',
-        planMaxPrice:'3000 DA / mois',
-        planMaxDesc:'Tous les avantages Pro + badge vérifié + badge doré « En vedette » et priorité en tête des recherches.',
-        autoHours24:'24h/24',
-        autoHoursFrom:'De',
-        autoHoursTo:'À',
-        daySat:'Sam', daySun:'Dim', dayMon:'Lun', dayTue:'Mar', dayWed:'Mer', dayThu:'Jeu', dayFri:'Ven',
-        bookTitle:'📅 Prendre un rendez-vous médical', lblName:'Nom et prénom *', lblPhone:'Téléphone de confirmation (obligatoire) *',
-        lblDate:'Date souhaitée (1 RDV par jour) *', lblPeriod:'Créneau & heure exacte (1 RDV/jour matin ou soir) *',
-        lblExactTime:'Heure exacte souhaitée *',
-        workingHoursLbl:'🕒 Horaires du praticien : {hours}',
-        pastDateOrDoctorEndedMsg:'⛔ Ce jour ou l’horaire du praticien ({hours}) est déjà passé ! La réservation suivante est disponible le lendemain (<b>{nextDate}</b>) ou jours suivants.',
-        alreadyBookedDayMsg:'⚠️ Vous avez déjà un RDV enregistré le <b>{date}</b> ! Un seul RDV par jour est autorisé (matin ou soir) ; choisissez le lendemain.',
-        timeTakenMsg:'⚠️ L’heure <b>{time}</b> est déjà réservée le <b>{date}</b>. Choisissez un créneau disponible :',
-        availableSlotsTitle:'✅ Créneaux disponibles le {date} (cliquez pour choisir) :',
-        noSlotsLeftMsg:'❌ Aucun créneau libre ce jour selon les horaires. Choisissez le lendemain.',
-        lblNote:'Motif de visite / Service (optionnel)', confirmBook:'✅ Confirmer la demande de RDV',
-        myApptsTitle:'📋 Mes RDV et compte à rebours',
-        myApptsLockedNotice:'🔒 Les RDV et le compte à rebours s’affichent pour le compte connecté. Connectez-vous avec votre téléphone et mot de passe.',
-        goLoginBtn:'Connexion par téléphone et mot de passe',
-        noApptsFound:'Aucun RDV enregistré pour votre compte actuellement.',
-        rankLabel:'Rang', confirmedBadge:'✅ Approuvé • Sur la liste', rejectedBadge:'❌ Non confirmé', pendingBadge:'⏳ En attente de confirmation',
-        arrivalTimeMsg:'⏰ Heure fixée pour votre venue : {time} (pour éviter l’attente en salle)',
-        waitDoctorTimeMsg:'⏰ Heure proposée : {time} — le praticien peut l’accepter ou la modifier avant de valider.',
-        countdownLeftLbl:'⏳ Temps restant : {rem}',
-        countdownArrivedLbl:'🔔 C’est l’heure de votre rendez-vous !',
-        countdownPassedLbl:'✔️ Heure du rendez-vous passée',
-        downloadReceiptBtn:'📥 Télécharger le reçu officiel',
-        receiptDownloaded:'✅ Reçu du rendez-vous téléchargé !',
-        queuePreview:'📌 Rang estimé selon l’ordre d’inscription le <b>{date}</b> : <b>N° #{rank}</b> ({count} inscrit(s) ce jour).',
-        proRankReminder:'📌 Rappel de file : patient rang <b>#{rank}</b> le <b>{date}</b> • Heure proposée par le patient : <b>{patientTime}</b> (conseillée : <b>{suggested}</b>) — acceptez ou modifiez l’heure avant de valider.',
-        proRankLateWarn:'⚠️ Alerte logique : le patient a le rang #{rank}, mais l’heure choisie ({time}) est tardive ! Privilégiez un créneau plus tôt (ex : {suggested}).',
-        proTitle:'🩺 Espace Médecins, Pharmacies & Cliniques', tabLogin:'Connexion', tabRegister:'Rejoignez-nous', tabProForgot:'Mot de passe oublié ?',
-        loginPhone:'Téléphone professionnel *', loginPass:'Mot de passe *', loginBtn:'Accéder au tableau de bord',
-        btnProForgotShortcut:'🔑 Mot de passe oublié ? Récupérer avec le n° de série',
-        proForgotNotice:'🔑 Saisissez votre téléphone professionnel et votre numéro de série pour réinitialiser le mot de passe.',
-        lblProForgotPhone:'Téléphone professionnel enregistré *',
-        lblProForgotSerial:'Numéro de série professionnel *',
-        lblProForgotNewPass:'Nouveau mot de passe (6 car. min) *',
-        btnProResetPass:'🔄 Réinitialiser et accéder au compte',
-        proSerialTitleLbl:'🔐 Numéro de série de votre compte professionnel',
-        proSerialCopiedMsg:'✅ Numéro de série pro copié ! Conservez-le en sécurité.',
-        proSerialWarnNote:'⚠️ <b>Important :</b> Copiez et conservez ce numéro de série ; il est requis si vous oubliez votre mot de passe professionnel.',
-        proInvalidSerialReset:'❌ Téléphone professionnel ou numéro de série invalide',
-        proPhoneAlreadyExists:'⚠️ Ce numéro professionnel est déjà inscrit. Connectez-vous ou utilisez Mot de passe oublié.',
-        proAccountCreatedSerialMsg:'✅ Compte pro créé ! Votre n° de série est {serial} — copiez-le et gardez-le.',
-        regType:'Type d’établissement (auto) *', regOptD:'Médecin (Cabinet privé)', regOptP:'Pharmacie', regOptC:'Clinique pluridisciplinaire',
-        regOptL:'Laboratoire d’analyses', regOptG:'Chirurgien-dentiste', regOptR:'Centre d’imagerie / Radio', regOptH:'Hôpital',
-        regName:'Nom du médecin, pharmacie ou clinique *', regSpec:'Spécialité *', regServices:'Services proposés *',
-        regAddr:'Adresse et Wilaya *',
-        lblRegProof:'🪪 Justificatif professionnel (obligatoire contre l’usurpation) *',
-        lblRegProofHint:'Joignez une photo claire d’un document prouvant votre statut professionnel (ex. : carte de l’Ordre / médecin, agrément, registre de commerce pharmacie/labo, ou diplôme de spécialité).',
-        toastProofRequired:'⚠️ Veuillez joindre une photo du justificatif professionnel (carte médecin/Ordre, agrément, registre de commerce ou diplôme)',
-        regHours:'Horaires d’ouverture (sélection auto) *', regPhone:'Téléphone professionnel *',
-        regPass:'Mot de passe (6 caractères min.) *', regBtn:'Envoyer la demande',
-        dashAppts:'Rendez-vous', dashEdit:'Profil & Carte', saveProfileBtn:'💾 Enregistrer les modifications', logoutBtn:'🚪 Déconnexion',
-        btnShareLocReg:'Partager ma position sur la carte', btnShareLocEdit:'Mettre à jour ma position GPS automatiquement',
-        locFetching:'⏳ Localisation GPS en cours...', locUpdatedAuto:'✅ Position mise à jour automatiquement dans votre compte !',
-        locCaptured:'✅ Coordonnées enregistrées', locNotSet:'Position carte non définie', locUnsupported:'Géolocalisation indisponible',
-        kpiTotal:'Total RDV', kpiConfirmed:'Confirmés', kpiPending:'En attente',
-        subDurationLbl:'Pack & Durée', subCountdownLbl:'Compte à rebours restant', subExpiresLbl:'Date d’expiration',
-        subStatusLbl:'Statut de l’abonnement', subInactive:'Non activé', subExpired:'Expiré',
-        plan1m:'1 mois (30 jours)', plan3m:'3 mois (90 jours)', plan6m:'6 mois (180 jours)', plan12m:'1 an (365 jours)',
-        daysUnit:'j', hoursUnit:'h', minsUnit:'min',
-        lastWeekWarn:'⚠️ <b>Alerte importante :</b> Votre abonnement expire bientôt (reste <b>{rem}</b>). Contactez l’administration sur WhatsApp pour renouveler.',
-        renewContactBtn:'💬 Contacter l’administration sur WhatsApp',
-        lockedSubChangeMsg:'🔒 <b>Votre abonnement est actif ({plan}).</b><br>La modification directe de la formule est verrouillée ; pour changer d’abonnement, contactez à nouveau l’administration sur WhatsApp :',
-        lockedSubChangeBtn:'💬 Demander un changement via WhatsApp',
-        postRegSelectPlanBtn:'💬 Activer la formule choisie sur WhatsApp',
-        noProAppts:'Aucun rendez-vous enregistré pour le moment.',
-        confirmTimeBtn:'✅ Valider l’heure & approuver',
-        toastFillReq:'Veuillez remplir correctement les champs requis',
-        toastPhoneRequired:'Veuillez saisir un numéro de téléphone valide',
-        toastLoginRequiredForBook:'Veuillez vous connecter avec votre téléphone et mot de passe pour réserver',
-        toastPassShort:'Le mot de passe doit contenir au moins 4 caractères',
-        toastProPassShort:'Le mot de passe pro doit contenir au moins 6 caractères',
-        toastBooked:'✅ RDV enregistré le {date} à {time} ! Votre rang est #{rank}',
-        toastTimeSaved:'✅ Heure validée et RDV approuvé pour le patient !',
-        toastEnterTime:'Veuillez sélectionner l’heure exacte (HH:MM) avant de valider',
-        toastProfileSaved:'✅ Informations et position mises à jour !',
-        toastLoggedOut:'Déconnexion effectuée',
-        defaultAdText:'Multipliez vos patients ! Affichez votre cabinet, pharmacie ou laboratoire sur l’accueil de SEHATI.',
-        uModalTitle:'👤 Compte utilisateur', uTabLogin:'Connexion', uTabRegister:'Nouveau compte', uTabForgot:'Mot de passe oublié ?',
-        uLblLoginPhone:'Numéro de téléphone *', uLblLoginPass:'Mot de passe *', uBtnLogin:'Connexion',
-        uBtnOpenForgotShortcut:'🔑 Mot de passe oublié ? Récupérer avec le n° de série',
-        uLblRegName:'Nom et prénom *', uLblRegPhone:'Numéro de téléphone *', uLblRegPass:'Créer un mot de passe (4 car. min) *',
-        uBtnRegister:'Créer le compte',
-        uForgotNotice:'🔑 Saisissez votre numéro de téléphone et le numéro de série copié depuis votre compte pour réinitialiser le mot de passe.',
-        uLblForgotPhone:'Numéro de téléphone enregistré *', uLblForgotSerial:'Numéro de série du compte *', uLblForgotNewPass:'Nouveau mot de passe *',
-        uBtnResetPass:'🔄 Réinitialiser et se connecter',
-        uSerialTitleLbl:'🔐 Numéro de série de votre compte',
-        uBtnCopySerial:'📋 Copier',
-        uSerialCopiedMsg:'✅ Numéro de série copié ! Conservez-le en cas d’oubli du mot de passe.',
-        uSerialWarnNote:'⚠️ <b>Important :</b> Copiez et conservez ce numéro de série ; il est requis si vous oubliez votre mot de passe.',
-        uAccountCreatedSerialMsg:'✅ Compte créé ! Votre n° de série est {serial} — copiez-le et gardez-le.',
-        uInvalidCredentials:'❌ Numéro de téléphone ou mot de passe incorrect',
-        uInvalidSerialReset:'❌ Numéro de téléphone ou numéro de série invalide',
-        uPhoneAlreadyExists:'⚠️ Ce numéro est déjà inscrit. Connectez-vous ou utilisez Mot de passe oublié.',
-        uTabEditTxt:'Modifier compte', uTabApptsTxt:'Mes RDV', uTabMedsTxt:'Archive Médocs',
-        uLblEditFullName:'Nom et prénom', uLblEditPhone:'Téléphone *', uLblEditNewPass:'Nouveau mot de passe (optionnel)',
-        uBtnSaveEdit:'💾 Enregistrer', uBtnLogout:'🚪 Déconnexion', uSavedMsg:'✅ Profil mis à jour',
-        uNoArchAppts:'Aucun RDV dans votre archive.', uNoArchMeds:'Aucune recherche de médicament dans votre archive.',
-        medModalTitle:'💊 Mon Médoc — Recherche de médicament indisponible',
-        medModerationNotice:'🛡️ Pour protéger la communauté, chaque demande est examinée et approuvée par l’administrateur avant publication publique.',
-        medCreateToggleTxt:'Créer une recherche de médicament',
-        medCancelFormBtn:'✕ Annuler',
-        medLblName:'Nom du médicament (optionnel si photo)',
-        medLblImg:'Photo du médicament (optionnel si nom)', medLblPhone:'Téléphone de contact *',
-        medLblNote:'Remarque rapide (auto ou saisie)', medSubmitBtn:'📢 Envoyer pour validation et publication',
-        medUpdateBtn:'💾 Enregistrer la modification',
-        medEditBtnTxt:'Modifier', medDelBtnTxt:'Supprimer',
-        medStatusPending:'⏳ En attente de validation',
-        medStatusApproved:'✅ Publié',
-        medStatusRejected:'❌ Refusé par l’admin',
-        medListTitle:'📋 Recherches de médicaments approuvées', medNeedNameOrImg:'Indiquez le nom ou la photo du médicament',
-        medPostedMsg:'✅ Demande envoyée ! Elle sera publiée après vérification par l’administrateur.', medUpdatedMsg:'✅ Demande modifiée et soumise à validation', medDeletedMsg:'🗑️ Recherche supprimée définitivement', medNoReqs:'Aucune demande approuvée pour le moment.'
-      },
-      en: {
-        sub:'Your health directory & appointment booking in Algeria', proBtn:'🩺 Pro Portal', userAccBtn:'My Account', myAppts:'📋 My Appts',
-        medFab:'My Meds', privacyTop:'Privacy',
-        featuredProTag:'Featured',
-        adPlaceholderSub:'Advertising space for clinics, hospitals, and pharmacies',
-        receiptBrand:'SEHATI.dz | صحتي',
-        receiptSub:'Official Medical Appointment Receipt',
-        receiptRankBanner:'Queue Rank: #{rank}',
-        receiptTimeBanner:'Scheduled Time: {time}',
-        receiptLblRank:'Rank',
-        receiptLblName:'Full Name',
-        receiptLblPhone:'Patient Phone',
-        receiptLblDate:'Date',
-        receiptLblTime:'Scheduled Time',
-        receiptLblPlace:'Professional / Facility',
-        receiptLblSpec:'Specialty',
-        receiptLblAddr:'Address',
-        receiptLblProPhone:'Professional Phone',
-        receiptFooter:'Please arrive at the scheduled time above to avoid waiting.',
-        privacyTitle:'🛡️ Privacy Policy & Data Protection (Law 18-07)',
-        privacyHtml:`
-          <h4>1. Legal Framework (Algerian Law 18-07 & Google Play)</h4>
-          <p><b>SEHATI.dz</b> follows Algerian Personal Data Protection Law <b>18-07</b> and Google Play Data Safety requirements.</p>
-          <h4>2. Data Processed</h4>
-          <ul>
-            <li><b>Appointments:</b> full name, phone number, preferred date, exact time, and visit reason.</li>
-            <li><b>My Meds:</b> medicine name or photo, contact phone, and search notes (reviewed & approved by Admin before public listing).</li>
-            <li><b>Health Professionals:</b> facility name, specialty, credential proof, address, working hours, and map coordinates.</li>
-          </ul>
-          <h4>3. Purpose & Security</h4>
-          <p>Data is used solely to operate the directory, appointment queue, and alerts under Firebase access rules, without selling data to third parties.</p>
-          <h4>4. Data Deletion</h4>
-          <p>You can clear local session and request data on this device anytime using the button below.</p>
-        `,
-        deleteLocalDataBtn:'🗑️ Clear Session & Local Requests',
-        localDataDeletedMsg:'✅ Local session and request data cleared',
-        adminAuthRequired:'⚠️ Verified Firebase administrator account required',
-        adminLoginFailed:'❌ Administrator privileges denied for this account',
-        ecgSoundOn:'💓 Continuous ECG monitor sound enabled in app',
-        ecgSoundOff:'🔇 ECG sound muted',
-        phoneNotifNewApptTitle:'New Booking on SEHATI',
-        phoneNotifNewApptBody:'New booking from {patient} on {date} at {time}.',
-        phoneNotifApprovedTitle:'Booking Approved',
-        phoneNotifApprovedBody:'Your booking at {place} is confirmed • Rank #{rank} • Time: {time}.',
-        phoneNotifReminderTitle:'⏰ Upcoming Appointment Reminder',
-        phoneNotifReminderBody:'Your appointment at {place} is in {rem} ({time} • Rank #{rank}).',
-        search:'Search doctor, pharmacy, clinic, service, or wilaya...', emerg:"🚨 Emergency Numbers (Direct Call)",
-        e1:'Civil Protection', e2:'Police', e3:'Gendarmerie', e4:'Ambulance',
-        all:'All', fav:'Favorites', d:'Doctors', c:'Clinics', p:'Pharmacies', h:'Hospitals', l:'Labs', g:'Dentists', r:'Radiology',
-        book:'📅 Book', call:'📞 Call', map:'📍 Map', feat:'Featured', supFab:'Support & Ads',
-        empty:'No matching results found.',
-        verifiedLbl:'Verified Account', verifyAction:'✓ Verify Account', unverifyAction:'Unverify',
-        deleteFinalBtn:'🗑️ Permanent Full Delete',
-        proDeletedFinalMsg:'🗑️ Pro account and all associated records deleted (local + Firebase)',
-        userDeletedFinalMsg:'🗑️ User account and all associated records deleted (local + Firebase)',
-        allProsPurgedMsg:'🧹 All pro accounts and records permanently deleted (local + Firebase)',
-        allUsersPurgedMsg:'🧹 All user accounts and records permanently deleted (local + Firebase)',
-        noUsersRegistered:'No registered user accounts found.',
-        supTitle:'💬 Support & Subscriptions',
-        supPitch:'Welcome to <b>SEHATI.dz</b>.<br>For support, professional activation, or advertising inquiries, message administration on WhatsApp:',
-        supWa:'💬 Message Admin on WhatsApp',
-        planChooseLbl:'Choose Monthly Subscription Plan (After Registration):',
-        planBaseTitle:'Base Plan',
-        planBasePrice:'2000 DA / mo',
-        planBaseDesc:'Public directory visibility by wilaya, appointment receiving & queue management (no verified or Featured badge).',
-        planProTitle:'Pro Plan',
-        planProPrice:'2500 DA / mo',
-        planProDesc:'All Base features + official blue verified badge to boost patient trust and credibility.',
-        planMaxTitle:'Max Plan',
-        planMaxPrice:'3000 DA / mo',
-        planMaxDesc:'All Pro features + verified badge + gold « Featured » badge with top search priority.',
-        autoHours24:'24/7',
-        autoHoursFrom:'From',
-        autoHoursTo:'To',
-        daySat:'Sat', daySun:'Sun', dayMon:'Mon', dayTue:'Tue', dayWed:'Wed', dayThu:'Thu', dayFri:'Fri',
-        bookTitle:'📅 Book a Medical Appointment', lblName:'Full Name *', lblPhone:'Phone Number for Confirmation (Required) *',
-        lblDate:'Preferred Date (1 booking per day) *', lblPeriod:'Shift & Exact Hour (1 booking/day AM or PM) *',
-        lblExactTime:'Preferred Exact Hour *',
-        workingHoursLbl:'🕒 Practitioner working hours: {hours}',
-        pastDateOrDoctorEndedMsg:'⛔ This date or practitioner schedule ({hours}) has already passed! Booking is available on the next day (<b>{nextDate}</b>) or upcoming days.',
-        alreadyBookedDayMsg:'⚠️ You already have an appointment on <b>{date}</b>! Only 1 booking per day is allowed (AM or PM); choose the next day.',
-        timeTakenMsg:'⚠️ Time <b>{time}</b> is already booked on <b>{date}</b>. Pick an available slot below:',
-        availableSlotsTitle:'✅ Available slots on {date} (tap to select):',
-        noSlotsLeftMsg:'❌ No open slots left on this date within working hours. Choose the next day.',
-        lblNote:'Visit Reason / Service (Optional)', confirmBook:'✅ Confirm Appointment Request',
-        myApptsTitle:'📋 My Appointments & Countdown',
-        myApptsLockedNotice:'🔒 Appointments and countdown appear when signed in. Sign in with your phone number and password.',
-        goLoginBtn:'Sign In with Phone & Password',
-        noApptsFound:'No appointments found for your account yet.',
-        rankLabel:'Rank', confirmedBadge:'✅ Approved • On List', rejectedBadge:'❌ Not Confirmed', pendingBadge:'⏳ Pending Approval',
-        arrivalTimeMsg:'⏰ Scheduled arrival time: {time} (to avoid waiting in the lobby)',
-        waitDoctorTimeMsg:'⏰ Proposed hour: {time} — the professional can accept or adjust it before approving.',
-        countdownLeftLbl:'⏳ Time remaining: {rem}',
-        countdownArrivedLbl:'🔔 It is time for your appointment!',
-        countdownPassedLbl:'✔️ Appointment time has passed',
-        downloadReceiptBtn:'📥 Download Official Receipt',
-        receiptDownloaded:'✅ Appointment receipt downloaded!',
-        queuePreview:'📌 Estimated first-come queue rank on <b>{date}</b>: <b>#{rank}</b> ({count} registered on this day).',
-        proRankReminder:'📌 Queue Reminder: Patient rank <b>#{rank}</b> on <b>{date}</b> • Patient proposed <b>{patientTime}</b> (suggested for rank: <b>{suggested}</b>) — accept or adjust the hour before approving.',
-        proRankLateWarn:'⚠️ Logic Warning: Patient rank is #{rank}, yet selected hour ({time}) is late! Consider an earlier time matching their rank (e.g. {suggested}).',
-        proTitle:'🩺 Doctors, Pharmacies & Clinics Portal', tabLogin:'Sign In', tabRegister:'Join Us', tabProForgot:'Forgot Password?',
-        loginPhone:'Professional Phone *', loginPass:'Password *', loginBtn:'Enter Dashboard',
-        btnProForgotShortcut:'🔑 Forgot password? Recover with Serial Number',
-        proForgotNotice:'🔑 Enter your professional phone number and serial code to set a new password immediately.',
-        lblProForgotPhone:'Registered Professional Phone *',
-        lblProForgotSerial:'Professional Serial Number *',
-        lblProForgotNewPass:'New Password (min 6 chars) *',
-        btnProResetPass:'🔄 Set New Password & Sign In',
-        proSerialTitleLbl:'🔐 Your Professional Account Serial Number',
-        proSerialCopiedMsg:'✅ Pro serial number copied! Keep it safe to recover your account.',
-        proSerialWarnNote:'⚠️ <b>Important:</b> Copy and save this serial number; you will need it if you forget your professional account password.',
-        proInvalidSerialReset:'❌ Professional phone number or serial number does not match',
-        proPhoneAlreadyExists:'⚠️ This professional phone is already registered. Sign in or use Forgot Password.',
-        proAccountCreatedSerialMsg:'✅ Pro account created! Your serial number is {serial} — please copy and save it.',
-        regType:'Facility Type (Auto) *', regOptD:'Doctor (Private Clinic)', regOptP:'Pharmacy', regOptC:'Multi-specialty Clinic',
-        regOptL:'Medical Lab', regOptG:'Dentist', regOptR:'Radiology Center', regOptH:'Hospital',
-        regName:'Doctor, Pharmacy, or Clinic Name *', regSpec:'Specialty *', regServices:'Services Offered *',
-        regAddr:'Address & Wilaya *',
-        lblRegProof:'🪪 Professional Credential Proof (Required to Prevent Impersonation) *',
-        lblRegProofHint:'Upload a clear photo proving your professional status (e.g., Medical Syndicate/Doctor ID, Accreditation, Pharmacy/Lab Commercial Register, or Specialty Certificate).',
-        toastProofRequired:'⚠️ Please attach a photo of your professional proof (Doctor/Syndicate ID, Accreditation, Commercial Register, or Specialty Certificate)',
-        regHours:'Working Hours (Auto Picker) *', regPhone:'Professional Phone *',
-        regPass:'Password (min. 6 chars) *', regBtn:'Submit Request',
-        dashAppts:'Appointments', dashEdit:'Profile & Map', saveProfileBtn:'💾 Save Changes', logoutBtn:'🚪 Sign Out',
-        btnShareLocReg:'Share My Location on Maps', btnShareLocEdit:'Auto-Update & Share My Map Location',
-        locFetching:'⏳ Detecting GPS location...', locUpdatedAuto:'✅ Location updated automatically in your profile!',
-        locCaptured:'✅ Coordinates captured', locNotSet:'Map location not set yet', locUnsupported:'Geolocation unavailable or denied',
-        kpiTotal:'Total Appts', kpiConfirmed:'Confirmed', kpiPending:'Pending',
-        subDurationLbl:'Plan & Duration', subCountdownLbl:'Remaining Countdown', subExpiresLbl:'Expires On',
-        subStatusLbl:'Subscription Status', subInactive:'Not Activated', subExpired:'Expired',
-        plan1m:'1 Month (30 days)', plan3m:'3 Months (90 days)', plan6m:'6 Months (180 days)', plan12m:'1 Year (365 days)',
-        daysUnit:'d', hoursUnit:'h', minsUnit:'m',
-        lastWeekWarn:'⚠️ <b>Important Reminder:</b> Your subscription is ending soon (<b>{rem}</b> left). Message administration on WhatsApp to renew.',
-        renewContactBtn:'💬 Message Admin on WhatsApp',
-        lockedSubChangeMsg:'🔒 <b>Your subscription is currently active ({plan}).</b><br>Self-service plan switching is locked; to change your plan, contact administration again on WhatsApp:',
-        lockedSubChangeBtn:'💬 Request Plan Change on WhatsApp',
-        postRegSelectPlanBtn:'💬 Activate Selected Plan on WhatsApp',
-        noProAppts:'No appointments booked yet.',
-        confirmTimeBtn:'✅ Confirm Hour & Approve',
-        toastFillReq:'Please fill in required fields properly',
-        toastPhoneRequired:'Please enter a valid phone number',
-        toastLoginRequiredForBook:'Please sign in with your phone number and password first to book an appointment',
-        toastPassShort:'Password must be at least 4 characters',
-        toastProPassShort:'Professional password must be at least 6 characters',
-        toastBooked:'✅ Appointment booked on {date} at {time}! Your rank is #{rank}',
-        toastTimeSaved:'✅ Exact time confirmed and appointment approved!',
-        toastEnterTime:'Please set the exact time (HH:MM) before approving',
-        toastProfileSaved:'✅ Profile and location updated!',
-        toastLoggedOut:'Signed out',
-        defaultAdText:'Grow your patient reach! Feature your clinic, pharmacy, or lab on the main screen of SEHATI.',
-        uModalTitle:'👤 User Account', uTabLogin:'Sign In', uTabRegister:'New Account', uTabForgot:'Forgot Password?',
-        uLblLoginPhone:'Phone Number *', uLblLoginPass:'Password *', uBtnLogin:'Sign In',
-        uBtnOpenForgotShortcut:'🔑 Forgot password? Recover with Serial Number',
-        uLblRegName:'Full Name *', uLblRegPhone:'Phone Number *', uLblRegPass:'Create Password (min 4 chars) *',
-        uBtnRegister:'Create Account',
-        uForgotNotice:'🔑 Enter your phone number and the serial code copied from your account to set a new password immediately.',
-        uLblForgotPhone:'Registered Phone Number *', uLblForgotSerial:'Account Serial Number *', uLblForgotNewPass:'New Password *',
-        uBtnResetPass:'🔄 Set New Password & Sign In',
-        uSerialTitleLbl:'🔐 Your Account Serial Number',
-        uBtnCopySerial:'📋 Copy',
-        uSerialCopiedMsg:'✅ Serial number copied! Keep it safe to recover your account if you forget your password.',
-        uSerialWarnNote:'⚠️ <b>Important:</b> Copy and save this serial number; you will need it to recover your account if you forget your password.',
-        uAccountCreatedSerialMsg:'✅ Account created! Your serial number is {serial} — please copy and save it.',
-        uInvalidCredentials:'❌ Incorrect phone number or password',
-        uInvalidSerialReset:'❌ Phone number or serial number does not match',
-        uPhoneAlreadyExists:'⚠️ This phone number is already registered. Sign in or use Forgot Password.',
-        uTabEditTxt:'Edit Account', uTabApptsTxt:'My Appts', uTabMedsTxt:'My Med Archive',
-        uLblEditFullName:'Full Name', uLblEditPhone:'Phone Number *', uLblEditNewPass:'New Password (optional)',
-        uBtnSaveEdit:'💾 Save Changes', uBtnLogout:'🚪 Sign Out', uSavedMsg:'✅ Account details updated',
-        uNoArchAppts:'No appointments in your archive yet.', uNoArchMeds:'No medicine requests in your archive yet.',
-        medModalTitle:'💊 My Meds — Search Unavailable Medicine',
-        medModerationNotice:'🛡️ To protect users from abusive content, every request is reviewed and approved by Admin before public listing.',
-        medCreateToggleTxt:'Create Medicine Search Request',
-        medCancelFormBtn:'✕ Cancel',
-        medLblName:'Medicine Name (optional if photo attached)',
-        medLblImg:'Medicine Photo (optional if name provided)', medLblPhone:'Contact Phone Number *',
-        medLblNote:'Quick Note (Auto or typed)', medSubmitBtn:'📢 Submit for Review & Publishing',
-        medUpdateBtn:'💾 Save Edited Request',
-        medEditBtnTxt:'Edit', medDelBtnTxt:'Delete',
-        medStatusPending:'⏳ Pending Admin Review',
-        medStatusApproved:'✅ Published',
-        medStatusRejected:'❌ Rejected by Admin',
-        medListTitle:'📋 Approved Unavailable Medicine Requests', medNeedNameOrImg:'Please enter medicine name or upload a photo',
-        medPostedMsg:'✅ Request submitted! It will appear publicly after Admin review.', medUpdatedMsg:'✅ Request updated and submitted for review', medDeletedMsg:'🗑️ Request permanently deleted', medNoReqs:'No approved medicine requests yet.'
+        medPostedMsg:'✅ تم إرسال طلبك بنجاح وهو الآن قيد مراجعة وموافقة المدير.', medUpdatedMsg:'✅ تم تعديل الطلب وإرساله للمراجعة', medDeletedMsg:'🗑️ تم حذف طلب البحث عن الدواء نهائياً', medNoReqs:'لا توجد طلبات أدوية معتمدة حتى الآن.'
       }
     };
 
@@ -2246,7 +1902,7 @@
     }
 
     function getTickerBannerMessage() {
-      return (lang === 'ar' && adminConfig.adText) ? adminConfig.adText : tr('defaultAdText');
+      return (lang === 'ar' && window.adminConfig.adText) ? window.adminConfig.adText : tr('defaultAdText');
     }
 
     function updateGoldTickerState() {
@@ -2261,26 +1917,32 @@
     }
 
     function getStandardAdminWhatsAppUrl() {
-      const waClean = String(adminConfig.wa || '213550000000').replace(/[^0-9]/g, '');
+      const waClean = String(window.adminConfig.wa || '213550000000').replace(/[^0-9]/g, '');
       const standardText = encodeURIComponent('مرحبا إدارة SEHATI');
       return `https://wa.me/${waClean}?text=${standardText}`;
     }
 
-    function applyAdminConfigToUI() {
-      document.getElementById('supWaLink').href = getStandardAdminWhatsAppUrl();
+    window.applyAdminConfigToUI = function() {
+      const waLink = document.getElementById('supWaLink');
+      if (waLink) waLink.href = getStandardAdminWhatsAppUrl();
       updateGoldTickerState();
       syncEcgSoundLoop();
-    }
+    };
 
+    /* فتح لوحة المدير: تُفتح الجلسة عند تسجيل الدخول وتُنهى عند الإغلاق */
     let logoTapCount = 0, logoTapTimer = null;
-    function handleSecretLogoTap() {
+    async function handleSecretLogoTap() {
       logoTapCount++;
       clearTimeout(logoTapTimer);
       if (logoTapCount >= 5) {
         logoTapCount = 0;
+        if (window.loadCloudAdminSettings) await window.loadCloudAdminSettings();
+        if (window.refreshCloudData) await window.refreshCloudData();
         if (isAdminUnlocked) {
           document.getElementById('secretPinBox').style.display = 'none';
           document.getElementById('adminDashboardView').style.display = 'block';
+          document.getElementById('newAdminWa').value = window.adminConfig.wa;
+          document.getElementById('newAdText').value = window.adminConfig.adText;
           renderAdminDashboardAll();
         } else {
           document.getElementById('secretPinBox').style.display = 'block';
@@ -2289,6 +1951,17 @@
         document.getElementById('secretAdminModal').classList.add('open');
       } else {
         logoTapTimer = setTimeout(() => { logoTapCount = 0; }, 1800);
+      }
+    }
+
+    async function closeAdminPanelAndEndSession() {
+      isAdminUnlocked = false;
+      localStorage.removeItem('sehati_admin_session_active');
+      document.getElementById('secretAdminModal').classList.remove('open');
+      document.getElementById('adminDashboardView').style.display = 'none';
+      document.getElementById('secretPinBox').style.display = 'block';
+      if (window.fbReady && window.fb.signOut && window.fb.auth) {
+        try { await window.fb.signOut(window.fb.auth); } catch (_) {}
       }
     }
 
@@ -2401,20 +2074,31 @@
     };
 
     window.refreshMedicineRequestsCloud = async function() {
-      if (!window.fbReady) return;
+      if (!window.fbReady || !window.fb.db) return;
       try {
         const snap = await window.fb.getDocs(window.fb.collection(window.fb.db, "medicine_requests"));
         const remoteMeds = [];
+        const remoteIds = new Set();
         snap.forEach(d => {
           const data = d.data() || {};
           const itemId = data.id || d.id;
           if (!deletedMedIdsCache.includes(itemId)) {
+            remoteIds.add(itemId);
             remoteMeds.push({ id: itemId, modStatus: data.modStatus || 'pending', ...data });
           }
         });
-        remoteMeds.sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
-        medicineRequests = remoteMeds;
+
+        const localPendingOnly = medicineRequests.filter(r =>
+          r && r.id && !remoteIds.has(r.id) && !deletedMedIdsCache.includes(r.id)
+        );
+
+        const merged = [...localPendingOnly, ...remoteMeds].sort(
+          (a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0)
+        );
+
+        medicineRequests = merged;
         localStorage.setItem('sehati_med_requests', JSON.stringify(medicineRequests));
+
         if (document.getElementById('medicineModal').classList.contains('open')) {
           renderMedicineRequests();
         }
@@ -2428,7 +2112,7 @@
     };
 
     window.refreshCloudData = async function() {
-      if (!window.fbReady) return;
+      if (!window.fbReady || !window.fb.db) return;
       try {
         const snap = await window.fb.getDocs(window.fb.collection(window.fb.db, "health_places"));
         const remote = [];
@@ -2463,13 +2147,13 @@
       } catch (e) {}
     };
 
-    applyAdminConfigToUI();
+    window.applyAdminConfigToUI();
 
     function showToast(msg) {
       const el = document.getElementById('toastMsg');
       el.textContent = msg;
       el.style.display = 'block';
-      setTimeout(() => { el.style.display = 'none'; }, 3800);
+      setTimeout(() => { el.style.display = 'none'; }, 4200);
     }
 
     function updateCatIndicator(btn) {
@@ -2532,11 +2216,13 @@
       if (prof && !isAdminActivatedPro(prof)) {
         prof.planTier = tierKey;
         localPlaces = localPlaces.map(p => p.id === prof.id ? { ...p, planTier: tierKey } : p);
+        window.placesData = window.placesData.map(p => p.id === prof.id ? { ...p, planTier: tierKey } : p);
         localStorage.setItem('sehati_pro_places', JSON.stringify(localPlaces));
         localStorage.setItem('sehati_pro_session', JSON.stringify(prof));
         if (window.fbReady && window.fb.db) {
           try { await window.fb.updateDoc(window.fb.doc(window.fb.db, "health_places", prof.id), { planTier: tierKey }); } catch (_) {}
         }
+        showToast(tr('postRegSavedTierMsg', { plan: getPlanDisplayInfo(tierKey).name }));
       }
       renderPostRegSubscriptionCards('proPostRegPlansBox');
     }
@@ -2772,7 +2458,7 @@
         openPrivacyModal();
       }
 
-      applyAdminConfigToUI();
+      window.applyAdminConfigToUI();
       window.updateHeaderAlertBadges();
       window.updateHeaderProBadge();
     }
@@ -2812,8 +2498,9 @@
     }
 
     function closeModal(id) { document.getElementById(id).classList.remove('open'); }
-    function openSupportModal() {
-      document.getElementById('supWaLink').href = getStandardAdminWhatsAppUrl();
+    async function openSupportModal() {
+      if (window.loadCloudAdminSettings) await window.loadCloudAdminSettings();
+      window.applyAdminConfigToUI();
       document.getElementById('supportModal').classList.add('open');
     }
 
@@ -3062,7 +2749,7 @@
 
       localAppointments.forEach(a => {
         if (a.status !== 'confirmed') return;
-        const isMine = (uId && a.userId === uId) || (uPhone && normalizePhoneKey(a.patientPhone) === uPhone);
+        const isMine = (uId && a.userId === uId) || (uPhone && phonesMatchLoose(a.patientPhone, uPhone));
         if (!isMine) return;
 
         const targetTs = getAppointmentTargetTimestamp(a);
@@ -3101,7 +2788,8 @@
       }
     }, 30000);
 
-    function openUserAccountModal() {
+    async function openUserAccountModal() {
+      if (window.refreshUsersCloud) await window.refreshUsersCloud();
       markUserApprovedBookingsAsChecked();
       renderUserAccountModal();
       document.getElementById('userAccountModal').classList.add('open');
@@ -3154,7 +2842,7 @@
       const phone = getActiveUserPhone();
       const uId = String(currentUserSession.id || '').trim();
       const mine = localAppointments
-        .filter(a => (uId && a.userId === uId) || (phone && normalizePhoneKey(a.patientPhone) === phone))
+        .filter(a => (uId && a.userId === uId) || (phone && phonesMatchLoose(a.patientPhone, phone)))
         .sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
 
       if (!mine.length) {
@@ -3223,7 +2911,7 @@
       if (!r || !isUserAuthenticatedActive()) return false;
       const uPhone = getActiveUserPhone();
       const uId = String(currentUserSession.id || '').trim();
-      return Boolean((uId && r.userId === uId) || (uPhone && normalizePhoneKey(r.phone) === uPhone));
+      return Boolean((uId && r.userId === uId) || (uPhone && phonesMatchLoose(r.phone, uPhone)));
     }
 
     function canDeleteMedicineRequest(r) {
@@ -3272,7 +2960,8 @@
       const phone = getActiveUserPhone();
       const uId = String(currentUserSession.id || '').trim();
       const mine = medicineRequests.filter(r =>
-        (uId && r.userId === uId) || (phone && normalizePhoneKey(r.phone) === phone)
+        !deletedMedIdsCache.includes(r.id) &&
+        ((uId && r.userId === uId) || (phone && phonesMatchLoose(r.phone, phone)))
       );
 
       if (!mine.length) {
@@ -3326,7 +3015,7 @@
       if (pass.length < 4) { showToast(tr('toastPassShort')); return; }
 
       await window.refreshUsersCloud();
-      const exists = Object.values(userProfilesMap || {}).find(u => normalizePhoneKey(u.phone) === phone);
+      const exists = Object.values(userProfilesMap || {}).find(u => phonesMatchLoose(u.phone, phone));
       if (exists) {
         showToast(tr('uPhoneAlreadyExists'));
         switchUserAuthTab('login');
@@ -3334,7 +3023,7 @@
         return;
       }
 
-      const uid = 'usr_' + phone + '_' + Date.now();
+      const uid = 'usr_' + phone.replace(/[^0-9]/g, '') + '_' + Date.now();
       const serialCode = generateAccountSerialCode('SH-');
       const profileObj = {
         id: uid,
@@ -3367,7 +3056,7 @@
 
       await window.refreshUsersCloud();
       const found = Object.values(userProfilesMap || {}).find(u =>
-        normalizePhoneKey(u.phone) === phone && String(u.password || '') === pass
+        phonesMatchLoose(u.phone, phone) && String(u.password || '') === pass
       );
       if (!found) {
         showToast(tr('uInvalidCredentials'));
@@ -3401,7 +3090,7 @@
 
       await window.refreshUsersCloud();
       const found = Object.values(userProfilesMap || {}).find(u =>
-        normalizePhoneKey(u.phone) === phone && String(u.serialCode || '').trim().toUpperCase() === serial
+        phonesMatchLoose(u.phone, phone) && String(u.serialCode || '').trim().toUpperCase() === serial
       );
       if (!found) {
         showToast(tr('uInvalidSerialReset'));
@@ -3465,12 +3154,28 @@
       showToast(tr('toastLoggedOut'));
     }
 
+    function showMedSubmittedConfirmationBanner(messageHtml) {
+      const banner = document.getElementById('medSubmittedBanner');
+      if (!banner) return;
+      banner.innerHTML = messageHtml || tr('medSubmittedBannerMsg');
+      banner.style.display = 'block';
+    }
+
+    function hideMedSubmittedConfirmationBanner() {
+      const banner = document.getElementById('medSubmittedBanner');
+      if (banner) {
+        banner.style.display = 'none';
+        banner.innerHTML = '';
+      }
+    }
+
     function toggleMedFormDrawer() {
       const drawer = document.getElementById('medFormDrawer');
       if (!drawer) return;
       if (drawer.classList.contains('open')) {
         closeMedFormDrawer();
       } else {
+        hideMedSubmittedConfirmationBanner();
         const activePhone = getActiveUserPhone();
         if (activePhone && !document.getElementById('medPhoneInput').value) {
           document.getElementById('medPhoneInput').value = activePhone;
@@ -3491,6 +3196,7 @@
 
     async function openMedicineModal() {
       closeMedFormDrawer();
+      hideMedSubmittedConfirmationBanner();
       renderMedicineRequests();
       document.getElementById('medicineModal').classList.add('open');
       if (window.refreshMedicineRequestsCloud) {
@@ -3523,6 +3229,7 @@
     function editMedicineRequest(reqId) {
       const target = medicineRequests.find(r => r.id === reqId);
       if (!target || !canEditMedicineRequest(target)) return;
+      hideMedSubmittedConfirmationBanner();
       editingMedId = reqId;
       document.getElementById('medNameInput').value = target.medName || '';
       document.getElementById('medPhoneInput').value = target.phone || '';
@@ -3573,6 +3280,7 @@
           try { await window.fb.setDoc(window.fb.doc(window.fb.db, "medicine_requests", updatedReq.id), updatedReq); } catch (e) {}
         }
         closeMedFormDrawer();
+        showMedSubmittedConfirmationBanner(tr('medSubmittedBannerMsg'));
         renderMedicineRequests();
         renderUserArchiveMeds();
         if (isAdminUnlocked) renderAdminDashboardAll();
@@ -3591,7 +3299,7 @@
         createdAt: new Date().toISOString()
       };
 
-      medicineRequests.unshift(reqObj);
+      medicineRequests = [reqObj, ...medicineRequests.filter(r => r.id !== reqObj.id)];
       localStorage.setItem('sehati_med_requests', JSON.stringify(medicineRequests));
 
       if (window.fbReady) {
@@ -3601,6 +3309,7 @@
       }
 
       closeMedFormDrawer();
+      showMedSubmittedConfirmationBanner(tr('medSubmittedBannerMsg'));
       renderMedicineRequests();
       renderUserArchiveMeds();
       if (isAdminUnlocked) renderAdminDashboardAll();
@@ -3658,7 +3367,6 @@
       listEl.innerHTML = publicApprovedMeds.map(r => renderMedRequestCardHtml(r, false)).join('');
     }
 
-    /* نظام الحجز المتزامن: فترة صباحية/مسائية + مرة في اليوم + منع فوات الوقت/اليوم والتوجيه لليوم التالي */
     function getApptSortTimestamp(a) {
       if (a && a.createdAt) {
         const parsed = Date.parse(a.createdAt);
@@ -3832,7 +3540,7 @@
       return localAppointments.some(a => {
         if (!a || a.placeId !== placeId || a.date !== dateStr || a.status === 'rejected') return false;
         if (uId && a.userId === uId) return true;
-        if (cleanPhone && normalizePhoneKey(a.patientPhone) === cleanPhone) return true;
+        if (cleanPhone && phonesMatchLoose(a.patientPhone, cleanPhone)) return true;
         return false;
       });
     }
@@ -3971,7 +3679,7 @@
       }
       const phone = getActiveUserPhone();
       const uId = String(currentUserSession.id || '').trim();
-      const mine = localAppointments.filter(a => (uId && a.userId === uId) || (phone && normalizePhoneKey(a.patientPhone) === phone));
+      const mine = localAppointments.filter(a => (uId && a.userId === uId) || (phone && phonesMatchLoose(a.patientPhone, phone)));
       badge.textContent = mine.length;
       badge.style.display = mine.length > 0 ? 'inline-flex' : 'none';
     }
@@ -4231,7 +3939,10 @@
       );
     }
 
-    function openProPortal() {
+    async function openProPortal() {
+      if (window.loadCloudAdminSettings) await window.loadCloudAdminSettings();
+      if (window.refreshCloudData) await window.refreshCloudData();
+      window.applyAdminConfigToUI();
       markProBookingsAsChecked();
       window.updateHeaderProBadge();
       renderFacilityPresets('reg', document.getElementById('regType')?.value || 'd');
@@ -4240,7 +3951,7 @@
       document.getElementById('proModal').classList.add('open');
       const activePro = resolveActiveProProfile();
       if (activePro) {
-        showProDashboard();
+        await showProDashboard();
       } else {
         document.getElementById('proAuthView').style.display = 'block';
         document.getElementById('proDashboardView').style.display = 'none';
@@ -4293,7 +4004,7 @@
       const phoneExists = window.placesData.find(p =>
         !String(p.id).startsWith('dz_') &&
         !String(p.id).startsWith('imp_') &&
-        normalizePhoneKey(p.ph) === ph
+        phonesMatchLoose(p.ph, ph)
       );
       if (phoneExists) {
         showToast(tr('proPhoneAlreadyExists'));
@@ -4322,7 +4033,7 @@
       const finalLat = regTempCoords.lat !== null ? regTempCoords.lat : (parsedManual ? parsedManual.lat : null);
       const finalLng = regTempCoords.lng !== null ? regTempCoords.lng : (parsedManual ? parsedManual.lng : null);
 
-      const uid = 'pro_' + ph + '_' + Date.now();
+      const uid = 'pro_' + ph.replace(/[^0-9]/g, '') + '_' + Date.now();
       const serialCode = generateAccountSerialCode('PRO-');
       const profileData = {
         id: uid,
@@ -4331,7 +4042,7 @@
         serialCode,
         proofImage: proofImageData,
         tp,
-        planTier: 'base',
+        planTier: 'pro',
         approved: false,
         verified: false,
         subscriptionMonths: 0,
@@ -4364,7 +4075,7 @@
       markProBookingsAsChecked();
       window.updateHeaderProBadge();
       showToast(tr('proAccountCreatedSerialMsg', { serial: serialCode }));
-      showProDashboard();
+      await showProDashboard();
     }
 
     async function proLogin() {
@@ -4376,7 +4087,7 @@
       const found = window.placesData.find(p =>
         !String(p.id).startsWith('dz_') &&
         !String(p.id).startsWith('imp_') &&
-        normalizePhoneKey(p.ph) === phone &&
+        phonesMatchLoose(p.ph, phone) &&
         String(p.localPass || '') === pass
       );
 
@@ -4401,7 +4112,7 @@
       markProBookingsAsChecked();
       window.updateHeaderProBadge();
       showToast('✅');
-      showProDashboard();
+      await showProDashboard();
     }
 
     async function resetProPasswordBySerial() {
@@ -4416,7 +4127,7 @@
       const found = window.placesData.find(p =>
         !String(p.id).startsWith('dz_') &&
         !String(p.id).startsWith('imp_') &&
-        normalizePhoneKey(p.ph) === phone &&
+        phonesMatchLoose(p.ph, phone) &&
         String(p.serialCode || '').trim().toUpperCase() === serial
       );
 
@@ -4585,7 +4296,7 @@
       } else {
         subBox.style.display = 'block';
         subBox.innerHTML = `📦 <b>${tr('subStatusLbl')}:</b> <span style="color:#b45309;font-weight:800;">${sub.label} (${sub.remainingText || tr('subInactive')})</span>`;
-        selectedProPlanTier = prof.planTier || selectedProPlanTier || 'pro';
+        selectedProPlanTier = String(prof.planTier || 'pro').toLowerCase();
         postRegPlansBox.style.display = 'block';
         renderPostRegSubscriptionCards('proPostRegPlansBox');
         lockedSubBox.style.display = 'none';
@@ -4786,7 +4497,8 @@
       const activePros = registeredPros.filter(p => isAdminActivatedPro(p)).length;
       const pendingPros = registeredPros.length - activePros;
       const usersCount = Object.keys(userProfilesMap || {}).length;
-      const pendingMedsCount = medicineRequests.filter(r => (r.modStatus || 'pending') === 'pending').length;
+      const visibleMeds = medicineRequests.filter(r => !deletedMedIdsCache.includes(r.id));
+      const pendingMedsCount = visibleMeds.filter(r => (r.modStatus || 'pending') === 'pending').length;
 
       statsEl.innerHTML = `
         <div class="adm-stat-card"><b style="color:#16a34a;">${activePros}</b><span>مهنيون مفعّلون</span></div>
@@ -4817,12 +4529,12 @@
           return;
         }
         isAdminUnlocked = true;
-        localStorage.setItem('sehati_admin_session_active', '1');
         document.getElementById('adminPinInput').value = '';
         document.getElementById('secretPinBox').style.display = 'none';
         document.getElementById('adminDashboardView').style.display = 'block';
-        document.getElementById('newAdminWa').value = adminConfig.wa;
-        document.getElementById('newAdText').value = adminConfig.adText;
+        await window.loadCloudAdminSettings();
+        document.getElementById('newAdminWa').value = window.adminConfig.wa;
+        document.getElementById('newAdText').value = window.adminConfig.adText;
         syncEcgSoundLoop();
         await window.refreshCloudData();
         renderAdminDashboardAll();
@@ -4830,18 +4542,6 @@
       } catch (err) {
         showToast('❌ ' + (err.message || tr('adminLoginFailed')));
       }
-    }
-
-    async function adminLogout() {
-      isAdminUnlocked = false;
-      localStorage.removeItem('sehati_admin_session_active');
-      if (window.fbReady && window.fb.signOut) {
-        try { await window.fb.signOut(window.fb.auth); } catch (_) {}
-      }
-      document.getElementById('secretPinBox').style.display = 'block';
-      document.getElementById('adminDashboardView').style.display = 'none';
-      closeModal('secretAdminModal');
-      showToast(tr('toastLoggedOut'));
     }
 
     function switchAdminTab(tab) {
@@ -4863,10 +4563,10 @@
     async function saveAdminSettings() {
       if (!isAdminUnlocked || !window.fbReady) { showToast(tr('adminAuthRequired')); return; }
       const newWa = document.getElementById('newAdminWa').value.trim(), newAd = document.getElementById('newAdText').value.trim();
-      adminConfig = { ...adminConfig, wa: newWa || adminConfig.wa, adText: newAd || adminConfig.adText };
-      localStorage.setItem('sehati_admin_cfg', JSON.stringify(adminConfig));
-      applyAdminConfigToUI();
-      try { await window.fb.setDoc(window.fb.doc(window.fb.db, "app_config", "admin"), adminConfig, { merge: true }); } catch (e) {}
+      window.adminConfig = { ...window.adminConfig, wa: newWa || window.adminConfig.wa, adText: newAd || window.adminConfig.adText };
+      localStorage.setItem('sehati_admin_cfg', JSON.stringify(window.adminConfig));
+      window.applyAdminConfigToUI();
+      try { await window.fb.setDoc(window.fb.doc(window.fb.db, "app_config", "admin"), window.adminConfig, { merge: true }); } catch (e) {}
       showToast('✅');
     }
 
@@ -4898,18 +4598,18 @@
         const sub = getSubscriptionInfo(acc);
         const activatedPro = isAdminActivatedPro(acc);
         const defaultMonths = Number(acc.subscriptionMonths || 1);
-        const currentTier = String(acc.planTier || 'base').toLowerCase();
+        const chosenByProTier = String(acc.planTier || 'pro').toLowerCase();
         const isVer = acc.verified === true && activatedPro;
         const isMax = isProMaxTier(acc);
         return `
           <div class="appt-item">
             <header>
               <span>${acc.nm_ar} ${isVer ? renderVerifiedBadgeHtml(tr('verifiedLbl')) : ''} ${isMax ? `<span class="gold-shine-badge card-inline">${tr('featuredProTag')}</span>` : ''}</span>
-              <span class="status-badge ${activatedPro ? 'status-active' : 'status-pending'}">${activatedPro ? getPlanDisplayInfo(currentTier).name : '⏳ قيد التفعيل'}</span>
+              <span class="status-badge ${activatedPro ? 'status-active' : 'status-pending'}">${activatedPro ? getPlanDisplayInfo(chosenByProTier).name : `⏳ اختار: ${getPlanDisplayInfo(chosenByProTier).name}`}</span>
             </header>
             <div>🩺 ${acc.sp_ar} | 📍 ${acc.ad_ar}</div>
             <div>📞 <a href="tel:${acc.ph}">${acc.ph}</a></div>
-            <div style="font-size:.8rem;margin-top:3px;">🔐 الرقم التسلسلي: <b>${acc.serialCode || '-'}</b></div>
+            <div style="font-size:.8rem;margin-top:3px;">🔐 الرقم التسلسلي: <b>${acc.serialCode || '-'}</b> • 📦 الباقة المختارة: <b>${getPlanDisplayInfo(chosenByProTier).name}</b></div>
             ${acc.proofImage ? `
               <div style="margin-top:7px;">
                 <div style="font-size:.78rem;font-weight:800;color:var(--primary);">🪪 وثيقة الإثبات المهني المرفقة:</div>
@@ -4921,9 +4621,9 @@
             </div>
             <div style="margin-top:8px;display:flex;gap:5px;align-items:center;flex-wrap:wrap;">
               <select id="subTier_${acc.id}" style="padding:6px;border-radius:8px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:.78rem;font-weight:800;">
-                <option value="base" ${currentTier === 'base' ? 'selected' : ''}>Base (2000 DA)</option>
-                <option value="pro" ${currentTier === 'pro' ? 'selected' : ''}>Pro (2500 DA)</option>
-                <option value="max" ${currentTier === 'max' ? 'selected' : ''}>Max (3000 DA)</option>
+                <option value="base" ${chosenByProTier === 'base' ? 'selected' : ''}>Base (2000 DA)</option>
+                <option value="pro" ${chosenByProTier === 'pro' ? 'selected' : ''}>Pro (2500 DA)</option>
+                <option value="max" ${chosenByProTier === 'max' ? 'selected' : ''}>Max (3000 DA)</option>
               </select>
               <select id="subMonths_${acc.id}" style="padding:6px;border-radius:8px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:.78rem;font-weight:700;">
                 <option value="1" ${defaultMonths === 1 ? 'selected' : ''}>1M (30d)</option>
@@ -4931,7 +4631,7 @@
                 <option value="6" ${defaultMonths === 6 ? 'selected' : ''}>6M (180d)</option>
                 <option value="12" ${defaultMonths === 12 ? 'selected' : ''}>1Y (365d)</option>
               </select>
-              <button onclick="adminActivateSubscription('${acc.id}')" style="flex:1;padding:6px;border:none;border-radius:8px;background:#16a34a;color:#fff;font-weight:700;cursor:pointer;font-size:.78rem;">✅ تفعيل / تغيير الاشتراك</button>
+              <button onclick="adminActivateSubscription('${acc.id}')" style="flex:1;padding:6px;border:none;border-radius:8px;background:#16a34a;color:#fff;font-weight:700;cursor:pointer;font-size:.78rem;">✅ تفعيل الباقة</button>
               <button onclick="adminToggleApprove('${acc.id}', false)" style="padding:6px 8px;border:none;border-radius:8px;background:#ef4444;color:#fff;font-weight:700;cursor:pointer;font-size:.78rem;">⛔</button>
             </div>
             <div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap;">
@@ -4954,14 +4654,14 @@
       localPlaces = localPlaces.filter(p =>
         p.id !== proId &&
         p.ownerUid !== proId &&
-        (!targetPhone || normalizePhoneKey(p.ph) !== targetPhone)
+        (!targetPhone || !phonesMatchLoose(p.ph, targetPhone))
       );
       localStorage.setItem('sehati_pro_places', JSON.stringify(localPlaces));
 
       window.placesData = window.placesData.filter(p =>
         p.id !== proId &&
         p.ownerUid !== proId &&
-        (!targetPhone || normalizePhoneKey(p.ph) !== targetPhone)
+        (!targetPhone || !phonesMatchLoose(p.ph, targetPhone))
       );
 
       const removedAppts = localAppointments.filter(a => a.placeId === proId);
@@ -4982,7 +4682,7 @@
           const allPlacesSnap = await window.fb.getDocs(window.fb.collection(window.fb.db, "health_places"));
           for (const d of allPlacesSnap.docs) {
             const dt = d.data() || {};
-            if (d.id === proId || dt.ownerUid === proId || (targetPhone && normalizePhoneKey(dt.ph) === targetPhone)) {
+            if (d.id === proId || dt.ownerUid === proId || (targetPhone && phonesMatchLoose(dt.ph, targetPhone))) {
               await window.fb.deleteDoc(d.ref).catch(() => {});
             }
           }
@@ -5091,11 +4791,11 @@
         window.clearActiveUserSessionOnSignOut();
       }
 
-      const removedMeds = medicineRequests.filter(r => r.userId === userId || (targetPhone && normalizePhoneKey(r.phone) === targetPhone));
+      const removedMeds = medicineRequests.filter(r => r.userId === userId || (targetPhone && phonesMatchLoose(r.phone, targetPhone)));
       medicineRequests = medicineRequests.filter(r => !removedMeds.some(m => m.id === r.id));
       localStorage.setItem('sehati_med_requests', JSON.stringify(medicineRequests));
 
-      const removedAppts = localAppointments.filter(a => a.userId === userId || (targetPhone && normalizePhoneKey(a.patientPhone) === targetPhone));
+      const removedAppts = localAppointments.filter(a => a.userId === userId || (targetPhone && phonesMatchLoose(a.patientPhone, targetPhone)));
       localAppointments = localAppointments.filter(a => !removedAppts.some(ap => ap.id === a.id));
       localStorage.setItem('sehati_appointments', JSON.stringify(localAppointments));
 
@@ -5130,12 +4830,12 @@
       window.clearActiveUserSessionOnSignOut();
 
       localAppointments = localAppointments.filter(a =>
-        !userIds.has(a.userId) && !userPhones.has(normalizePhoneKey(a.patientPhone))
+        !userIds.has(a.userId) && !Array.from(userPhones).some(ph => phonesMatchLoose(a.patientPhone, ph))
       );
       localStorage.setItem('sehati_appointments', JSON.stringify(localAppointments));
 
       medicineRequests = medicineRequests.filter(r =>
-        !userIds.has(r.userId) && !userPhones.has(normalizePhoneKey(r.phone))
+        !userIds.has(r.userId) && !Array.from(userPhones).some(ph => phonesMatchLoose(r.phone, ph))
       );
       localStorage.setItem('sehati_med_requests', JSON.stringify(medicineRequests));
 
@@ -5150,7 +4850,7 @@
           const aSnap = await window.fb.getDocs(window.fb.collection(window.fb.db, "appointments"));
           for (const d of aSnap.docs) {
             const ad = d.data() || {};
-            if (userIds.has(ad.userId) || userPhones.has(normalizePhoneKey(ad.patientPhone))) {
+            if (userIds.has(ad.userId) || Array.from(userPhones).some(ph => phonesMatchLoose(ad.patientPhone, ph))) {
               await window.fb.deleteDoc(d.ref).catch(() => {});
             }
           }
@@ -5159,7 +4859,7 @@
           const mSnap = await window.fb.getDocs(window.fb.collection(window.fb.db, "medicine_requests"));
           for (const d of mSnap.docs) {
             const md = d.data() || {};
-            if (userIds.has(md.userId) || userPhones.has(normalizePhoneKey(md.phone))) {
+            if (userIds.has(md.userId) || Array.from(userPhones).some(ph => phonesMatchLoose(md.phone, ph))) {
               await window.fb.deleteDoc(d.ref).catch(() => {});
             }
           }
@@ -5251,10 +4951,11 @@
     }
 
     async function adminActivateSubscription(id) {
+      const existingAcc = window.placesData.find(p => p.id === id) || {};
       const selMonths = document.getElementById(`subMonths_${id}`);
       const selTier = document.getElementById(`subTier_${id}`);
       const months = parseInt(selMonths ? selMonths.value : '1', 10) || 1;
-      const tier = String(selTier ? selTier.value : 'pro').toLowerCase();
+      const tier = String((selTier ? selTier.value : null) || existingAcc.planTier || 'pro').toLowerCase();
       const daysMap = { 1: 30, 3: 90, 6: 180, 12: 365 };
       const days = daysMap[months] || (months * 30);
       const expiresAt = Date.now() + (days * 24 * 60 * 60 * 1000);
@@ -5415,6 +5116,7 @@
       }).join('');
     };
 
+    /* نظام الإعلانات: رفع وعرض وحذف مع رسائل تأكيد واضحة */
     (function() {
       const emptyPlaceholder = document.getElementById("adEmptyPlaceholder");
       const modal = document.getElementById("sehatiQuickModal");
@@ -5438,6 +5140,12 @@
       let ads = JSON.parse(localStorage.getItem('sehati_ads_cache') || '[]'), dur = 6, idx = 0, timer = null, isBusy = false, editAdIdx = -1;
       window.sehatiAdsList = ads;
 
+      function setAdStatusBanner(msg) {
+        if (!stE) return;
+        stE.textContent = msg;
+        stE.style.display = msg ? "block" : "none";
+      }
+
       function isVideoFile(path, type) {
         if (type && type === "video") return true;
         return /\.(mp4|webm|ogg|mov|m4v)(\?|$)/i.test(String(path || ""));
@@ -5449,14 +5157,14 @@
           reader.onload = () => {
             const img = new Image();
             img.onload = () => {
-              const maxW = 640;
+              const maxW = 600;
               const scale = img.width > maxW ? (maxW / img.width) : 1;
               const canvas = document.createElement("canvas");
               canvas.width = Math.max(1, Math.round(img.width * scale));
               canvas.height = Math.max(1, Math.round(img.height * scale));
               const ctx = canvas.getContext("2d");
               ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-              resolve(canvas.toDataURL("image/jpeg", 0.72));
+              resolve(canvas.toDataURL("image/jpeg", 0.68));
             };
             img.onerror = () => reject(new Error("تعذّر قراءة ملف الصورة"));
             img.src = String(reader.result || "");
@@ -5509,7 +5217,7 @@
           return;
         }
         secI.value = dur;
-        stE.textContent = "";
+        setAdStatusBanner("");
         resetAdForm();
         drawList();
         modal.style.display = "block";
@@ -5517,25 +5225,28 @@
 
       closeB.onclick = () => {
         resetAdForm();
+        setAdStatusBanner("");
         modal.style.display = "none";
       };
       if (cancelEditB) {
         cancelEditB.onclick = () => {
           resetAdForm();
-          stE.textContent = "";
+          setAdStatusBanner("");
         };
       }
 
       async function syncAdsCollectionToCloud(nextAds, nextDur) {
         if (!window.fbReady || !window.fb.db) return;
-        const snap = await window.fb.getDocs(window.fb.collection(window.fb.db, "ads"));
-        const batch = window.fb.writeBatch(window.fb.db);
-        snap.forEach(d => batch.delete(d.ref));
-        nextAds.forEach((item, orderIndex) => {
-          const docRef = window.fb.doc(window.fb.db, "ads", item.id);
-          batch.set(docRef, { ...item, orderIndex, defaultDurationSec: nextDur });
-        });
-        await batch.commit();
+        try {
+          const snap = await window.fb.getDocs(window.fb.collection(window.fb.db, "ads"));
+          const batch = window.fb.writeBatch(window.fb.db);
+          snap.forEach(d => batch.delete(d.ref));
+          nextAds.forEach((item, orderIndex) => {
+            const docRef = window.fb.doc(window.fb.db, "ads", item.id);
+            batch.set(docRef, { ...item, orderIndex, defaultDurationSec: nextDur });
+          });
+          await batch.commit();
+        } catch (_) {}
       }
 
       async function saveAll(nextAds, nextDur) {
@@ -5651,7 +5362,7 @@
             filI.value = "";
             addB.textContent = "حفظ تعديل الإعلان";
             if (cancelEditB) cancelEditB.style.display = "block";
-            stE.textContent = `جاري تعديل الإعلان #${i + 1}`;
+            setAdStatusBanner(`✏️ جاري تعديل الإعلان #${i + 1}`);
           };
         });
 
@@ -5665,11 +5376,12 @@
             const filteredAds = ads.filter((_, x) => x !== i);
             if (editAdIdx === i) resetAdForm();
             try {
-              stE.textContent = "⏳ جاري الحذف...";
+              setAdStatusBanner("⏳ جاري حذف الإعلان...");
               await saveAll(filteredAds, secI.value || dur);
-              stE.textContent = "✅ تم تأكيد الحذف بنجاح";
+              setAdStatusBanner("✅ تم تأكيد حذف الإعلان بنجاح");
+              showToast("✅ تم حذف الإعلان بنجاح");
             } catch (e) {
-              stE.textContent = "❌ " + (e?.message || "تعذّر الحذف");
+              setAdStatusBanner("❌ " + (e?.message || "تعذّر الحذف"));
             } finally {
               isBusy = false;
               lstE.querySelectorAll("button[data-del], button[data-edit]").forEach(btn => { btn.disabled = false; });
@@ -5684,7 +5396,7 @@
         isBusy = true;
         addB.disabled = true;
         try {
-          stE.textContent = "⏳ جاري الحفظ والنشر...";
+          setAdStatusBanner("⏳ جاري رفع ونشر الإعلان...");
           const isEditing = editAdIdx >= 0 && editAdIdx < ads.length;
           const prevAd = isEditing ? ads[editAdIdx] : null;
           const adId = prevAd?.id || ("ad_" + Date.now() + "_" + Math.floor(Math.random() * 1000));
@@ -5726,9 +5438,10 @@
 
           await saveAll(next, secI.value || dur);
           resetAdForm();
-          stE.textContent = "✅ تم حفظ ونشر الإعلان بنجاح";
+          setAdStatusBanner("✅ تم تأكيد رفع ونشر الإعلان بنجاح");
+          showToast("✅ تم رفع ونشر الإعلان بنجاح");
         } catch (e) {
-          stE.textContent = "❌ " + (e?.message || "حدث خطأ أثناء الحفظ");
+          setAdStatusBanner("❌ " + (e?.message || "حدث خطأ أثناء الرفع"));
         } finally {
           isBusy = false;
           addB.disabled = false;
