@@ -563,7 +563,7 @@
     </div>
   </section>
 
-  <!-- مساحة الإعلانات الرئيسية (رفع الإعلان من داخل واجهة المدير فقط مع مواضع الكتابة التسعة وفتح الرابط عند اللمس) -->
+  <!-- مساحة الإعلانات الرئيسية -->
   <section class="ads-showcase" id="mainAdBox" onclick="handleMainAdTap()">
     <div class="ads-empty-placeholder" id="adEmptyPlaceholder">
       <b>صحتي | SEHATI.dz</b>
@@ -840,7 +840,7 @@
     </div>
   </div>
 
-  <!-- نافذة إدارة الإعلانات قبل الرفع (9 مواضع للكتابة + رابط يفتح عند لمس الإعلان) -->
+  <!-- نافذة إدارة الإعلانات قبل الرفع -->
   <div id="sehatiQuickModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.82);z-index:999999;padding:14px;overflow-y:auto;">
     <div style="max-width:440px;margin:24px auto;background:#102521;color:#fff;border:1px solid #1de9b6;border-radius:14px;padding:14px;font-size:13px;">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
@@ -1075,7 +1075,7 @@
     </div>
   </div>
 
-  <!-- لوحة تحكم المدير: تُفتح مرة واحدة وتنتهي الجلسة عند الإغلاق لإعادة تسجيل الدخول لاحقاً -->
+  <!-- لوحة تحكم المدير -->
   <div class="modal" id="secretAdminModal">
     <div class="modal-card">
       <div class="modal-header">
@@ -1623,7 +1623,6 @@
       } catch (_) {}
     }
 
-    /* رسالة واتساب للمدير: "هناك جديد افتح حساب الادارة" عند تسجيل مهني أو مستخدم أو رفع طلب دواء */
     function notifyAdminNewActivityWhatsApp() {
       const waClean = String(window.adminConfig.wa || '213550000000').replace(/[^0-9]/g, '');
       if (!waClean) return;
@@ -1727,7 +1726,6 @@
       updateExternalAppIconBadge(externalTotalBadge);
     };
 
-    /* تحديث اسم المهني ولون باقته (نحاسي Base، فضي Pro، ذهبي Max) وموضع الباقة أسفل المنتصف بجانب ECG */
     window.updateHeaderProBadge = function() {
       const badge = document.getElementById('headerProBadge');
       const proBtn = document.getElementById('proPortalBtn');
@@ -1961,380 +1959,6 @@
         medStatusRejected:'❌ مرفوض من الإدارة',
         medListTitle:'📋 طلبات بحث عن دواء غير متوفر (المعتمدة)', medNeedNameOrImg:'يرجى كتابة اسم الدواء أو إرفاق صورة له',
         medPostedMsg:'✅ تم إرسال طلبك بنجاح وهو الآن قيد مراجعة وموافقة المدير.', medUpdatedMsg:'✅ تم تعديل الطلب وإرساله للمراجعة', medDeletedMsg:'🗑️ تم حذف طلب البحث عن الدواء نهائياً', medNoReqs:'لا توجد طلبات أدوية معتمدة حتى الآن.'
-      },
-      fr: {
-        sub:'Votre guide santé et prise de RDV en Algérie', proBtn:'Espace Pro', userAccBtn:'Mon compte', myAppts:'📋 Mes RDV',
-        medFab:'Mon Médoc', privacyTop:'Confidentialité',
-        featuredProTag:'En vedette',
-        adPlaceholderSub:'Espace publicitaire pour cabinets, cliniques et pharmacies',
-        receiptBrand:'SEHATI.dz | صحتي',
-        receiptSub:'Reçu officiel de confirmation de rendez-vous',
-        receiptRankBanner:'Rang d’attente : #{rank}',
-        receiptTimeBanner:'Heure fixée : {time}',
-        receiptLblRank:'Rang',
-        receiptLblName:'Nom et prénom',
-        receiptLblPhone:'Téléphone patient',
-        receiptLblDate:'Date',
-        receiptLblTime:'Heure fixée',
-        receiptLblPlace:'Professionnel / Établissement',
-        receiptLblSpec:'Spécialité',
-        receiptLblAddr:'Adresse',
-        receiptLblProPhone:'Numéro du professionnel',
-        receiptFooter:'Merci de vous présenter à l’heure indiquée afin d’éviter l’attente.',
-        privacyTitle:'🛡️ Politique de confidentialité (Loi 18-07)',
-        privacyHtml:`
-          <h4>1. Cadre légal (Loi algérienne 18-07 & Google Play)</h4>
-          <p><b>SEHATI.dz</b> respecte la loi n° <b>18-07</b> relative à la protection des personnes physiques dans le traitement des données à caractère personnel en Algérie ainsi que les exigences Google Play Data Safety.</p>
-          <h4>2. Données traitées</h4>
-          <ul>
-            <li><b>RDV & Patient :</b> nom, prénom, téléphone, date, heure exacte et motif de visite.</li>
-            <li><b>Mon Médoc :</b> nom ou photo du médicament recherché, téléphone et remarques (soumis à validation de l’administrateur avant publication).</li>
-            <li><b>Professionnels de santé :</b> nom, spécialité, justificatif professionnel, adresse, horaires et coordonnées GPS.</li>
-          </ul>
-          <h4>3. Finalité & sécurité</h4>
-          <p>Les données servent uniquement à l’annuaire santé, la gestion des files d’attente et les notifications, protégées par des règles d’accès Firebase.</p>
-          <h4>4. Vos droits</h4>
-          <p>Vous pouvez effacer vos données locales et demandes enregistrées sur cet appareil via le bouton ci-dessous.</p>
-        `,
-        deleteLocalDataBtn:'🗑️ Effacer ma session et mes données locales',
-        localDataDeletedMsg:'✅ Données locales et session effacées',
-        adminAuthRequired:'⚠️ Connexion avec un compte administrateur Firebase requise',
-        adminLoginFailed:'❌ Droits administrateur refusés pour ce compte',
-        ecgSoundOn:'💓 Son ECG continu activé dans l’application',
-        ecgSoundOff:'🔇 Son ECG coupé',
-        phoneNotifNewApptTitle:'Nouvelle réservation SEHATI',
-        phoneNotifNewApptBody:'Nouvelle demande de {patient} le {date} à {time}.',
-        phoneNotifApprovedTitle:'Réservation approuvée',
-        phoneNotifApprovedBody:'Votre RDV chez {place} est confirmé • Rang #{rank} • Heure : {time}.',
-        phoneNotifReminderTitle:'⏰ Rappel de rendez-vous médical',
-        phoneNotifReminderBody:'Votre RDV chez {place} est dans {rem} ({time} • Rang #{rank}).',
-        search:'Rechercher un médecin, pharmacie, clinique, service ou wilaya...', emerg:"🚨 Numéros d'urgence (Appel direct)",
-        e1:'Protection Civile', e2:'Police', e3:'Gendarmerie', e4:'SAMU',
-        all:'Tout', fav:'Favoris', d:'Médecins', c:'Cliniques', p:'Pharmacies', h:'Hôpitaux', l:'Labos', g:'Dentistes', r:'Imagerie',
-        book:'📅 RDV', call:'📞 Appeler', map:'📍 Carte', feat:'En vedette', supFab:'Support & Pub',
-        empty:'Aucun résultat trouvé.',
-        verifiedLbl:'Compte vérifié', verifyAction:'✓ Certifier', unverifyAction:'Retirer badge',
-        deleteFinalBtn:'🗑️ Suppression totale',
-        proDeletedFinalMsg:'🗑️ Compte pro et toutes ses données supprimés (local + Firebase)',
-        userDeletedFinalMsg:'🗑️ Compte utilisateur et toutes ses données supprimés (local + Firebase)',
-        allProsPurgedMsg:'🧹 Tous les comptes pros et leurs données supprimés (local + Firebase)',
-        allUsersPurgedMsg:'🧹 Tous les comptes utilisateurs et leurs données supprimés (local + Firebase)',
-        noUsersRegistered:'Aucun compte utilisateur enregistré.',
-        supTitle:'💬 Support & Abonnements',
-        supPitch:'Bienvenue sur <b>SEHATI.dz</b>.<br>Pour toute assistance, activation de compte pro ou espace publicitaire, contactez l’administration sur WhatsApp :',
-        supWa:'💬 Contacter l’administration sur WhatsApp',
-        planChooseLbl:'Choisissez votre formule mensuelle après inscription :',
-        planBaseTitle:'Pack Base',
-        planBasePrice:'2000 DA / mois',
-        planBaseDesc:'Visibilité dans l’annuaire par wilaya, réception des RDV et gestion du rang (pack bronze).',
-        planProTitle:'Pack Pro',
-        planProPrice:'2500 DA / mois',
-        planProDesc:'Tous les avantages Base + badge officiel vérifié bleu + badge argent.',
-        planMaxTitle:'Pack Max',
-        planMaxPrice:'3000 DA / mois',
-        planMaxDesc:'Tous les avantages Pro + badge vérifié + badge or et priorité en tête des recherches.',
-        autoHours24:'24h/24',
-        autoHoursFrom:'De',
-        autoHoursTo:'À',
-        daySat:'Sam', daySun:'Dim', dayMon:'Lun', dayTue:'Mar', dayWed:'Mer', dayThu:'Jeu', dayFri:'Ven',
-        bookTitle:'📅 Prendre un rendez-vous médical', lblName:'Nom et prénom *', lblPhone:'Téléphone de confirmation (obligatoire) *',
-        lblDate:'Date souhaitée (1 RDV par jour) *', lblPeriod:'Créneau & heure exacte (1 RDV/jour matin ou soir) *',
-        lblExactTime:'Heure exacte souhaitée *',
-        workingHoursLbl:'🕒 Horaires du praticien : {hours}',
-        pastDateOrDoctorEndedMsg:'⛔ Ce jour ou l’horaire du praticien ({hours}) est déjà passé ! La réservation suivante est disponible le lendemain (<b>{nextDate}</b>) ou jours suivants.',
-        alreadyBookedDayMsg:'⚠️ Vous avez déjà un RDV enregistré le <b>{date}</b> ! Un seul RDV par jour est autorisé (matin ou soir) ; choisissez le lendemain.',
-        timeTakenMsg:'⚠️ L’heure <b>{time}</b> est déjà réservée le <b>{date}</b>. Choisissez un créneau disponible :',
-        availableSlotsTitle:'✅ Créneaux disponibles le {date} (cliquez pour choisir) :',
-        noSlotsLeftMsg:'❌ Aucun créneau libre ce jour selon les horaires. Choisissez le lendemain.',
-        lblNote:'Motif de visite / Service (optionnel)', confirmBook:'✅ Confirmer la demande de RDV',
-        myApptsTitle:'📋 Mes RDV et compte à rebours',
-        myApptsLockedNotice:'🔒 Les RDV et le compte à rebours s’affichent pour le compte connecté. Connectez-vous avec votre téléphone et mot de passe.',
-        goLoginBtn:'Connexion par téléphone et mot de passe',
-        noApptsFound:'Aucun RDV enregistré pour votre compte actuellement.',
-        rankLabel:'Rang', confirmedBadge:'✅ Approuvé • Sur la liste', rejectedBadge:'❌ Non confirmé', pendingBadge:'⏳ En attente de confirmation',
-        arrivalTimeMsg:'⏰ Heure fixée pour votre venue : {time} (pour éviter l’attente en salle)',
-        waitDoctorTimeMsg:'⏰ Heure proposée : {time} — le praticien peut l’accepter ou la modifier avant de valider.',
-        countdownLeftLbl:'⏳ Temps restant : {rem}',
-        countdownArrivedLbl:'🔔 C’est l’heure de votre rendez-vous !',
-        countdownPassedLbl:'✔️ Heure du rendez-vous passée',
-        downloadReceiptBtn:'📥 Télécharger le reçu officiel',
-        receiptDownloaded:'✅ Reçu du rendez-vous téléchargé !',
-        queuePreview:'📌 Rang estimé selon l’ordre d’inscription le <b>{date}</b> : <b>N° #{rank}</b> ({count} inscrit(s) ce jour).',
-        proRankReminder:'📌 Rappel de file : patient rang <b>#{rank}</b> le <b>{date}</b> • Heure proposée par le patient : <b>{patientTime}</b> (conseillée : <b>{suggested}</b>) — acceptez ou modifiez l’heure avant de valider.',
-        proRankLateWarn:'⚠️ Alerte logique : le patient a le rang #{rank}, mais l’heure choisie ({time}) est tardive ! Privilégiez un créneau plus tôt (ex : {suggested}).',
-        proTitle:'🩺 Espace Médecins, Pharmacies & Cliniques', tabLogin:'Connexion', tabRegister:'Rejoignez-nous', tabProForgot:'Mot de passe oublié ?',
-        loginPhone:'Téléphone professionnel *', loginPass:'Mot de passe *', loginBtn:'Accéder au tableau de bord',
-        btnProForgotShortcut:'🔑 Mot de passe oublié ? Récupérer avec le n° de série',
-        proForgotNotice:'🔑 Saisissez votre téléphone professionnel et votre numéro de série pour réinitialiser le mot de passe.',
-        lblProForgotPhone:'Téléphone professionnel enregistré *',
-        lblProForgotSerial:'Numéro de série professionnel *',
-        lblProForgotNewPass:'Nouveau mot de passe (6 car. min) *',
-        btnProResetPass:'🔄 Réinitialiser et accéder au compte',
-        proSerialTitleLbl:'🔐 Numéro de série de votre compte professionnel',
-        proSerialCopiedMsg:'✅ Numéro de série pro copié ! Conservez-le en sécurité.',
-        proSerialWarnNote:'⚠️ <b>Important :</b> Copiez et conservez ce numéro de série ; il est requis si vous oubliez votre mot de passe professionnel.',
-        proInvalidSerialReset:'❌ Téléphone professionnel ou numéro de série invalide',
-        proPhoneAlreadyExists:'⚠️ Ce numéro professionnel est déjà inscrit. Connectez-vous ou utilisez Mot de passe oublié.',
-        proAccountCreatedSerialMsg:'✅ Compte pro créé ! Votre n° de série est {serial} — copiez-le et gardez-le.',
-        regType:'Type d’établissement (auto) *', regOptD:'Médecin (Cabinet privé)', regOptP:'Pharmacie', regOptC:'Clinique pluridisciplinaire',
-        regOptL:'Laboratoire d’analyses', regOptG:'Chirurgien-dentiste', regOptR:'Centre d’imagerie / Radio', regOptH:'Hôpital',
-        regName:'Nom du médecin, pharmacie ou clinique *', regSpec:'Spécialité *', regServices:'Services proposés *',
-        regAddr:'Adresse et Wilaya *',
-        lblRegProof:'🪪 Justificatif professionnel (obligatoire contre l’usurpation) *',
-        lblRegProofHint:'Joignez une photo claire d’un document prouvant votre statut professionnel (ex. : carte de l’Ordre / médecin, agrément, registre de commerce pharmacie/labo, ou diplôme de spécialité).',
-        toastProofRequired:'⚠️ Veuillez joindre une photo du justificatif professionnel (carte médecin/Ordre, agrément, registre de commerce ou diplôme)',
-        regHours:'Horaires d’ouverture (sélection auto) *', regPhone:'Téléphone professionnel *',
-        regPass:'Mot de passe (6 caractères min.) *', regBtn:'Envoyer la demande',
-        dashAppts:'Rendez-vous', dashEdit:'Profil & Carte', saveProfileBtn:'💾 Enregistrer les modifications', logoutBtn:'🚪 Déconnexion',
-        btnShareLocReg:'Partager ma position sur la carte', btnShareLocEdit:'Mettre à jour ma position GPS automatiquement',
-        locFetching:'⏳ Localisation GPS en cours...', locUpdatedAuto:'✅ Position mise à jour automatiquement dans votre compte !',
-        locCaptured:'✅ Coordonnées enregistrées', locNotSet:'Position carte non définie', locUnsupported:'Géolocalisation indisponible',
-        kpiTotal:'Total RDV', kpiConfirmed:'Confirmés', kpiPending:'En attente',
-        subDurationLbl:'Pack & Durée', subCountdownLbl:'Compte à rebours restant', subExpiresLbl:'Date d’expiration',
-        subStatusLbl:'Statut de l’abonnement', subInactive:'Non activé', subExpired:'Expiré',
-        plan1m:'1 mois (30 jours)', plan3m:'3 mois (90 jours)', plan6m:'6 mois (180 jours)', plan12m:'1 an (365 jours)',
-        daysUnit:'j', hoursUnit:'h', minsUnit:'min',
-        lastWeekWarn:'⚠️ <b>Alerte importante :</b> Votre abonnement expire bientôt (reste <b>{rem}</b>). Contactez l’administration sur WhatsApp pour renouveler.',
-        renewContactBtn:'💬 Contacter l’administration sur WhatsApp',
-        lockedSubChangeMsg:'🔒 <b>Votre abonnement est actif ({plan}).</b><br>La modification directe de la formule est verrouillée ; pour changer d’abonnement, contactez à nouveau l’administration sur WhatsApp :',
-        lockedSubChangeBtn:'💬 Demander un changement via WhatsApp',
-        postRegSelectPlanBtn:'💬 Contacter l’administration sur WhatsApp',
-        postRegSavedTierMsg:'✅ Formule {plan} enregistrée sur votre compte en attente d’activation.',
-        noProAppts:'Aucun rendez-vous enregistré pour le moment.',
-        confirmTimeBtn:'✅ Valider l’heure & approuver',
-        toastFillReq:'Veuillez remplir correctement les champs requis',
-        toastPhoneRequired:'Veuillez saisir un numéro de téléphone valide',
-        toastLoginRequiredForBook:'Veuillez vous connecter avec votre téléphone et mot de passe pour réserver',
-        toastPassShort:'Le mot de passe doit contenir au moins 4 caractères',
-        toastProPassShort:'Le mot de passe pro doit contenir au moins 6 caractères',
-        toastBooked:'✅ RDV enregistré le {date} à {time} ! Votre rang est #{rank}',
-        toastTimeSaved:'✅ Heure validée et RDV approuvé pour le patient !',
-        toastEnterTime:'Veuillez sélectionner l’heure exacte (HH:MM) avant de valider',
-        toastProfileSaved:'✅ Informations et position mises à jour !',
-        toastLoggedOut:'Déconnexion effectuée',
-        defaultAdText:'Multipliez vos patients ! Affichez votre cabinet, pharmacie ou laboratoire sur l’accueil de SEHATI.',
-        uModalTitle:'👤 Compte utilisateur', uTabLogin:'Connexion', uTabRegister:'Nouveau compte', uTabForgot:'Mot de passe oublié ?',
-        uLblLoginPhone:'Numéro de téléphone *', uLblLoginPass:'Mot de passe *', uBtnLogin:'Connexion',
-        uBtnOpenForgotShortcut:'🔑 Mot de passe oublié ? Récupérer avec le n° de série',
-        uLblRegName:'Nom et prénom *', uLblRegPhone:'Numéro de téléphone *', uLblRegPass:'Créer un mot de passe (4 car. min) *',
-        uBtnRegister:'Créer le compte',
-        uForgotNotice:'🔑 Saisissez votre numéro de téléphone et le numéro de série copié depuis votre compte pour réinitialiser le mot de passe.',
-        uLblForgotPhone:'Numéro de téléphone enregistré *', uLblForgotSerial:'Numéro de série du compte *', uLblForgotNewPass:'Nouveau mot de passe *',
-        uBtnResetPass:'🔄 Réinitialiser et se connecter',
-        uSerialTitleLbl:'🔐 Numéro de série de votre compte',
-        uBtnCopySerial:'📋 Copier',
-        uSerialCopiedMsg:'✅ Numéro de série copié ! Conservez-le en cas d’oubli du mot de passe.',
-        uSerialWarnNote:'⚠️ <b>Important :</b> Copiez et conservez ce numéro de série ; il est requis si vous oubliez votre mot de passe.',
-        uAccountCreatedSerialMsg:'✅ Compte créé ! Votre n° de série est {serial} — copiez-le et gardez-le.',
-        uInvalidCredentials:'❌ Numéro de téléphone ou mot de passe incorrect',
-        uInvalidSerialReset:'❌ Numéro de téléphone ou numéro de série invalide',
-        uPhoneAlreadyExists:'⚠️ Ce numéro est déjà inscrit. Connectez-vous ou utilisez Mot de passe oublié.',
-        uTabEditTxt:'Modifier compte', uTabApptsTxt:'Mes RDV', uTabMedsTxt:'Archive Médocs',
-        uLblEditFullName:'Nom et prénom', uLblEditPhone:'Téléphone *', uLblEditNewPass:'Nouveau mot de passe (optionnel)',
-        uBtnSaveEdit:'💾 Enregistrer', uBtnLogout:'🚪 Déconnexion', uSavedMsg:'✅ Profil mis à jour',
-        uNoArchAppts:'Aucun RDV dans votre archive.', uNoArchMeds:'Aucune recherche de médicament dans votre archive.',
-        medModalTitle:'💊 Mon Médoc — Recherche de médicament indisponible',
-        medModerationNotice:'🛡️ Pour protéger la communauté, chaque demande est examinée et approuvée par l’administrateur avant publication publique.',
-        medSubmittedBannerMsg:'✅ Votre demande a bien été envoyée et elle est désormais <b>en cours d’examen et de validation par l’administrateur</b>.',
-        medCreateToggleTxt:'Créer une recherche de médicament',
-        medCancelFormBtn:'✕ Annuler',
-        medLblName:'Nom du médicament (optionnel si photo)',
-        medLblImg:'Photo du médicament (optionnel si nom)', medLblPhone:'Téléphone de contact *',
-        medLblNote:'Remarque rapide (auto ou saisie)', medSubmitBtn:'📢 Envoyer pour validation et publication',
-        medUpdateBtn:'💾 Enregistrer la modification',
-        medEditBtnTxt:'Modifier', medDelBtnTxt:'Supprimer',
-        medStatusPending:'⏳ En attente de validation',
-        medStatusApproved:'✅ Publié',
-        medStatusRejected:'❌ Refusé par l’admin',
-        medListTitle:'📋 Recherches de médicaments approuvées', medNeedNameOrImg:'Indiquez le nom ou la photo du médicament',
-        medPostedMsg:'✅ Demande envoyée ! Elle est en cours de validation par l’administrateur.', medUpdatedMsg:'✅ Demande modifiée et soumise à validation', medDeletedMsg:'🗑️ Recherche supprimée définitivement', medNoReqs:'Aucune demande approuvée pour le moment.'
-      },
-      en: {
-        sub:'Your health directory & appointment booking in Algeria', proBtn:'Pro Portal', userAccBtn:'My Account', myAppts:'📋 My Appts',
-        medFab:'My Meds', privacyTop:'Privacy',
-        featuredProTag:'Featured',
-        adPlaceholderSub:'Advertising space for clinics, hospitals, and pharmacies',
-        receiptBrand:'SEHATI.dz | صحتي',
-        receiptSub:'Official Medical Appointment Receipt',
-        receiptRankBanner:'Queue Rank: #{rank}',
-        receiptTimeBanner:'Scheduled Time: {time}',
-        receiptLblRank:'Rank',
-        receiptLblName:'Full Name',
-        receiptLblPhone:'Patient Phone',
-        receiptLblDate:'Date',
-        receiptLblTime:'Scheduled Time',
-        receiptLblPlace:'Professional / Facility',
-        receiptLblSpec:'Specialty',
-        receiptLblAddr:'Address',
-        receiptLblProPhone:'Professional Phone',
-        receiptFooter:'Please arrive at the scheduled time above to avoid waiting.',
-        privacyTitle:'🛡️ Privacy Policy & Data Protection (Law 18-07)',
-        privacyHtml:`
-          <h4>1. Legal Framework (Algerian Law 18-07 & Google Play)</h4>
-          <p><b>SEHATI.dz</b> follows Algerian Personal Data Protection Law <b>18-07</b> and Google Play Data Safety requirements.</p>
-          <h4>2. Data Processed</h4>
-          <ul>
-            <li><b>Appointments:</b> full name, phone number, preferred date, exact time, and visit reason.</li>
-            <li><b>My Meds:</b> medicine name or photo, contact phone, and search notes (reviewed & approved by Admin before public listing).</li>
-            <li><b>Health Professionals:</b> facility name, specialty, credential proof, address, working hours, and map coordinates.</li>
-          </ul>
-          <h4>3. Purpose & Security</h4>
-          <p>Data is used solely to operate the directory, appointment queue, and alerts under Firebase access rules, without selling data to third parties.</p>
-          <h4>4. Data Deletion</h4>
-          <p>You can clear local session and request data on this device anytime using the button below.</p>
-        `,
-        deleteLocalDataBtn:'🗑️ Clear Session & Local Requests',
-        localDataDeletedMsg:'✅ Local session and request data cleared',
-        adminAuthRequired:'⚠️ Verified Firebase administrator account required',
-        adminLoginFailed:'❌ Administrator privileges denied for this account',
-        ecgSoundOn:'💓 Continuous ECG monitor sound enabled in app',
-        ecgSoundOff:'🔇 ECG sound muted',
-        phoneNotifNewApptTitle:'New Booking on SEHATI',
-        phoneNotifNewApptBody:'New booking from {patient} on {date} at {time}.',
-        phoneNotifApprovedTitle:'Booking Approved',
-        phoneNotifApprovedBody:'Your booking at {place} is confirmed • Rank #{rank} • Time: {time}.',
-        phoneNotifReminderTitle:'⏰ Upcoming Appointment Reminder',
-        phoneNotifReminderBody:'Your appointment at {place} is in {rem} ({time} • Rank #{rank}).',
-        search:'Search doctor, pharmacy, clinic, service, or wilaya...', emerg:"🚨 Emergency Numbers (Direct Call)",
-        e1:'Civil Protection', e2:'Police', e3:'Gendarmerie', e4:'Ambulance',
-        all:'All', fav:'Favorites', d:'Doctors', c:'Clinics', p:'Pharmacies', h:'Hospitals', l:'Labs', g:'Dentists', r:'Radiology',
-        book:'📅 Book', call:'📞 Call', map:'📍 Map', feat:'Featured', supFab:'Support & Ads',
-        empty:'No matching results found.',
-        verifiedLbl:'Verified Account', verifyAction:'✓ Verify Account', unverifyAction:'Unverify',
-        deleteFinalBtn:'🗑️ Permanent Full Delete',
-        proDeletedFinalMsg:'🗑️ Pro account and all associated records deleted (local + Firebase)',
-        userDeletedFinalMsg:'🗑️ User account and all associated records deleted (local + Firebase)',
-        allProsPurgedMsg:'🧹 All pro accounts and records permanently deleted (local + Firebase)',
-        allUsersPurgedMsg:'🧹 All user accounts and records permanently deleted (local + Firebase)',
-        noUsersRegistered:'No registered user accounts found.',
-        supTitle:'💬 Support & Subscriptions',
-        supPitch:'Welcome to <b>SEHATI.dz</b>.<br>For support, professional activation, or advertising inquiries, message administration on WhatsApp:',
-        supWa:'💬 Message Admin on WhatsApp',
-        planChooseLbl:'Choose Monthly Subscription Plan (After Registration):',
-        planBaseTitle:'Base Plan',
-        planBasePrice:'2000 DA / mo',
-        planBaseDesc:'Public directory visibility by wilaya, appointment receiving & queue management (bronze tier).',
-        planProTitle:'Pro Plan',
-        planProPrice:'2500 DA / mo',
-        planProDesc:'All Base features + official blue verified badge + silver tier styling.',
-        planMaxTitle:'Max Plan',
-        planMaxPrice:'3000 DA / mo',
-        planMaxDesc:'All Pro features + verified badge + gold tier styling with top search priority.',
-        autoHours24:'24/24',
-        autoHoursFrom:'From',
-        autoHoursTo:'To',
-        daySat:'Sat', daySun:'Sun', dayMon:'Mon', dayTue:'Tue', dayWed:'Wed', dayThu:'Thu', dayFri:'Fri',
-        bookTitle:'📅 Book a Medical Appointment', lblName:'Full Name *', lblPhone:'Phone Number for Confirmation (Required) *',
-        lblDate:'Preferred Date (1 booking per day) *', lblPeriod:'Shift & Exact Hour (1 booking/day AM or PM) *',
-        lblExactTime:'Preferred Exact Hour *',
-        workingHoursLbl:'🕒 Practitioner working hours: {hours}',
-        pastDateOrDoctorEndedMsg:'⛔ This date or practitioner schedule ({hours}) has already passed! Booking is available on the next day (<b>{nextDate}</b>) or upcoming days.',
-        alreadyBookedDayMsg:'⚠️ You already have an appointment on <b>{date}</b>! Only 1 booking per day is allowed (AM or PM); choose the next day.',
-        timeTakenMsg:'⚠️ Time <b>{time}</b> is already booked on <b>{date}</b>. Pick an available slot below:',
-        availableSlotsTitle:'✅ Available slots on {date} (tap to select):',
-        noSlotsLeftMsg:'❌ No open slots left on this date within working hours. Choose the next day.',
-        lblNote:'Visit Reason / Service (Optional)', confirmBook:'✅ Confirm Appointment Request',
-        myApptsTitle:'📋 My Appointments & Countdown',
-        myApptsLockedNotice:'🔒 Appointments and countdown appear when signed in. Sign in with your phone number and password.',
-        goLoginBtn:'Sign In with Phone & Password',
-        noApptsFound:'No appointments found for your account yet.',
-        rankLabel:'Rank', confirmedBadge:'✅ Approved • On List', rejectedBadge:'❌ Not Confirmed', pendingBadge:'⏳ Pending Approval',
-        arrivalTimeMsg:'⏰ Scheduled arrival time: {time} (to avoid waiting in the lobby)',
-        waitDoctorTimeMsg:'⏰ Proposed hour: {time} — the professional can accept or adjust it before approving.',
-        countdownLeftLbl:'⏳ Time remaining: {rem}',
-        countdownArrivedLbl:'🔔 It is time for your appointment!',
-        countdownPassedLbl:'✔️ Appointment time has passed',
-        downloadReceiptBtn:'📥 Download Official Receipt',
-        receiptDownloaded:'✅ Appointment receipt downloaded!',
-        queuePreview:'📌 Estimated first-come queue rank on <b>{date}</b>: <b>#{rank}</b> ({count} registered on this day).',
-        proRankReminder:'📌 Queue Reminder: Patient rank <b>#{rank}</b> on <b>{date}</b> • Patient proposed <b>{patientTime}</b> (suggested for rank: <b>{suggested}</b>) — accept or adjust the hour before approving.',
-        proRankLateWarn:'⚠️ Logic Warning: Patient rank is #{rank}, yet selected hour ({time}) is late! Consider an earlier time matching their rank (e.g. {suggested}).',
-        proTitle:'🩺 Doctors, Pharmacies & Clinics Portal', tabLogin:'Sign In', tabRegister:'Join Us', tabProForgot:'Forgot Password?',
-        loginPhone:'Professional Phone *', loginPass:'Password *', loginBtn:'Enter Dashboard',
-        btnProForgotShortcut:'🔑 Forgot password? Recover with Serial Number',
-        proForgotNotice:'🔑 Enter your professional phone number and serial code to set a new password immediately.',
-        lblProForgotPhone:'Registered Professional Phone *',
-        lblProForgotSerial:'Professional Serial Number *',
-        lblProForgotNewPass:'New Password (min 6 chars) *',
-        btnProResetPass:'🔄 Set New Password & Sign In',
-        proSerialTitleLbl:'🔐 Your Professional Account Serial Number',
-        proSerialCopiedMsg:'✅ Pro serial number copied! Keep it safe to recover your account.',
-        proSerialWarnNote:'⚠️ <b>Important:</b> Copy and save this serial number; you will need it if you forget your professional account password.',
-        proInvalidSerialReset:'❌ Professional phone number or serial number does not match',
-        proPhoneAlreadyExists:'⚠️ This professional phone is already registered. Sign in or use Forgot Password.',
-        proAccountCreatedSerialMsg:'✅ Pro account created! Your serial number is {serial} — please copy and save it.',
-        regType:'Facility Type (Auto) *', regOptD:'Doctor (Private Clinic)', regOptP:'Pharmacy', regOptC:'Multi-specialty Clinic',
-        regOptL:'Medical Lab', regOptG:'Dentist', regOptR:'Radiology Center', regOptH:'Hospital',
-        regName:'Doctor, Pharmacy, or Clinic Name *', regSpec:'Specialty *', regServices:'Services Offered *',
-        regAddr:'Address & Wilaya *',
-        lblRegProof:'🪪 Professional Credential Proof (Required to Prevent Impersonation) *',
-        lblRegProofHint:'Upload a clear photo proving your professional status (e.g., Medical Syndicate/Doctor ID, Accreditation, Pharmacy/Lab Commercial Register, or Specialty Certificate).',
-        toastProofRequired:'⚠️ Please attach a photo of your professional proof (Doctor/Syndicate ID, Accreditation, Commercial Register, or Specialty Certificate)',
-        regHours:'Working Hours (Auto Picker) *', regPhone:'Professional Phone *',
-        regPass:'Password (min. 6 chars) *', regBtn:'Submit Request',
-        dashAppts:'Appointments', dashEdit:'Profile & Map', saveProfileBtn:'💾 Save Changes', logoutBtn:'🚪 Sign Out',
-        btnShareLocReg:'Share My Location on Maps', btnShareLocEdit:'Auto-Update & Share My Map Location',
-        locFetching:'⏳ Detecting GPS location...', locUpdatedAuto:'✅ Location updated automatically in your profile!',
-        locCaptured:'✅ Coordinates captured', locNotSet:'Map location not set yet', locUnsupported:'Geolocation unavailable or denied',
-        kpiTotal:'Total Appts', kpiConfirmed:'Confirmed', kpiPending:'Pending',
-        subDurationLbl:'Plan & Duration', subCountdownLbl:'Remaining Countdown', subExpiresLbl:'Expires On',
-        subStatusLbl:'Subscription Status', subInactive:'Not Activated', subExpired:'Expired',
-        plan1m:'1 Month (30 days)', plan3m:'3 Months (90 days)', plan6m:'6 Months (180 days)', plan12m:'1 Year (365 days)',
-        daysUnit:'d', hoursUnit:'h', minsUnit:'m',
-        lastWeekWarn:'⚠️ <b>Important Reminder:</b> Your subscription is ending soon (<b>{rem}</b> left). Message administration on WhatsApp to renew.',
-        renewContactBtn:'💬 Message Admin on WhatsApp',
-        lockedSubChangeMsg:'🔒 <b>Your subscription is currently active ({plan}).</b><br>Self-service plan switching is locked; to change your plan, contact administration again on WhatsApp:',
-        lockedSubChangeBtn:'💬 Request Plan Change on WhatsApp',
-        postRegSelectPlanBtn:'💬 Message Admin on WhatsApp',
-        postRegSavedTierMsg:'✅ Plan {plan} saved to your account pending activation.',
-        noProAppts:'No appointments booked yet.',
-        confirmTimeBtn:'✅ Confirm Hour & Approve',
-        toastFillReq:'Please fill in required fields properly',
-        toastPhoneRequired:'Please enter a valid phone number',
-        toastLoginRequiredForBook:'Please sign in with your phone number and password first to book an appointment',
-        toastPassShort:'Password must be at least 4 characters',
-        toastProPassShort:'Professional password must be at least 6 characters',
-        toastBooked:'✅ Appointment booked on {date} at {time}! Your rank is #{rank}',
-        toastTimeSaved:'✅ Exact time confirmed and appointment approved!',
-        toastEnterTime:'Please set the exact time (HH:MM) before approving',
-        toastProfileSaved:'✅ Profile and location updated!',
-        toastLoggedOut:'Signed out',
-        defaultAdText:'Grow your patient reach! Feature your clinic, pharmacy, or lab on the main screen of SEHATI.',
-        uModalTitle:'👤 User Account', uTabLogin:'Sign In', uTabRegister:'New Account', uTabForgot:'Forgot Password?',
-        uLblLoginPhone:'Phone Number *', uLblLoginPass:'Password *', uBtnLogin:'Sign In',
-        uBtnOpenForgotShortcut:'🔑 Forgot password? Recover with Serial Number',
-        uLblRegName:'Full Name *', uLblRegPhone:'Phone Number *', uLblRegPass:'Create Password (min 4 chars) *',
-        uBtnRegister:'Create Account',
-        uForgotNotice:'🔑 Enter your phone number and the serial code copied from your account to set a new password immediately.',
-        uLblForgotPhone:'Registered Phone Number *', uLblForgotSerial:'Account Serial Number *', uLblForgotNewPass:'New Password *',
-        uBtnResetPass:'🔄 Set New Password & Sign In',
-        uSerialTitleLbl:'🔐 Your Account Serial Number',
-        uBtnCopySerial:'📋 Copy',
-        uSerialCopiedMsg:'✅ Serial number copied! Keep it safe to recover your account if you forget your password.',
-        uSerialWarnNote:'⚠️ <b>Important:</b> Copy and save this serial number; you will need it to recover your account if you forget your password.',
-        uAccountCreatedSerialMsg:'✅ Account created! Your serial number is {serial} — please copy and save it.',
-        uInvalidCredentials:'❌ Incorrect phone number or password',
-        uInvalidSerialReset:'❌ Phone number or serial number does not match',
-        uPhoneAlreadyExists:'⚠️ This phone number is already registered. Sign in or use Forgot Password.',
-        uTabEditTxt:'Edit Account', uTabApptsTxt:'My Appts', uTabMedsTxt:'My Med Archive',
-        uLblEditFullName:'Full Name', uLblEditPhone:'Phone Number *', uLblEditNewPass:'New Password (optional)',
-        uBtnSaveEdit:'💾 Save Changes', uBtnLogout:'🚪 Sign Out', uSavedMsg:'✅ Account details updated',
-        uNoArchAppts:'No appointments in your archive yet.', uNoArchMeds:'No medicine requests in your archive yet.',
-        medModalTitle:'💊 My Meds — Search Unavailable Medicine',
-        medModerationNotice:'🛡️ To protect users from abusive content, every request is reviewed and approved by Admin before public listing.',
-        medSubmittedBannerMsg:'✅ Your request has been published to the review queue and is now <b>pending Admin review and approval</b> before public display.',
-        medCreateToggleTxt:'Create Medicine Search Request',
-        medCancelFormBtn:'✕ Cancel',
-        medLblName:'Medicine Name (optional if photo attached)',
-        medLblImg:'Medicine Photo (optional if name provided)', medLblPhone:'Contact Phone Number *',
-        medLblNote:'Quick Note (Auto or typed)', medSubmitBtn:'📢 Submit for Review & Publishing',
-        medUpdateBtn:'💾 Save Edited Request',
-        medEditBtnTxt:'Edit', medDelBtnTxt:'Delete',
-        medStatusPending:'⏳ Pending Admin Review',
-        medStatusApproved:'✅ Published',
-        medStatusRejected:'❌ Rejected by Admin',
-        medListTitle:'📋 Approved Unavailable Medicine Requests', medNeedNameOrImg:'Please enter medicine name or upload a photo',
-        medPostedMsg:'✅ Request submitted! It is now pending Admin review and approval.', medUpdatedMsg:'✅ Request updated and submitted for review', medDeletedMsg:'🗑️ Request permanently deleted', medNoReqs:'No approved medicine requests yet.'
       }
     };
 
@@ -5590,7 +5214,6 @@
       }).join('');
     };
 
-    /* نظام الإعلانات: 9 مواضع للكتابة قبل الرفع + فتح الرابط عند لمس الإعلان */
     (function() {
       const adBox = document.getElementById("mainAdBox");
       const emptyPlaceholder = document.getElementById("adEmptyPlaceholder");
