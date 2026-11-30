@@ -21,9 +21,6 @@
       --primary-light:#14b8a6;
       --danger:#dc2626;
       --accent:#eab308;
-      --gold-bright:#facc15;
-      --gold-light:#fef08a;
-      --gold-deep:#a16207;
       --blue:#0284c7;
       --border:#99f6e4;
       --shadow:0 6px 18px rgba(15,118,110,.09)
@@ -36,10 +33,7 @@
       --primary:#14b8a6;
       --primary-light:#2dd4bf;
       --danger:#ef4444;
-      --accent:#eab308;
-      --gold-bright:#fde047;
-      --gold-light:#fef9c3;
-      --gold-deep:#854d0e;
+      --accent:#facc15;
       --blue:#38bdf8;
       --border:#1f4e46;
       --shadow:0 6px 18px rgba(0,0,0,.38)
@@ -77,7 +71,7 @@
 
     .logo-slot{display:inline-flex;align-items:center;gap:7px;flex-shrink:0}
     .logo{
-      width:74px;height:74px;margin-inline-end:6px;border-radius:19px;
+      width:74px;height:74px;margin-inline-end:4px;border-radius:19px;
       background:rgba(255,255,255,.18);display:grid;place-items:center;
       backdrop-filter:blur(6px);box-shadow:0 5px 15px rgba(0,0,0,.15);
       flex-shrink:0;cursor:pointer;border:1px solid rgba(255,255,255,.28);position:relative;
@@ -87,24 +81,44 @@
     .ecg{stroke-dasharray:120;stroke-dashoffset:240;animation:draw 2.4s linear infinite}
     @keyframes draw{to{stroke-dashoffset:0}}
 
-    .gold-shine-badge{
+    /* ألوان الباقات الثلاث للمهنيين: نحاسي Base، فضي Pro، ذهبي Max */
+    .tier-pill{
       display:none;align-items:center;justify-content:center;
-      background:linear-gradient(125deg,#fef08a 0%,#facc15 28%,#ffffff 50%,#eab308 74%,#fef9c3 100%);
-      background-size:220% 220%;animation:goldShineMove 2.8s ease infinite;
-      color:#1a1400;font-size:.74rem;font-weight:900;padding:2px 9px;border-radius:999px;
-      border:1px solid #fef9c3;box-shadow:0 2px 10px rgba(250,204,21,.55);
-      letter-spacing:.3px;user-select:none;vertical-align:middle;line-height:1.25;transform:translateY(-2px);
+      font-size:.7rem;font-weight:900;padding:2px 8px;border-radius:999px;
+      letter-spacing:.3px;user-select:none;line-height:1.25;
     }
-    .gold-shine-badge.visible{display:inline-flex}
-    .gold-shine-badge.card-inline{display:inline-flex;font-size:.7rem;padding:2px 8px;transform:translateY(-2px)}
-    .user-gold-pill{
-      display:inline-flex;align-items:center;justify-content:center;
-      background:linear-gradient(125deg,#fef08a 0%,#facc15 28%,#ffffff 50%,#eab308 74%,#fef9c3 100%);
-      background-size:220% 220%;animation:goldShineMove 2.8s ease infinite;
-      color:#1a1400;font-weight:900;border-radius:10px;padding:1px 7px;
-      border:1px solid #fef9c3;box-shadow:0 2px 8px rgba(250,204,21,.45);
+    .tier-pill.visible{display:inline-flex}
+    .tier-pill.ecg-below-mid{margin-top:6px;align-self:flex-end;transform:translateY(5px)}
+    .tier-pill.inline-tag{margin-inline-start:4px;transform:translateY(-1px)}
+
+    .tier-pill.tier-base{
+      background:linear-gradient(135deg,#f59e0b 0%,#d97706 55%,#92400e 100%);
+      color:#fffbeb;border:1px solid #fcd34d;box-shadow:0 2px 9px rgba(180,83,9,.45);
     }
-    @keyframes goldShineMove{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+    .tier-pill.tier-pro{
+      background:linear-gradient(135deg,#f8fafc 0%,#cbd5e1 55%,#64748b 100%);
+      color:#0f172a;border:1px solid #ffffff;box-shadow:0 2px 9px rgba(148,163,184,.5);
+    }
+    .tier-pill.tier-max{
+      background:linear-gradient(125deg,#fef08a 0%,#facc15 35%,#eab308 75%,#fef9c3 100%);
+      color:#1a1400;border:1px solid #fef9c3;box-shadow:0 2px 10px rgba(250,204,21,.55);
+    }
+
+    .pro-icon-tier-base{
+      background:linear-gradient(135deg,#f59e0b 0%,#d97706 55%,#92400e 100%) !important;
+      color:#fffbeb !important;border:1.5px solid #fcd34d !important;
+      box-shadow:0 3px 12px rgba(180,83,9,.5) !important;
+    }
+    .pro-icon-tier-pro{
+      background:linear-gradient(135deg,#f8fafc 0%,#cbd5e1 55%,#64748b 100%) !important;
+      color:#0f172a !important;border:1.5px solid #ffffff !important;
+      box-shadow:0 3px 12px rgba(148,163,184,.55) !important;
+    }
+    .pro-icon-tier-max{
+      background:linear-gradient(125deg,#fef08a 0%,#facc15 35%,#eab308 75%,#fef9c3 100%) !important;
+      color:#1a1400 !important;border:1.5px solid #fef9c3 !important;
+      box-shadow:0 4px 16px rgba(250,204,21,.65) !important;
+    }
 
     .bottom-ecg-wave{position:absolute;bottom:2px;left:0;width:100%;height:20px;pointer-events:none;z-index:1;opacity:.75}
     .bottom-ecg-wave svg{width:100%;height:100%;fill:none;stroke:#ffffff;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
@@ -122,20 +136,20 @@
     .my-appts-btn{background:rgba(255,255,255,.22);color:#fff;backdrop-filter:blur(4px)}
     .user-acc-btn{background:rgba(255,255,255,.22);color:#fff;backdrop-filter:blur(4px)}
 
-    /* دائرة التنبيه الحمراء: أصغر والرقم متمركز للأسفل قليلاً */
+    /* دائرة التنبيه الحمراء: صغيرة والرقم متمركز للأسفل قليلاً */
     .red-count-badge{
       display:inline-flex;
       align-items:center;
       justify-content:center;
       text-align:center;
-      min-width:16px;
-      width:16px;
-      height:16px;
-      padding:2px 0 0 0;
+      min-width:15px;
+      width:15px;
+      height:15px;
+      padding:3px 0 0 0;
       border-radius:999px;
       background:#dc2626;
       color:#ffffff;
-      font-size:.64rem;
+      font-size:.6rem;
       font-weight:900;
       line-height:1;
       vertical-align:middle;
@@ -164,13 +178,28 @@
     .emerg-card.ambulance{background:linear-gradient(145deg,#ffffff,#f8fafc);color:#0f172a;border-color:#cbd5e1}
 
     .ads-showcase{display:block;position:relative;margin:8px auto 6px;border-radius:14px;overflow:hidden;border:1.5px solid #facc15;box-shadow:0 6px 18px rgba(202,138,4,.18);background:linear-gradient(135deg,#0f766e 0%,#0d9488 55%,#0284c7 100%);width:calc(100% - 28px);max-width:336px;aspect-ratio:16 / 9;user-select:none}
+    .ads-showcase.clickable-ad{cursor:pointer}
     .ads-empty-placeholder{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;text-align:center;color:#ffffff;pointer-events:none}
     .ads-empty-placeholder b{font-size:1.05rem;font-weight:900;letter-spacing:.3px}
     .ads-empty-placeholder small{font-size:.78rem;opacity:.92;margin-top:4px}
     .ads-full-media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:1;filter:none;z-index:2;display:none}
-    .ads-overlay-grad{position:relative;z-index:3;width:100%;height:100%;padding:8px 11px;display:none;flex-direction:column;justify-content:flex-end;background:linear-gradient(to top,rgba(4,12,11,.78) 0%,rgba(4,12,11,.28) 45%,transparent 75%);pointer-events:none}
-    .ads-title{font-size:.92rem;font-weight:800;color:#fff;margin-bottom:2px;line-height:1.25;text-shadow:0 1px 4px rgba(0,0,0,.95)}
-    .ads-body{font-size:.8rem;font-weight:600;color:#f8fafc;line-height:1.3;text-shadow:0 1px 4px rgba(0,0,0,.95)}
+
+    /* مواضع الكتابة التسعة داخل واجهة الإعلان */
+    .ads-overlay-grad{position:absolute;inset:0;z-index:3;width:100%;height:100%;padding:9px 11px;display:none;flex-direction:column;pointer-events:none}
+    .ads-overlay-grad.pos-top-right{justify-content:flex-start;align-items:flex-end;text-align:right;background:linear-gradient(to bottom,rgba(4,12,11,.72) 0%,transparent 65%)}
+    .ads-overlay-grad.pos-mid-right{justify-content:center;align-items:flex-end;text-align:right;background:linear-gradient(to left,rgba(4,12,11,.68) 0%,transparent 75%)}
+    .ads-overlay-grad.pos-bottom-right{justify-content:flex-end;align-items:flex-end;text-align:right;background:linear-gradient(to top,rgba(4,12,11,.78) 0%,rgba(4,12,11,.28) 45%,transparent 75%)}
+
+    .ads-overlay-grad.pos-top-center{justify-content:flex-start;align-items:center;text-align:center;background:linear-gradient(to bottom,rgba(4,12,11,.72) 0%,transparent 65%)}
+    .ads-overlay-grad.pos-mid-center{justify-content:center;align-items:center;text-align:center;background:rgba(4,12,11,.36)}
+    .ads-overlay-grad.pos-bottom-center{justify-content:flex-end;align-items:center;text-align:center;background:linear-gradient(to top,rgba(4,12,11,.78) 0%,rgba(4,12,11,.28) 45%,transparent 75%)}
+
+    .ads-overlay-grad.pos-top-left{justify-content:flex-start;align-items:flex-start;text-align:left;background:linear-gradient(to bottom,rgba(4,12,11,.72) 0%,transparent 65%)}
+    .ads-overlay-grad.pos-mid-left{justify-content:center;align-items:flex-start;text-align:left;background:linear-gradient(to right,rgba(4,12,11,.68) 0%,transparent 75%)}
+    .ads-overlay-grad.pos-bottom-left{justify-content:flex-end;align-items:flex-start;text-align:left;background:linear-gradient(to top,rgba(4,12,11,.78) 0%,rgba(4,12,11,.28) 45%,transparent 75%)}
+
+    .ads-title{font-size:.9rem;font-weight:800;color:#fff;margin-bottom:2px;line-height:1.25;text-shadow:0 1px 4px rgba(0,0,0,.95)}
+    .ads-body{font-size:.78rem;font-weight:600;color:#f8fafc;line-height:1.3;text-shadow:0 1px 4px rgba(0,0,0,.95)}
 
     .gold-ticker-bar{
       display:block;width:100%;margin:4px 0 10px;
@@ -191,12 +220,15 @@
 
     .bottom-cats-bar{position:fixed;bottom:0;left:0;right:0;background:linear-gradient(135deg,#0f766e 0%,#0d9488 100%);border-top:1px solid rgba(255,255,255,.22);display:flex;gap:7px;overflow-x:auto;padding:9px 12px 12px;z-index:140;box-shadow:0 -4px 18px rgba(15,118,110,.32);scrollbar-width:none}
     .bottom-cats-bar::-webkit-scrollbar{display:none}
-    .cat-indicator-bar{position:absolute;bottom:4px;height:3.5px;border-radius:4px;background:#fef08a;box-shadow:0 0 8px rgba(254,240,138,.85);transition:transform .3s cubic-bezier(.25,.8,.25,1),width .3s cubic-bezier(.25,.8,.25,1);pointer-events:none;z-index:3}
+    .cat-indicator-bar{position:absolute;bottom:4px;height:3.5px;border-radius:4px;background:#facc15;box-shadow:0 0 8px rgba(250,204,21,.85);transition:transform .3s cubic-bezier(.25,.8,.25,1),width .3s cubic-bezier(.25,.8,.25,1);pointer-events:none;z-index:3}
     .cat-pill{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:6px;background:#ffffff;color:#0f766e;border:1px solid rgba(15,118,110,.22);padding:7px 13px;border-radius:16px;white-space:nowrap;font-size:.84rem;font-weight:700;cursor:pointer;transition:background .25s,color .25s,transform .2s,box-shadow .25s;flex-shrink:0;box-shadow:0 2px 6px rgba(0,0,0,.1)}
     .cat-pill:active{transform:scale(.96)}
     .cat-pill .cat-motif{position:absolute;inset-inline-end:4px;bottom:-3px;width:24px;height:24px;color:#0f766e;opacity:.12;pointer-events:none;transition:opacity .25s,transform .25s}
-    .cat-pill .cat-ico{width:15px;height:15px;color:#0f766e;flex-shrink:0;opacity:1}
-    .cat-pill.active{background:#f0fdf9;color:#065f46;border-color:#facc15;font-weight:800;box-shadow:0 3px 10px rgba(0,0,0,.18)}
+    .cat-pill .cat-ico{width:15px;height:15px;color:#0f766e;flex-shrink:0;opacity:1;transition:color .25s,stroke .25s,transform .2s}
+    /* تحول أيقونة التصنيف النشط للأصفر المتناسق مع التطبيق */
+    .cat-pill.active{background:#f0fdf9;color:#065f46;border-color:#eab308;font-weight:800;box-shadow:0 3px 10px rgba(0,0,0,.18)}
+    .cat-pill.active .cat-ico{color:#eab308;stroke:#eab308;transform:scale(1.08)}
+    body.dark .cat-pill.active .cat-ico{color:#facc15;stroke:#facc15}
 
     .list{padding:0 15px;display:flex;flex-direction:column;gap:12px}
     .item-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:15px;box-shadow:var(--shadow);position:relative}
@@ -272,9 +304,8 @@
     .user-hero-top{display:flex;align-items:center;gap:11px}
     .user-avatar-badge{
       width:48px;height:48px;border-radius:14px;
-      background:linear-gradient(125deg,#fef08a 0%,#facc15 35%,#eab308 75%,#fef9c3 100%);
-      color:#1a1400;display:grid;place-items:center;
-      font-size:1.45rem;border:1.5px solid #fef9c3;box-shadow:0 2px 12px rgba(250,204,21,.55);flex-shrink:0;
+      background:#ffffff;color:#0f766e;display:grid;place-items:center;
+      font-size:1.45rem;border:1.5px solid rgba(255,255,255,.85);box-shadow:0 2px 10px rgba(0,0,0,.15);flex-shrink:0;
     }
     .serial-vault-box{
       background:rgba(234,179,8,.15);
@@ -394,12 +425,6 @@
       font-size:1.5rem;flex-shrink:0;border:1px solid rgba(255,255,255,.35);
       transition:all .25s ease;
     }
-    .pro-avatar-circle.gold-active{
-      background:linear-gradient(125deg,#fef08a 0%,#facc15 35%,#eab308 75%,#fef9c3 100%);
-      color:#1a1400;
-      border:1.5px solid #fef9c3;
-      box-shadow:0 4px 16px rgba(250,204,21,.65);
-    }
     .pro-hero-meta{flex:1;min-width:0}
     .pro-hero-name{font-size:1.05rem;font-weight:900;display:flex;align-items:center;gap:6px;flex-wrap:wrap;line-height:1.25}
     .pro-hero-spec{font-size:.82rem;opacity:.92;margin-top:2px}
@@ -490,17 +515,18 @@
             <button class="tool-btn" onclick="openPrivacyModal()" id="privacyTopBtn">🛡️ <span id="privacyTopTxt">الخصوصية</span></button>
           </div>
         </div>
-        <div class="logo-slot">
-          <span class="gold-shine-badge" id="headerProBadge"></span>
+        <div class="logo-slot" style="flex-direction:column;align-items:flex-end;">
           <div class="logo" id="heroEcgLogo" onclick="handleSecretLogoTap()">
             <svg viewBox="0 0 24 24"><polyline class="ecg" points="2 12 6 12 9 3 13 21 16 12 22 12"></polyline></svg>
           </div>
+          <span class="tier-pill ecg-below-mid" id="headerProBadge"></span>
         </div>
       </div>
 
       <div class="quick-nav-bar">
         <button class="bar-item portal-btn" onclick="openProPortal()" id="proPortalBtn">
-          <span id="proPortalTxt">🩺 بوابة المهنيين</span>
+          <span id="proPortalIcon">🩺</span>
+          <span id="proPortalTxt">بوابة المهنيين</span>
           <span class="red-count-badge" id="proBookingsBadge">0</span>
         </button>
         <button class="bar-item my-appts-btn" onclick="openMyAppointments()" id="myApptsBtn">
@@ -537,15 +563,15 @@
     </div>
   </section>
 
-  <!-- مساحة الإعلانات الرئيسية (رفع الإعلان من داخل واجهة المدير فقط) -->
-  <section class="ads-showcase" id="mainAdBox">
+  <!-- مساحة الإعلانات الرئيسية (رفع الإعلان من داخل واجهة المدير فقط مع مواضع الكتابة التسعة وفتح الرابط عند اللمس) -->
+  <section class="ads-showcase" id="mainAdBox" onclick="handleMainAdTap()">
     <div class="ads-empty-placeholder" id="adEmptyPlaceholder">
       <b>صحتي | SEHATI.dz</b>
       <small id="adPlaceholderSub">مساحة إعلانية للمؤسسات الصحية والصيدليات</small>
     </div>
     <img class="ads-full-media" id="adImgEl" src="" alt="" />
     <video class="ads-full-media" id="adVideoEl" autoplay muted loop playsinline></video>
-    <div class="ads-overlay-grad" id="adOverlayBox">
+    <div class="ads-overlay-grad pos-bottom-right" id="adOverlayBox">
       <div class="ads-title" id="adTitle"></div>
       <div class="ads-body" id="adDesc"></div>
     </div>
@@ -814,7 +840,7 @@
     </div>
   </div>
 
-  <!-- نافذة إدارة الإعلانات (تُفتح من واجهة المدير فقط مع رسائل تأكيد واضحة للرفع والحذف) -->
+  <!-- نافذة إدارة الإعلانات قبل الرفع (9 مواضع للكتابة + رابط يفتح عند لمس الإعلان) -->
   <div id="sehatiQuickModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.82);z-index:999999;padding:14px;overflow-y:auto;">
     <div style="max-width:440px;margin:24px auto;background:#102521;color:#fff;border:1px solid #1de9b6;border-radius:14px;padding:14px;font-size:13px;">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
@@ -830,11 +856,27 @@
       <label style="display:block;margin-bottom:8px;">أو اختر صورة من الهاتف (اختياري):
         <input id="sehatiQuickFile" type="file" accept="image/*" style="width:100%;margin-top:4px;color:#fff;">
       </label>
+      <label style="display:block;margin-bottom:8px;">رابط يفتح عند لمس الإعلان (خرائط، يوتيوب، إنستغرام...):
+        <input id="sehatiQuickClickUrl" type="url" placeholder="https://maps.google.com/... أو https://youtube.com/..." style="width:100%;margin-top:4px;padding:7px;border-radius:7px;border:1px solid #37474f;background:#091614;color:#fff;box-sizing:border-box;">
+      </label>
       <label style="display:block;margin-bottom:8px;">العنوان:
         <input id="sehatiQuickTitle" type="text" style="width:100%;margin-top:4px;padding:7px;border-radius:7px;border:1px solid #37474f;background:#091614;color:#fff;box-sizing:border-box;">
       </label>
       <label style="display:block;margin-bottom:8px;">الوصف:
         <input id="sehatiQuickDesc" type="text" style="width:100%;margin-top:4px;padding:7px;border-radius:7px;border:1px solid #37474f;background:#091614;color:#fff;box-sizing:border-box;">
+      </label>
+      <label style="display:block;margin-bottom:8px;">موضع الكتابة داخل الإعلان قبل الرفع:
+        <select id="sehatiQuickTextPos" style="width:100%;margin-top:4px;padding:7px;border-radius:7px;border:1px solid #37474f;background:#091614;color:#fff;box-sizing:border-box;">
+          <option value="top-right">أعلى اليمين</option>
+          <option value="mid-right">وسط اليمين</option>
+          <option value="bottom-right" selected>أسفل اليمين</option>
+          <option value="top-center">أعلى المركز</option>
+          <option value="mid-center">في المركز</option>
+          <option value="bottom-center">أسفل المركز</option>
+          <option value="top-left">أعلى اليسار</option>
+          <option value="mid-left">وسط اليسار</option>
+          <option value="bottom-left">أسفل اليسار</option>
+        </select>
       </label>
       <button id="sehatiQuickAdd" type="button" style="width:100%;background:#00bfa5;color:#051613;font-weight:bold;border:none;border-radius:9px;padding:9px;cursor:pointer;">إضافة ونشر الإعلان</button>
       <button id="sehatiQuickCancelEdit" type="button" style="display:none;width:100%;margin-top:6px;background:#37474f;color:#fff;font-weight:bold;border:none;border-radius:9px;padding:8px;cursor:pointer;">إلغاء التعديل</button>
@@ -1581,6 +1623,26 @@
       } catch (_) {}
     }
 
+    /* رسالة واتساب للمدير: "هناك جديد افتح حساب الادارة" عند تسجيل مهني أو مستخدم أو رفع طلب دواء */
+    function notifyAdminNewActivityWhatsApp() {
+      const waClean = String(window.adminConfig.wa || '213550000000').replace(/[^0-9]/g, '');
+      if (!waClean) return;
+      const msg = encodeURIComponent('هناك جديد افتح حساب الادارة');
+      const url = `https://wa.me/${waClean}?text=${msg}`;
+      try {
+        const win = window.open(url, '_blank', 'noopener,noreferrer');
+        if (!win) {
+          const a = document.createElement('a');
+          a.href = url;
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+        }
+      } catch (_) {}
+    }
+
     function markProBookingsAsChecked() {
       const activePro = resolveActiveProProfile();
       const relevantIds = activePro && activePro.id
@@ -1665,30 +1727,56 @@
       updateExternalAppIconBadge(externalTotalBadge);
     };
 
+    /* تحديث اسم المهني ولون باقته (نحاسي Base، فضي Pro، ذهبي Max) وموضع الباقة أسفل المنتصف بجانب ECG */
     window.updateHeaderProBadge = function() {
       const badge = document.getElementById('headerProBadge');
+      const proBtn = document.getElementById('proPortalBtn');
+      const proTxt = document.getElementById('proPortalTxt');
+      const proIcon = document.getElementById('proPortalIcon');
       const userPillWrap = document.getElementById('userAccPillWrap');
 
       if (userPillWrap) {
-        userPillWrap.classList.toggle('user-gold-pill', isUserAuthenticatedActive());
+        userPillWrap.classList.remove('user-gold-pill');
+      }
+
+      const activePro = resolveActiveProProfile();
+      const isProActive = Boolean(activePro && activePro.approved === true && getSubscriptionInfo(activePro).isActive);
+      const rawTier = String(activePro?.planTier || (activePro?.feat ? 'max' : 'pro')).toLowerCase();
+      const tierKey = rawTier === 'base' ? 'base' : (rawTier === 'max' ? 'max' : 'pro');
+
+      if (proBtn) {
+        proBtn.classList.remove('pro-icon-tier-base', 'pro-icon-tier-pro', 'pro-icon-tier-max');
+        if (isProActive) {
+          proBtn.classList.add(`pro-icon-tier-${tierKey}`);
+        }
+      }
+
+      if (proIcon) {
+        proIcon.textContent = isProActive ? '⭐' : '🩺';
+      }
+
+      if (proTxt) {
+        if (isProActive) {
+          const proDispName = getLocalizedField(activePro, 'nm') || activePro.nm_ar || activePro.ph || tr('proBtn');
+          proTxt.textContent = proDispName;
+        } else {
+          proTxt.textContent = tr('proBtn');
+        }
       }
 
       if (!badge) return;
-      const activePro = resolveActiveProProfile();
-      const isProActive = Boolean(activePro && activePro.approved === true && getSubscriptionInfo(activePro).isActive);
+      badge.classList.remove('tier-base', 'tier-pro', 'tier-max', 'visible');
       if (isProActive) {
-        const tierKey = String(activePro.planTier || (activePro.feat ? 'max' : 'pro')).toUpperCase();
-        badge.textContent = tierKey;
-        badge.classList.add('visible');
+        badge.textContent = tierKey.toUpperCase();
+        badge.classList.add(`tier-${tierKey}`, 'visible');
       } else {
         badge.textContent = '';
-        badge.classList.remove('visible');
       }
     };
 
     const T = {
       ar: {
-        sub:'دليلك الصحي وحجز المواعيد في الجزائر', proBtn:'🩺 بوابة المهنيين', userAccBtn:'حسابي', myAppts:'📋 مواعيدي',
+        sub:'دليلك الصحي وحجز المواعيد في الجزائر', proBtn:'بوابة المهنيين', userAccBtn:'حسابي', myAppts:'📋 مواعيدي',
         medFab:'دوائي', privacyTop:'الخصوصية',
         featuredProTag:'مميز',
         adPlaceholderSub:'مساحة إعلانية للمؤسسات الصحية والصيدليات',
@@ -1751,13 +1839,13 @@
         planChooseLbl:'اختر باقة الاشتراك الشهري لتفعيل حسابك المهني:',
         planBaseTitle:'باقة Base',
         planBasePrice:'2000 DA / شهر',
-        planBaseDesc:'الظهور في الدليل العام والبحث حسب الولاية واستقبال المواعيد وتنظيم الدور (بدون علامة توثيق وبدون شارة مميز).',
+        planBaseDesc:'الظهور في الدليل العام والبحث حسب الولاية واستقبال المواعيد وتنظيم الدور (باقة نحاسية).',
         planProTitle:'باقة Pro',
         planProPrice:'2500 DA / شهر',
-        planProDesc:'جميع مزايا Base + علامة التوثيق الزرقاء الرسمية لزيادة ثقة المرضى ومصداقية الحساب.',
+        planProDesc:'جميع مزايا Base + علامة التوثيق الزرقاء الرسمية + شارة فضية.',
         planMaxTitle:'باقة Max',
         planMaxPrice:'3000 DA / شهر',
-        planMaxDesc:'جميع مزايا Pro + علامة التوثيق الرسمية + شارة «مميز» الذهبية مع أولوية الظهور في أعلى نتائج البحث.',
+        planMaxDesc:'جميع مزايا Pro + علامة التوثيق الرسمية + شارة ذهبية مع أولوية الظهور في أعلى نتائج البحث.',
         autoHours24:'24/24 ساعة',
         autoHoursFrom:'من الساعة',
         autoHoursTo:'إلى الساعة',
@@ -1873,6 +1961,380 @@
         medStatusRejected:'❌ مرفوض من الإدارة',
         medListTitle:'📋 طلبات بحث عن دواء غير متوفر (المعتمدة)', medNeedNameOrImg:'يرجى كتابة اسم الدواء أو إرفاق صورة له',
         medPostedMsg:'✅ تم إرسال طلبك بنجاح وهو الآن قيد مراجعة وموافقة المدير.', medUpdatedMsg:'✅ تم تعديل الطلب وإرساله للمراجعة', medDeletedMsg:'🗑️ تم حذف طلب البحث عن الدواء نهائياً', medNoReqs:'لا توجد طلبات أدوية معتمدة حتى الآن.'
+      },
+      fr: {
+        sub:'Votre guide santé et prise de RDV en Algérie', proBtn:'Espace Pro', userAccBtn:'Mon compte', myAppts:'📋 Mes RDV',
+        medFab:'Mon Médoc', privacyTop:'Confidentialité',
+        featuredProTag:'En vedette',
+        adPlaceholderSub:'Espace publicitaire pour cabinets, cliniques et pharmacies',
+        receiptBrand:'SEHATI.dz | صحتي',
+        receiptSub:'Reçu officiel de confirmation de rendez-vous',
+        receiptRankBanner:'Rang d’attente : #{rank}',
+        receiptTimeBanner:'Heure fixée : {time}',
+        receiptLblRank:'Rang',
+        receiptLblName:'Nom et prénom',
+        receiptLblPhone:'Téléphone patient',
+        receiptLblDate:'Date',
+        receiptLblTime:'Heure fixée',
+        receiptLblPlace:'Professionnel / Établissement',
+        receiptLblSpec:'Spécialité',
+        receiptLblAddr:'Adresse',
+        receiptLblProPhone:'Numéro du professionnel',
+        receiptFooter:'Merci de vous présenter à l’heure indiquée afin d’éviter l’attente.',
+        privacyTitle:'🛡️ Politique de confidentialité (Loi 18-07)',
+        privacyHtml:`
+          <h4>1. Cadre légal (Loi algérienne 18-07 & Google Play)</h4>
+          <p><b>SEHATI.dz</b> respecte la loi n° <b>18-07</b> relative à la protection des personnes physiques dans le traitement des données à caractère personnel en Algérie ainsi que les exigences Google Play Data Safety.</p>
+          <h4>2. Données traitées</h4>
+          <ul>
+            <li><b>RDV & Patient :</b> nom, prénom, téléphone, date, heure exacte et motif de visite.</li>
+            <li><b>Mon Médoc :</b> nom ou photo du médicament recherché, téléphone et remarques (soumis à validation de l’administrateur avant publication).</li>
+            <li><b>Professionnels de santé :</b> nom, spécialité, justificatif professionnel, adresse, horaires et coordonnées GPS.</li>
+          </ul>
+          <h4>3. Finalité & sécurité</h4>
+          <p>Les données servent uniquement à l’annuaire santé, la gestion des files d’attente et les notifications, protégées par des règles d’accès Firebase.</p>
+          <h4>4. Vos droits</h4>
+          <p>Vous pouvez effacer vos données locales et demandes enregistrées sur cet appareil via le bouton ci-dessous.</p>
+        `,
+        deleteLocalDataBtn:'🗑️ Effacer ma session et mes données locales',
+        localDataDeletedMsg:'✅ Données locales et session effacées',
+        adminAuthRequired:'⚠️ Connexion avec un compte administrateur Firebase requise',
+        adminLoginFailed:'❌ Droits administrateur refusés pour ce compte',
+        ecgSoundOn:'💓 Son ECG continu activé dans l’application',
+        ecgSoundOff:'🔇 Son ECG coupé',
+        phoneNotifNewApptTitle:'Nouvelle réservation SEHATI',
+        phoneNotifNewApptBody:'Nouvelle demande de {patient} le {date} à {time}.',
+        phoneNotifApprovedTitle:'Réservation approuvée',
+        phoneNotifApprovedBody:'Votre RDV chez {place} est confirmé • Rang #{rank} • Heure : {time}.',
+        phoneNotifReminderTitle:'⏰ Rappel de rendez-vous médical',
+        phoneNotifReminderBody:'Votre RDV chez {place} est dans {rem} ({time} • Rang #{rank}).',
+        search:'Rechercher un médecin, pharmacie, clinique, service ou wilaya...', emerg:"🚨 Numéros d'urgence (Appel direct)",
+        e1:'Protection Civile', e2:'Police', e3:'Gendarmerie', e4:'SAMU',
+        all:'Tout', fav:'Favoris', d:'Médecins', c:'Cliniques', p:'Pharmacies', h:'Hôpitaux', l:'Labos', g:'Dentistes', r:'Imagerie',
+        book:'📅 RDV', call:'📞 Appeler', map:'📍 Carte', feat:'En vedette', supFab:'Support & Pub',
+        empty:'Aucun résultat trouvé.',
+        verifiedLbl:'Compte vérifié', verifyAction:'✓ Certifier', unverifyAction:'Retirer badge',
+        deleteFinalBtn:'🗑️ Suppression totale',
+        proDeletedFinalMsg:'🗑️ Compte pro et toutes ses données supprimés (local + Firebase)',
+        userDeletedFinalMsg:'🗑️ Compte utilisateur et toutes ses données supprimés (local + Firebase)',
+        allProsPurgedMsg:'🧹 Tous les comptes pros et leurs données supprimés (local + Firebase)',
+        allUsersPurgedMsg:'🧹 Tous les comptes utilisateurs et leurs données supprimés (local + Firebase)',
+        noUsersRegistered:'Aucun compte utilisateur enregistré.',
+        supTitle:'💬 Support & Abonnements',
+        supPitch:'Bienvenue sur <b>SEHATI.dz</b>.<br>Pour toute assistance, activation de compte pro ou espace publicitaire, contactez l’administration sur WhatsApp :',
+        supWa:'💬 Contacter l’administration sur WhatsApp',
+        planChooseLbl:'Choisissez votre formule mensuelle après inscription :',
+        planBaseTitle:'Pack Base',
+        planBasePrice:'2000 DA / mois',
+        planBaseDesc:'Visibilité dans l’annuaire par wilaya, réception des RDV et gestion du rang (pack bronze).',
+        planProTitle:'Pack Pro',
+        planProPrice:'2500 DA / mois',
+        planProDesc:'Tous les avantages Base + badge officiel vérifié bleu + badge argent.',
+        planMaxTitle:'Pack Max',
+        planMaxPrice:'3000 DA / mois',
+        planMaxDesc:'Tous les avantages Pro + badge vérifié + badge or et priorité en tête des recherches.',
+        autoHours24:'24h/24',
+        autoHoursFrom:'De',
+        autoHoursTo:'À',
+        daySat:'Sam', daySun:'Dim', dayMon:'Lun', dayTue:'Mar', dayWed:'Mer', dayThu:'Jeu', dayFri:'Ven',
+        bookTitle:'📅 Prendre un rendez-vous médical', lblName:'Nom et prénom *', lblPhone:'Téléphone de confirmation (obligatoire) *',
+        lblDate:'Date souhaitée (1 RDV par jour) *', lblPeriod:'Créneau & heure exacte (1 RDV/jour matin ou soir) *',
+        lblExactTime:'Heure exacte souhaitée *',
+        workingHoursLbl:'🕒 Horaires du praticien : {hours}',
+        pastDateOrDoctorEndedMsg:'⛔ Ce jour ou l’horaire du praticien ({hours}) est déjà passé ! La réservation suivante est disponible le lendemain (<b>{nextDate}</b>) ou jours suivants.',
+        alreadyBookedDayMsg:'⚠️ Vous avez déjà un RDV enregistré le <b>{date}</b> ! Un seul RDV par jour est autorisé (matin ou soir) ; choisissez le lendemain.',
+        timeTakenMsg:'⚠️ L’heure <b>{time}</b> est déjà réservée le <b>{date}</b>. Choisissez un créneau disponible :',
+        availableSlotsTitle:'✅ Créneaux disponibles le {date} (cliquez pour choisir) :',
+        noSlotsLeftMsg:'❌ Aucun créneau libre ce jour selon les horaires. Choisissez le lendemain.',
+        lblNote:'Motif de visite / Service (optionnel)', confirmBook:'✅ Confirmer la demande de RDV',
+        myApptsTitle:'📋 Mes RDV et compte à rebours',
+        myApptsLockedNotice:'🔒 Les RDV et le compte à rebours s’affichent pour le compte connecté. Connectez-vous avec votre téléphone et mot de passe.',
+        goLoginBtn:'Connexion par téléphone et mot de passe',
+        noApptsFound:'Aucun RDV enregistré pour votre compte actuellement.',
+        rankLabel:'Rang', confirmedBadge:'✅ Approuvé • Sur la liste', rejectedBadge:'❌ Non confirmé', pendingBadge:'⏳ En attente de confirmation',
+        arrivalTimeMsg:'⏰ Heure fixée pour votre venue : {time} (pour éviter l’attente en salle)',
+        waitDoctorTimeMsg:'⏰ Heure proposée : {time} — le praticien peut l’accepter ou la modifier avant de valider.',
+        countdownLeftLbl:'⏳ Temps restant : {rem}',
+        countdownArrivedLbl:'🔔 C’est l’heure de votre rendez-vous !',
+        countdownPassedLbl:'✔️ Heure du rendez-vous passée',
+        downloadReceiptBtn:'📥 Télécharger le reçu officiel',
+        receiptDownloaded:'✅ Reçu du rendez-vous téléchargé !',
+        queuePreview:'📌 Rang estimé selon l’ordre d’inscription le <b>{date}</b> : <b>N° #{rank}</b> ({count} inscrit(s) ce jour).',
+        proRankReminder:'📌 Rappel de file : patient rang <b>#{rank}</b> le <b>{date}</b> • Heure proposée par le patient : <b>{patientTime}</b> (conseillée : <b>{suggested}</b>) — acceptez ou modifiez l’heure avant de valider.',
+        proRankLateWarn:'⚠️ Alerte logique : le patient a le rang #{rank}, mais l’heure choisie ({time}) est tardive ! Privilégiez un créneau plus tôt (ex : {suggested}).',
+        proTitle:'🩺 Espace Médecins, Pharmacies & Cliniques', tabLogin:'Connexion', tabRegister:'Rejoignez-nous', tabProForgot:'Mot de passe oublié ?',
+        loginPhone:'Téléphone professionnel *', loginPass:'Mot de passe *', loginBtn:'Accéder au tableau de bord',
+        btnProForgotShortcut:'🔑 Mot de passe oublié ? Récupérer avec le n° de série',
+        proForgotNotice:'🔑 Saisissez votre téléphone professionnel et votre numéro de série pour réinitialiser le mot de passe.',
+        lblProForgotPhone:'Téléphone professionnel enregistré *',
+        lblProForgotSerial:'Numéro de série professionnel *',
+        lblProForgotNewPass:'Nouveau mot de passe (6 car. min) *',
+        btnProResetPass:'🔄 Réinitialiser et accéder au compte',
+        proSerialTitleLbl:'🔐 Numéro de série de votre compte professionnel',
+        proSerialCopiedMsg:'✅ Numéro de série pro copié ! Conservez-le en sécurité.',
+        proSerialWarnNote:'⚠️ <b>Important :</b> Copiez et conservez ce numéro de série ; il est requis si vous oubliez votre mot de passe professionnel.',
+        proInvalidSerialReset:'❌ Téléphone professionnel ou numéro de série invalide',
+        proPhoneAlreadyExists:'⚠️ Ce numéro professionnel est déjà inscrit. Connectez-vous ou utilisez Mot de passe oublié.',
+        proAccountCreatedSerialMsg:'✅ Compte pro créé ! Votre n° de série est {serial} — copiez-le et gardez-le.',
+        regType:'Type d’établissement (auto) *', regOptD:'Médecin (Cabinet privé)', regOptP:'Pharmacie', regOptC:'Clinique pluridisciplinaire',
+        regOptL:'Laboratoire d’analyses', regOptG:'Chirurgien-dentiste', regOptR:'Centre d’imagerie / Radio', regOptH:'Hôpital',
+        regName:'Nom du médecin, pharmacie ou clinique *', regSpec:'Spécialité *', regServices:'Services proposés *',
+        regAddr:'Adresse et Wilaya *',
+        lblRegProof:'🪪 Justificatif professionnel (obligatoire contre l’usurpation) *',
+        lblRegProofHint:'Joignez une photo claire d’un document prouvant votre statut professionnel (ex. : carte de l’Ordre / médecin, agrément, registre de commerce pharmacie/labo, ou diplôme de spécialité).',
+        toastProofRequired:'⚠️ Veuillez joindre une photo du justificatif professionnel (carte médecin/Ordre, agrément, registre de commerce ou diplôme)',
+        regHours:'Horaires d’ouverture (sélection auto) *', regPhone:'Téléphone professionnel *',
+        regPass:'Mot de passe (6 caractères min.) *', regBtn:'Envoyer la demande',
+        dashAppts:'Rendez-vous', dashEdit:'Profil & Carte', saveProfileBtn:'💾 Enregistrer les modifications', logoutBtn:'🚪 Déconnexion',
+        btnShareLocReg:'Partager ma position sur la carte', btnShareLocEdit:'Mettre à jour ma position GPS automatiquement',
+        locFetching:'⏳ Localisation GPS en cours...', locUpdatedAuto:'✅ Position mise à jour automatiquement dans votre compte !',
+        locCaptured:'✅ Coordonnées enregistrées', locNotSet:'Position carte non définie', locUnsupported:'Géolocalisation indisponible',
+        kpiTotal:'Total RDV', kpiConfirmed:'Confirmés', kpiPending:'En attente',
+        subDurationLbl:'Pack & Durée', subCountdownLbl:'Compte à rebours restant', subExpiresLbl:'Date d’expiration',
+        subStatusLbl:'Statut de l’abonnement', subInactive:'Non activé', subExpired:'Expiré',
+        plan1m:'1 mois (30 jours)', plan3m:'3 mois (90 jours)', plan6m:'6 mois (180 jours)', plan12m:'1 an (365 jours)',
+        daysUnit:'j', hoursUnit:'h', minsUnit:'min',
+        lastWeekWarn:'⚠️ <b>Alerte importante :</b> Votre abonnement expire bientôt (reste <b>{rem}</b>). Contactez l’administration sur WhatsApp pour renouveler.',
+        renewContactBtn:'💬 Contacter l’administration sur WhatsApp',
+        lockedSubChangeMsg:'🔒 <b>Votre abonnement est actif ({plan}).</b><br>La modification directe de la formule est verrouillée ; pour changer d’abonnement, contactez à nouveau l’administration sur WhatsApp :',
+        lockedSubChangeBtn:'💬 Demander un changement via WhatsApp',
+        postRegSelectPlanBtn:'💬 Contacter l’administration sur WhatsApp',
+        postRegSavedTierMsg:'✅ Formule {plan} enregistrée sur votre compte en attente d’activation.',
+        noProAppts:'Aucun rendez-vous enregistré pour le moment.',
+        confirmTimeBtn:'✅ Valider l’heure & approuver',
+        toastFillReq:'Veuillez remplir correctement les champs requis',
+        toastPhoneRequired:'Veuillez saisir un numéro de téléphone valide',
+        toastLoginRequiredForBook:'Veuillez vous connecter avec votre téléphone et mot de passe pour réserver',
+        toastPassShort:'Le mot de passe doit contenir au moins 4 caractères',
+        toastProPassShort:'Le mot de passe pro doit contenir au moins 6 caractères',
+        toastBooked:'✅ RDV enregistré le {date} à {time} ! Votre rang est #{rank}',
+        toastTimeSaved:'✅ Heure validée et RDV approuvé pour le patient !',
+        toastEnterTime:'Veuillez sélectionner l’heure exacte (HH:MM) avant de valider',
+        toastProfileSaved:'✅ Informations et position mises à jour !',
+        toastLoggedOut:'Déconnexion effectuée',
+        defaultAdText:'Multipliez vos patients ! Affichez votre cabinet, pharmacie ou laboratoire sur l’accueil de SEHATI.',
+        uModalTitle:'👤 Compte utilisateur', uTabLogin:'Connexion', uTabRegister:'Nouveau compte', uTabForgot:'Mot de passe oublié ?',
+        uLblLoginPhone:'Numéro de téléphone *', uLblLoginPass:'Mot de passe *', uBtnLogin:'Connexion',
+        uBtnOpenForgotShortcut:'🔑 Mot de passe oublié ? Récupérer avec le n° de série',
+        uLblRegName:'Nom et prénom *', uLblRegPhone:'Numéro de téléphone *', uLblRegPass:'Créer un mot de passe (4 car. min) *',
+        uBtnRegister:'Créer le compte',
+        uForgotNotice:'🔑 Saisissez votre numéro de téléphone et le numéro de série copié depuis votre compte pour réinitialiser le mot de passe.',
+        uLblForgotPhone:'Numéro de téléphone enregistré *', uLblForgotSerial:'Numéro de série du compte *', uLblForgotNewPass:'Nouveau mot de passe *',
+        uBtnResetPass:'🔄 Réinitialiser et se connecter',
+        uSerialTitleLbl:'🔐 Numéro de série de votre compte',
+        uBtnCopySerial:'📋 Copier',
+        uSerialCopiedMsg:'✅ Numéro de série copié ! Conservez-le en cas d’oubli du mot de passe.',
+        uSerialWarnNote:'⚠️ <b>Important :</b> Copiez et conservez ce numéro de série ; il est requis si vous oubliez votre mot de passe.',
+        uAccountCreatedSerialMsg:'✅ Compte créé ! Votre n° de série est {serial} — copiez-le et gardez-le.',
+        uInvalidCredentials:'❌ Numéro de téléphone ou mot de passe incorrect',
+        uInvalidSerialReset:'❌ Numéro de téléphone ou numéro de série invalide',
+        uPhoneAlreadyExists:'⚠️ Ce numéro est déjà inscrit. Connectez-vous ou utilisez Mot de passe oublié.',
+        uTabEditTxt:'Modifier compte', uTabApptsTxt:'Mes RDV', uTabMedsTxt:'Archive Médocs',
+        uLblEditFullName:'Nom et prénom', uLblEditPhone:'Téléphone *', uLblEditNewPass:'Nouveau mot de passe (optionnel)',
+        uBtnSaveEdit:'💾 Enregistrer', uBtnLogout:'🚪 Déconnexion', uSavedMsg:'✅ Profil mis à jour',
+        uNoArchAppts:'Aucun RDV dans votre archive.', uNoArchMeds:'Aucune recherche de médicament dans votre archive.',
+        medModalTitle:'💊 Mon Médoc — Recherche de médicament indisponible',
+        medModerationNotice:'🛡️ Pour protéger la communauté, chaque demande est examinée et approuvée par l’administrateur avant publication publique.',
+        medSubmittedBannerMsg:'✅ Votre demande a bien été envoyée et elle est désormais <b>en cours d’examen et de validation par l’administrateur</b>.',
+        medCreateToggleTxt:'Créer une recherche de médicament',
+        medCancelFormBtn:'✕ Annuler',
+        medLblName:'Nom du médicament (optionnel si photo)',
+        medLblImg:'Photo du médicament (optionnel si nom)', medLblPhone:'Téléphone de contact *',
+        medLblNote:'Remarque rapide (auto ou saisie)', medSubmitBtn:'📢 Envoyer pour validation et publication',
+        medUpdateBtn:'💾 Enregistrer la modification',
+        medEditBtnTxt:'Modifier', medDelBtnTxt:'Supprimer',
+        medStatusPending:'⏳ En attente de validation',
+        medStatusApproved:'✅ Publié',
+        medStatusRejected:'❌ Refusé par l’admin',
+        medListTitle:'📋 Recherches de médicaments approuvées', medNeedNameOrImg:'Indiquez le nom ou la photo du médicament',
+        medPostedMsg:'✅ Demande envoyée ! Elle est en cours de validation par l’administrateur.', medUpdatedMsg:'✅ Demande modifiée et soumise à validation', medDeletedMsg:'🗑️ Recherche supprimée définitivement', medNoReqs:'Aucune demande approuvée pour le moment.'
+      },
+      en: {
+        sub:'Your health directory & appointment booking in Algeria', proBtn:'Pro Portal', userAccBtn:'My Account', myAppts:'📋 My Appts',
+        medFab:'My Meds', privacyTop:'Privacy',
+        featuredProTag:'Featured',
+        adPlaceholderSub:'Advertising space for clinics, hospitals, and pharmacies',
+        receiptBrand:'SEHATI.dz | صحتي',
+        receiptSub:'Official Medical Appointment Receipt',
+        receiptRankBanner:'Queue Rank: #{rank}',
+        receiptTimeBanner:'Scheduled Time: {time}',
+        receiptLblRank:'Rank',
+        receiptLblName:'Full Name',
+        receiptLblPhone:'Patient Phone',
+        receiptLblDate:'Date',
+        receiptLblTime:'Scheduled Time',
+        receiptLblPlace:'Professional / Facility',
+        receiptLblSpec:'Specialty',
+        receiptLblAddr:'Address',
+        receiptLblProPhone:'Professional Phone',
+        receiptFooter:'Please arrive at the scheduled time above to avoid waiting.',
+        privacyTitle:'🛡️ Privacy Policy & Data Protection (Law 18-07)',
+        privacyHtml:`
+          <h4>1. Legal Framework (Algerian Law 18-07 & Google Play)</h4>
+          <p><b>SEHATI.dz</b> follows Algerian Personal Data Protection Law <b>18-07</b> and Google Play Data Safety requirements.</p>
+          <h4>2. Data Processed</h4>
+          <ul>
+            <li><b>Appointments:</b> full name, phone number, preferred date, exact time, and visit reason.</li>
+            <li><b>My Meds:</b> medicine name or photo, contact phone, and search notes (reviewed & approved by Admin before public listing).</li>
+            <li><b>Health Professionals:</b> facility name, specialty, credential proof, address, working hours, and map coordinates.</li>
+          </ul>
+          <h4>3. Purpose & Security</h4>
+          <p>Data is used solely to operate the directory, appointment queue, and alerts under Firebase access rules, without selling data to third parties.</p>
+          <h4>4. Data Deletion</h4>
+          <p>You can clear local session and request data on this device anytime using the button below.</p>
+        `,
+        deleteLocalDataBtn:'🗑️ Clear Session & Local Requests',
+        localDataDeletedMsg:'✅ Local session and request data cleared',
+        adminAuthRequired:'⚠️ Verified Firebase administrator account required',
+        adminLoginFailed:'❌ Administrator privileges denied for this account',
+        ecgSoundOn:'💓 Continuous ECG monitor sound enabled in app',
+        ecgSoundOff:'🔇 ECG sound muted',
+        phoneNotifNewApptTitle:'New Booking on SEHATI',
+        phoneNotifNewApptBody:'New booking from {patient} on {date} at {time}.',
+        phoneNotifApprovedTitle:'Booking Approved',
+        phoneNotifApprovedBody:'Your booking at {place} is confirmed • Rank #{rank} • Time: {time}.',
+        phoneNotifReminderTitle:'⏰ Upcoming Appointment Reminder',
+        phoneNotifReminderBody:'Your appointment at {place} is in {rem} ({time} • Rank #{rank}).',
+        search:'Search doctor, pharmacy, clinic, service, or wilaya...', emerg:"🚨 Emergency Numbers (Direct Call)",
+        e1:'Civil Protection', e2:'Police', e3:'Gendarmerie', e4:'Ambulance',
+        all:'All', fav:'Favorites', d:'Doctors', c:'Clinics', p:'Pharmacies', h:'Hospitals', l:'Labs', g:'Dentists', r:'Radiology',
+        book:'📅 Book', call:'📞 Call', map:'📍 Map', feat:'Featured', supFab:'Support & Ads',
+        empty:'No matching results found.',
+        verifiedLbl:'Verified Account', verifyAction:'✓ Verify Account', unverifyAction:'Unverify',
+        deleteFinalBtn:'🗑️ Permanent Full Delete',
+        proDeletedFinalMsg:'🗑️ Pro account and all associated records deleted (local + Firebase)',
+        userDeletedFinalMsg:'🗑️ User account and all associated records deleted (local + Firebase)',
+        allProsPurgedMsg:'🧹 All pro accounts and records permanently deleted (local + Firebase)',
+        allUsersPurgedMsg:'🧹 All user accounts and records permanently deleted (local + Firebase)',
+        noUsersRegistered:'No registered user accounts found.',
+        supTitle:'💬 Support & Subscriptions',
+        supPitch:'Welcome to <b>SEHATI.dz</b>.<br>For support, professional activation, or advertising inquiries, message administration on WhatsApp:',
+        supWa:'💬 Message Admin on WhatsApp',
+        planChooseLbl:'Choose Monthly Subscription Plan (After Registration):',
+        planBaseTitle:'Base Plan',
+        planBasePrice:'2000 DA / mo',
+        planBaseDesc:'Public directory visibility by wilaya, appointment receiving & queue management (bronze tier).',
+        planProTitle:'Pro Plan',
+        planProPrice:'2500 DA / mo',
+        planProDesc:'All Base features + official blue verified badge + silver tier styling.',
+        planMaxTitle:'Max Plan',
+        planMaxPrice:'3000 DA / mo',
+        planMaxDesc:'All Pro features + verified badge + gold tier styling with top search priority.',
+        autoHours24:'24/24',
+        autoHoursFrom:'From',
+        autoHoursTo:'To',
+        daySat:'Sat', daySun:'Sun', dayMon:'Mon', dayTue:'Tue', dayWed:'Wed', dayThu:'Thu', dayFri:'Fri',
+        bookTitle:'📅 Book a Medical Appointment', lblName:'Full Name *', lblPhone:'Phone Number for Confirmation (Required) *',
+        lblDate:'Preferred Date (1 booking per day) *', lblPeriod:'Shift & Exact Hour (1 booking/day AM or PM) *',
+        lblExactTime:'Preferred Exact Hour *',
+        workingHoursLbl:'🕒 Practitioner working hours: {hours}',
+        pastDateOrDoctorEndedMsg:'⛔ This date or practitioner schedule ({hours}) has already passed! Booking is available on the next day (<b>{nextDate}</b>) or upcoming days.',
+        alreadyBookedDayMsg:'⚠️ You already have an appointment on <b>{date}</b>! Only 1 booking per day is allowed (AM or PM); choose the next day.',
+        timeTakenMsg:'⚠️ Time <b>{time}</b> is already booked on <b>{date}</b>. Pick an available slot below:',
+        availableSlotsTitle:'✅ Available slots on {date} (tap to select):',
+        noSlotsLeftMsg:'❌ No open slots left on this date within working hours. Choose the next day.',
+        lblNote:'Visit Reason / Service (Optional)', confirmBook:'✅ Confirm Appointment Request',
+        myApptsTitle:'📋 My Appointments & Countdown',
+        myApptsLockedNotice:'🔒 Appointments and countdown appear when signed in. Sign in with your phone number and password.',
+        goLoginBtn:'Sign In with Phone & Password',
+        noApptsFound:'No appointments found for your account yet.',
+        rankLabel:'Rank', confirmedBadge:'✅ Approved • On List', rejectedBadge:'❌ Not Confirmed', pendingBadge:'⏳ Pending Approval',
+        arrivalTimeMsg:'⏰ Scheduled arrival time: {time} (to avoid waiting in the lobby)',
+        waitDoctorTimeMsg:'⏰ Proposed hour: {time} — the professional can accept or adjust it before approving.',
+        countdownLeftLbl:'⏳ Time remaining: {rem}',
+        countdownArrivedLbl:'🔔 It is time for your appointment!',
+        countdownPassedLbl:'✔️ Appointment time has passed',
+        downloadReceiptBtn:'📥 Download Official Receipt',
+        receiptDownloaded:'✅ Appointment receipt downloaded!',
+        queuePreview:'📌 Estimated first-come queue rank on <b>{date}</b>: <b>#{rank}</b> ({count} registered on this day).',
+        proRankReminder:'📌 Queue Reminder: Patient rank <b>#{rank}</b> on <b>{date}</b> • Patient proposed <b>{patientTime}</b> (suggested for rank: <b>{suggested}</b>) — accept or adjust the hour before approving.',
+        proRankLateWarn:'⚠️ Logic Warning: Patient rank is #{rank}, yet selected hour ({time}) is late! Consider an earlier time matching their rank (e.g. {suggested}).',
+        proTitle:'🩺 Doctors, Pharmacies & Clinics Portal', tabLogin:'Sign In', tabRegister:'Join Us', tabProForgot:'Forgot Password?',
+        loginPhone:'Professional Phone *', loginPass:'Password *', loginBtn:'Enter Dashboard',
+        btnProForgotShortcut:'🔑 Forgot password? Recover with Serial Number',
+        proForgotNotice:'🔑 Enter your professional phone number and serial code to set a new password immediately.',
+        lblProForgotPhone:'Registered Professional Phone *',
+        lblProForgotSerial:'Professional Serial Number *',
+        lblProForgotNewPass:'New Password (min 6 chars) *',
+        btnProResetPass:'🔄 Set New Password & Sign In',
+        proSerialTitleLbl:'🔐 Your Professional Account Serial Number',
+        proSerialCopiedMsg:'✅ Pro serial number copied! Keep it safe to recover your account.',
+        proSerialWarnNote:'⚠️ <b>Important:</b> Copy and save this serial number; you will need it if you forget your professional account password.',
+        proInvalidSerialReset:'❌ Professional phone number or serial number does not match',
+        proPhoneAlreadyExists:'⚠️ This professional phone is already registered. Sign in or use Forgot Password.',
+        proAccountCreatedSerialMsg:'✅ Pro account created! Your serial number is {serial} — please copy and save it.',
+        regType:'Facility Type (Auto) *', regOptD:'Doctor (Private Clinic)', regOptP:'Pharmacy', regOptC:'Multi-specialty Clinic',
+        regOptL:'Medical Lab', regOptG:'Dentist', regOptR:'Radiology Center', regOptH:'Hospital',
+        regName:'Doctor, Pharmacy, or Clinic Name *', regSpec:'Specialty *', regServices:'Services Offered *',
+        regAddr:'Address & Wilaya *',
+        lblRegProof:'🪪 Professional Credential Proof (Required to Prevent Impersonation) *',
+        lblRegProofHint:'Upload a clear photo proving your professional status (e.g., Medical Syndicate/Doctor ID, Accreditation, Pharmacy/Lab Commercial Register, or Specialty Certificate).',
+        toastProofRequired:'⚠️ Please attach a photo of your professional proof (Doctor/Syndicate ID, Accreditation, Commercial Register, or Specialty Certificate)',
+        regHours:'Working Hours (Auto Picker) *', regPhone:'Professional Phone *',
+        regPass:'Password (min. 6 chars) *', regBtn:'Submit Request',
+        dashAppts:'Appointments', dashEdit:'Profile & Map', saveProfileBtn:'💾 Save Changes', logoutBtn:'🚪 Sign Out',
+        btnShareLocReg:'Share My Location on Maps', btnShareLocEdit:'Auto-Update & Share My Map Location',
+        locFetching:'⏳ Detecting GPS location...', locUpdatedAuto:'✅ Location updated automatically in your profile!',
+        locCaptured:'✅ Coordinates captured', locNotSet:'Map location not set yet', locUnsupported:'Geolocation unavailable or denied',
+        kpiTotal:'Total Appts', kpiConfirmed:'Confirmed', kpiPending:'Pending',
+        subDurationLbl:'Plan & Duration', subCountdownLbl:'Remaining Countdown', subExpiresLbl:'Expires On',
+        subStatusLbl:'Subscription Status', subInactive:'Not Activated', subExpired:'Expired',
+        plan1m:'1 Month (30 days)', plan3m:'3 Months (90 days)', plan6m:'6 Months (180 days)', plan12m:'1 Year (365 days)',
+        daysUnit:'d', hoursUnit:'h', minsUnit:'m',
+        lastWeekWarn:'⚠️ <b>Important Reminder:</b> Your subscription is ending soon (<b>{rem}</b> left). Message administration on WhatsApp to renew.',
+        renewContactBtn:'💬 Message Admin on WhatsApp',
+        lockedSubChangeMsg:'🔒 <b>Your subscription is currently active ({plan}).</b><br>Self-service plan switching is locked; to change your plan, contact administration again on WhatsApp:',
+        lockedSubChangeBtn:'💬 Request Plan Change on WhatsApp',
+        postRegSelectPlanBtn:'💬 Message Admin on WhatsApp',
+        postRegSavedTierMsg:'✅ Plan {plan} saved to your account pending activation.',
+        noProAppts:'No appointments booked yet.',
+        confirmTimeBtn:'✅ Confirm Hour & Approve',
+        toastFillReq:'Please fill in required fields properly',
+        toastPhoneRequired:'Please enter a valid phone number',
+        toastLoginRequiredForBook:'Please sign in with your phone number and password first to book an appointment',
+        toastPassShort:'Password must be at least 4 characters',
+        toastProPassShort:'Professional password must be at least 6 characters',
+        toastBooked:'✅ Appointment booked on {date} at {time}! Your rank is #{rank}',
+        toastTimeSaved:'✅ Exact time confirmed and appointment approved!',
+        toastEnterTime:'Please set the exact time (HH:MM) before approving',
+        toastProfileSaved:'✅ Profile and location updated!',
+        toastLoggedOut:'Signed out',
+        defaultAdText:'Grow your patient reach! Feature your clinic, pharmacy, or lab on the main screen of SEHATI.',
+        uModalTitle:'👤 User Account', uTabLogin:'Sign In', uTabRegister:'New Account', uTabForgot:'Forgot Password?',
+        uLblLoginPhone:'Phone Number *', uLblLoginPass:'Password *', uBtnLogin:'Sign In',
+        uBtnOpenForgotShortcut:'🔑 Forgot password? Recover with Serial Number',
+        uLblRegName:'Full Name *', uLblRegPhone:'Phone Number *', uLblRegPass:'Create Password (min 4 chars) *',
+        uBtnRegister:'Create Account',
+        uForgotNotice:'🔑 Enter your phone number and the serial code copied from your account to set a new password immediately.',
+        uLblForgotPhone:'Registered Phone Number *', uLblForgotSerial:'Account Serial Number *', uLblForgotNewPass:'New Password *',
+        uBtnResetPass:'🔄 Set New Password & Sign In',
+        uSerialTitleLbl:'🔐 Your Account Serial Number',
+        uBtnCopySerial:'📋 Copy',
+        uSerialCopiedMsg:'✅ Serial number copied! Keep it safe to recover your account if you forget your password.',
+        uSerialWarnNote:'⚠️ <b>Important:</b> Copy and save this serial number; you will need it to recover your account if you forget your password.',
+        uAccountCreatedSerialMsg:'✅ Account created! Your serial number is {serial} — please copy and save it.',
+        uInvalidCredentials:'❌ Incorrect phone number or password',
+        uInvalidSerialReset:'❌ Phone number or serial number does not match',
+        uPhoneAlreadyExists:'⚠️ This phone number is already registered. Sign in or use Forgot Password.',
+        uTabEditTxt:'Edit Account', uTabApptsTxt:'My Appts', uTabMedsTxt:'My Med Archive',
+        uLblEditFullName:'Full Name', uLblEditPhone:'Phone Number *', uLblEditNewPass:'New Password (optional)',
+        uBtnSaveEdit:'💾 Save Changes', uBtnLogout:'🚪 Sign Out', uSavedMsg:'✅ Account details updated',
+        uNoArchAppts:'No appointments in your archive yet.', uNoArchMeds:'No medicine requests in your archive yet.',
+        medModalTitle:'💊 My Meds — Search Unavailable Medicine',
+        medModerationNotice:'🛡️ To protect users from abusive content, every request is reviewed and approved by Admin before public listing.',
+        medSubmittedBannerMsg:'✅ Your request has been published to the review queue and is now <b>pending Admin review and approval</b> before public display.',
+        medCreateToggleTxt:'Create Medicine Search Request',
+        medCancelFormBtn:'✕ Cancel',
+        medLblName:'Medicine Name (optional if photo attached)',
+        medLblImg:'Medicine Photo (optional if name provided)', medLblPhone:'Contact Phone Number *',
+        medLblNote:'Quick Note (Auto or typed)', medSubmitBtn:'📢 Submit for Review & Publishing',
+        medUpdateBtn:'💾 Save Edited Request',
+        medEditBtnTxt:'Edit', medDelBtnTxt:'Delete',
+        medStatusPending:'⏳ Pending Admin Review',
+        medStatusApproved:'✅ Published',
+        medStatusRejected:'❌ Rejected by Admin',
+        medListTitle:'📋 Approved Unavailable Medicine Requests', medNeedNameOrImg:'Please enter medicine name or upload a photo',
+        medPostedMsg:'✅ Request submitted! It is now pending Admin review and approval.', medUpdatedMsg:'✅ Request updated and submitted for review', medDeletedMsg:'🗑️ Request permanently deleted', medNoReqs:'No approved medicine requests yet.'
       }
     };
 
@@ -1890,6 +2352,14 @@
 
     function renderVerifiedBadgeHtml(titleText = '') {
       return `<span class="fb-verify-badge" title="${titleText}"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#1877f2" d="M22.8 12l-2.1-2.5.4-3.2-3.2-.7-1.6-2.8L12 4.1 8.7 2.8 7.1 5.6 3.9 6.3l.4 3.2L2.2 12l2.1 2.5-.4 3.2 3.2.7 1.6 2.8L12 19.9l3.3 1.3 1.6-2.8 3.2-.7-.4-3.2L22.8 12z"/><path fill="#ffffff" d="M10.4 15.8l-3.1-3.1 1.4-1.4 1.7 1.7 4.8-4.8 1.4 1.4-6.2 6z"/></svg></span>`;
+    }
+
+    function renderTierBadgeHtml(item) {
+      if (!isAdminActivatedPro(item)) return '';
+      const rawTier = String(item.planTier || (item.feat ? 'max' : 'pro')).toLowerCase();
+      const tier = rawTier === 'base' ? 'base' : (rawTier === 'max' ? 'max' : 'pro');
+      const label = tier === 'max' ? tr('featuredProTag') : tier.toUpperCase();
+      return `<span class="tier-pill inline-tag tier-${tier} visible">${label}</span>`;
     }
 
     function tr(key, vars = {}) {
@@ -1929,7 +2399,6 @@
       syncEcgSoundLoop();
     };
 
-    /* فتح لوحة المدير: تُفتح الجلسة عند تسجيل الدخول وتُنهى عند الإغلاق */
     let logoTapCount = 0, logoTapTimer = null;
     async function handleSecretLogoTap() {
       logoTapCount++;
@@ -2175,21 +2644,21 @@
           title: tr('planBaseTitle'),
           price: tr('planBasePrice'),
           desc: tr('planBaseDesc'),
-          badges: ''
+          badges: `<span class="tier-pill inline-tag tier-base visible">Base</span>`
         },
         {
           key: 'pro',
           title: tr('planProTitle'),
           price: tr('planProPrice'),
           desc: tr('planProDesc'),
-          badges: renderVerifiedBadgeHtml(tr('verifiedLbl'))
+          badges: `${renderVerifiedBadgeHtml(tr('verifiedLbl'))} <span class="tier-pill inline-tag tier-pro visible">Pro</span>`
         },
         {
           key: 'max',
           title: tr('planMaxTitle'),
           price: tr('planMaxPrice'),
           desc: tr('planMaxDesc'),
-          badges: `${renderVerifiedBadgeHtml(tr('verifiedLbl'))} <span class="gold-shine-badge card-inline">${tr('featuredProTag')}</span>`
+          badges: `${renderVerifiedBadgeHtml(tr('verifiedLbl'))} <span class="tier-pill inline-tag tier-max visible">${tr('featuredProTag')}</span>`
         }
       ];
 
@@ -2330,7 +2799,6 @@
       document.getElementById('tagSub').textContent = tr('sub');
       document.getElementById('privacyTopTxt').textContent = tr('privacyTop');
       document.getElementById('adPlaceholderSub').textContent = tr('adPlaceholderSub');
-      document.getElementById('proPortalTxt').textContent = tr('proBtn');
       document.getElementById('userAccLabel').textContent = tr('userAccBtn');
       document.getElementById('myApptsLabel').textContent = tr('myAppts');
       document.getElementById('medFabText').textContent = tr('medFab');
@@ -3047,6 +3515,7 @@
       renderUserAccountModal();
       if (isAdminUnlocked) renderAdminDashboardAll();
       showToast(tr('uAccountCreatedSerialMsg', { serial: serialCode }));
+      notifyAdminNewActivityWhatsApp();
     }
 
     async function userLoginByPhone() {
@@ -3314,6 +3783,7 @@
       renderUserArchiveMeds();
       if (isAdminUnlocked) renderAdminDashboardAll();
       showToast(tr('medPostedMsg'));
+      notifyAdminNewActivityWhatsApp();
     }
 
     async function deleteMedicineRequest(reqId) {
@@ -4075,6 +4545,7 @@
       markProBookingsAsChecked();
       window.updateHeaderProBadge();
       showToast(tr('proAccountCreatedSerialMsg', { serial: serialCode }));
+      notifyAdminNewActivityWhatsApp();
       await showProDashboard();
     }
 
@@ -4251,11 +4722,13 @@
 
       const sub = getSubscriptionInfo(prof);
       const isProActive = prof.approved === true && sub.isActive;
+      const rawTier = String(prof.planTier || (prof.feat ? 'max' : 'pro')).toLowerCase();
+      const tierKey = rawTier === 'base' ? 'base' : (rawTier === 'max' ? 'max' : 'pro');
       const typeIcons = { d:'👨‍⚕️', p:'💊', c:'🏥', l:'🔬', g:'🦷', r:'🩻', h:'🏨' };
       const proIcon = typeIcons[prof.tp] || '🩺';
       const showVerBadge = prof.verified === true && isAdminActivatedPro(prof);
       const verBadge = showVerBadge ? renderVerifiedBadgeHtml(tr('verifiedLbl')) : '';
-      const proTagHtml = isProActive ? `<span class="gold-shine-badge card-inline">${getPlanDisplayInfo(prof.planTier || 'pro').name}</span>` : '';
+      const proTagHtml = isProActive ? `<span class="tier-pill inline-tag tier-${tierKey} visible">${tierKey === 'max' ? tr('featuredProTag') : tierKey.toUpperCase()}</span>` : '';
       const hasCoords = typeof prof.lat === 'number' && typeof prof.lng === 'number';
       const locText = hasCoords ? `${prof.lat}, ${prof.lng}` : tr('locNotSet');
       const dispName = getLocalizedField(prof, 'nm') || prof.nm_ar || prof.ph || '-';
@@ -4264,7 +4737,7 @@
 
       document.getElementById('proHeroBanner').innerHTML = `
         <div class="pro-hero-top">
-          <div class="pro-avatar-circle ${isProActive ? 'gold-active' : ''}">${proIcon}</div>
+          <div class="pro-avatar-circle ${isProActive ? `pro-icon-tier-${tierKey}` : ''}">${proIcon}</div>
           <div class="pro-hero-meta">
             <div class="pro-hero-name"><span>${dispName}</span> ${verBadge} ${proTagHtml}</div>
             <div class="pro-hero-spec">${dispSpec}</div>
@@ -4290,13 +4763,13 @@
         postRegPlansBox.style.display = 'none';
         lockedSubBox.style.display = 'block';
         lockedSubBox.innerHTML = `
-          <div>${tr('lockedSubChangeMsg', { plan: getPlanDisplayInfo(prof.planTier || 'pro').name })}</div>
+          <div>${tr('lockedSubChangeMsg', { plan: getPlanDisplayInfo(tierKey).name })}</div>
           <button type="button" onclick="openProWhatsAppStandard()" class="btn-primary" style="margin-top:8px;background:#16a34a;">${tr('lockedSubChangeBtn')}</button>
         `;
       } else {
         subBox.style.display = 'block';
         subBox.innerHTML = `📦 <b>${tr('subStatusLbl')}:</b> <span style="color:#b45309;font-weight:800;">${sub.label} (${sub.remainingText || tr('subInactive')})</span>`;
-        selectedProPlanTier = String(prof.planTier || 'pro').toLowerCase();
+        selectedProPlanTier = tierKey;
         postRegPlansBox.style.display = 'block';
         renderPostRegSubscriptionCards('proPostRegPlansBox');
         lockedSubBox.style.display = 'none';
@@ -4598,13 +5071,14 @@
         const sub = getSubscriptionInfo(acc);
         const activatedPro = isAdminActivatedPro(acc);
         const defaultMonths = Number(acc.subscriptionMonths || 1);
-        const chosenByProTier = String(acc.planTier || 'pro').toLowerCase();
+        const rawTier = String(acc.planTier || 'pro').toLowerCase();
+        const chosenByProTier = rawTier === 'base' ? 'base' : (rawTier === 'max' ? 'max' : 'pro');
         const isVer = acc.verified === true && activatedPro;
         const isMax = isProMaxTier(acc);
         return `
           <div class="appt-item">
             <header>
-              <span>${acc.nm_ar} ${isVer ? renderVerifiedBadgeHtml(tr('verifiedLbl')) : ''} ${isMax ? `<span class="gold-shine-badge card-inline">${tr('featuredProTag')}</span>` : ''}</span>
+              <span>${acc.nm_ar} ${isVer ? renderVerifiedBadgeHtml(tr('verifiedLbl')) : ''} ${isMax ? `<span class="tier-pill inline-tag tier-max visible">${tr('featuredProTag')}</span>` : ''}</span>
               <span class="status-badge ${activatedPro ? 'status-active' : 'status-pending'}">${activatedPro ? getPlanDisplayInfo(chosenByProTier).name : `⏳ اختار: ${getPlanDisplayInfo(chosenByProTier).name}`}</span>
             </header>
             <div>🩺 ${acc.sp_ar} | 📍 ${acc.ad_ar}</div>
@@ -5105,8 +5579,8 @@
               isVer = item.verified === true && activatedPro,
               isMax = isProMaxTier(item),
               verBadge = isVer ? renderVerifiedBadgeHtml(tr('verifiedLbl')) : '',
-              proCardBadge = isMax ? `<span class="gold-shine-badge card-inline">${tr('featuredProTag')}</span>` : '',
-              cardClasses = ['item-card'].filter(Boolean).join(' '),
+              proCardBadge = isMax ? renderTierBadgeHtml(item) : '',
+              cardClasses = ['item-card', isMax ? 'featured' : ''].filter(Boolean).join(' '),
               allowBook = item.canBook !== false && item.tp !== 'p' && item.tp !== 'h',
               hasPhone = item.ph && item.ph.trim().length > 3,
               mapLink = (typeof item.lat === 'number' && typeof item.lng === 'number') ? `https://maps.google.com/?q=${item.lat},${item.lng}` : `https://maps.google.com/?q=${encodeURIComponent(name + ' ' + addr + ' Algerie')}`,
@@ -5116,8 +5590,9 @@
       }).join('');
     };
 
-    /* نظام الإعلانات: رفع وعرض وحذف مع رسائل تأكيد واضحة */
+    /* نظام الإعلانات: 9 مواضع للكتابة قبل الرفع + فتح الرابط عند لمس الإعلان */
     (function() {
+      const adBox = document.getElementById("mainAdBox");
       const emptyPlaceholder = document.getElementById("adEmptyPlaceholder");
       const modal = document.getElementById("sehatiQuickModal");
       const closeB = document.getElementById("sehatiQuickClose");
@@ -5126,8 +5601,10 @@
       const secI = document.getElementById("sehatiQuickSec");
       const urlI = document.getElementById("sehatiQuickUrl");
       const filI = document.getElementById("sehatiQuickFile");
+      const clickUrlI = document.getElementById("sehatiQuickClickUrl");
       const titI = document.getElementById("sehatiQuickTitle");
       const desI = document.getElementById("sehatiQuickDesc");
+      const posSel = document.getElementById("sehatiQuickTextPos");
       const stE = document.getElementById("sehatiQuickStatus");
       const lstE = document.getElementById("sehatiQuickList");
 
@@ -5137,13 +5614,42 @@
       const titleEl = document.getElementById("adTitle");
       const descEl = document.getElementById("adDesc");
 
+      const VALID_POSITIONS = [
+        "top-right", "mid-right", "bottom-right",
+        "top-center", "mid-center", "bottom-center",
+        "top-left", "mid-left", "bottom-left"
+      ];
+
       let ads = JSON.parse(localStorage.getItem('sehati_ads_cache') || '[]'), dur = 6, idx = 0, timer = null, isBusy = false, editAdIdx = -1;
+      let currentActiveAdLink = "";
       window.sehatiAdsList = ads;
 
       function setAdStatusBanner(msg) {
         if (!stE) return;
         stE.textContent = msg;
         stE.style.display = msg ? "block" : "none";
+      }
+
+      function normalizeExternalLink(rawUrl) {
+        const s = String(rawUrl || '').trim();
+        if (!s) return "";
+        if (/^https?:\/\//i.test(s)) return s;
+        if (/^[a-z0-9.-]+\.[a-z]{2,}(\/.*)?$/i.test(s)) return "https://" + s;
+        return "";
+      }
+
+      window.handleMainAdTap = function() {
+        const targetLink = normalizeExternalLink(currentActiveAdLink);
+        if (targetLink) {
+          window.open(targetLink, "_blank", "noopener,noreferrer");
+        }
+      };
+
+      function applyTextPositionClass(posValue) {
+        if (!overlayEl) return;
+        const cleanPos = VALID_POSITIONS.includes(posValue) ? posValue : "bottom-right";
+        VALID_POSITIONS.forEach(p => overlayEl.classList.remove(`pos-${p}`));
+        overlayEl.classList.add(`pos-${cleanPos}`);
       }
 
       function isVideoFile(path, type) {
@@ -5179,6 +5685,8 @@
           clearTimeout(timer);
           timer = null;
         }
+        currentActiveAdLink = "";
+        if (adBox) adBox.classList.remove("clickable-ad");
         if (overlayEl) overlayEl.style.display = "none";
         if (emptyPlaceholder) emptyPlaceholder.style.display = "flex";
 
@@ -5203,6 +5711,8 @@
         titI.value = "";
         desI.value = "";
         if (urlI) urlI.value = "";
+        if (clickUrlI) clickUrlI.value = "";
+        if (posSel) posSel.value = "bottom-right";
         filI.value = "";
         addB.textContent = "إضافة ونشر الإعلان";
         if (cancelEditB) cancelEditB.style.display = "none";
@@ -5284,8 +5794,15 @@
         const a = validAds[idx];
         const mediaSrc = (a.url || a.media || a.video || a.image || "").trim();
         const hasText = Boolean((a.title || "").trim() || (a.description || "").trim());
+        const linkHref = normalizeExternalLink(a.clickUrl || a.linkUrl || "");
+
+        if (linkHref) {
+          currentActiveAdLink = linkHref;
+          if (adBox) adBox.classList.add("clickable-ad");
+        }
 
         if (hasText) {
+          applyTextPositionClass(a.textPosition || "bottom-right");
           if (emptyPlaceholder) emptyPlaceholder.style.display = "none";
           if (overlayEl) overlayEl.style.display = "flex";
           titleEl.textContent = (a.title || "").trim();
@@ -5337,9 +5854,10 @@
         lstE.innerHTML = ads.map((a, i) => {
           const mediaSrc = a.url || a.media || a.video || a.image || "";
           const kind = isVideoFile(mediaSrc, a.mediaType) ? "🎬" : "🖼️";
+          const linkMark = normalizeExternalLink(a.clickUrl || a.linkUrl || "") ? "🔗" : "";
           return `
             <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;background:#091815;border:1px solid #1f453e;border-radius:8px;padding:7px 9px;">
-              <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">#${i + 1} ${kind} ${a.title || a.description || "إعلان"}</span>
+              <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">#${i + 1} ${kind} ${linkMark} ${a.title || a.description || "إعلان"}</span>
               <div style="display:flex;align-items:center;gap:5px;flex-shrink:0;">
                 <button data-edit="${i}" type="button" style="background:#0284c7;color:#fff;border:none;border-radius:6px;padding:4px 9px;font-weight:bold;cursor:pointer;">تعديل</button>
                 <button data-del="${i}" type="button" style="background:#c62828;color:#fff;border:none;border-radius:6px;padding:4px 9px;font-weight:bold;cursor:pointer;">حذف</button>
@@ -5358,6 +5876,8 @@
             titI.value = target.title || "";
             desI.value = target.description || "";
             if (urlI) urlI.value = target.url || "";
+            if (clickUrlI) clickUrlI.value = target.clickUrl || target.linkUrl || "";
+            if (posSel) posSel.value = target.textPosition || "bottom-right";
             secI.value = Math.max(1, Number(target.durationSec || dur) || 6);
             filI.value = "";
             addB.textContent = "حفظ تعديل الإعلان";
@@ -5415,14 +5935,19 @@
 
           const titleVal = titI.value.trim();
           const descVal = desI.value.trim();
-          if (!mediaUrl && !titleVal && !descVal) {
-            throw new Error("أدخل عنواناً أو وصفاً أو رابط صورة/فيديو أو اختر صورة");
+          const clickLinkVal = clickUrlI ? clickUrlI.value.trim() : (prevAd?.clickUrl || "");
+          const textPositionVal = posSel ? posSel.value : (prevAd?.textPosition || "bottom-right");
+
+          if (!mediaUrl && !titleVal && !descVal && !clickLinkVal) {
+            throw new Error("أدخل عنواناً أو وصفاً أو رابطاً أو صورة/فيديو");
           }
 
           const updatedObj = {
             id: adId,
             title: titleVal,
             description: descVal,
+            clickUrl: clickLinkVal,
+            textPosition: textPositionVal,
             url: mediaUrl,
             image: mediaType === "image" ? mediaUrl : "",
             video: mediaType === "video" ? mediaUrl : "",
