@@ -1158,10 +1158,17 @@
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-    import { getFirestore, collection, getDocs, doc, getDoc, setDoc, updateDoc, deleteDoc, addDoc, query, where, writeBatch } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+    import { getFirestore, collection, getDocs, doc, getDoc, setDoc, deleteDoc, query, where, writeBatch } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
     import { getAuth, signInWithEmailAndPassword, signOut, getIdTokenResult } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 
-    const firebaseConfig = { apiKey: "AIzaSyAdWXDD0whg8vgdBuULaGR1IkrXDRvKQgA", authDomain: "sehati-7eaba.firebaseapp.com", projectId: "sehati-7eaba", storageBucket: "sehati-7eaba.firebasestorage.app", messagingSenderId: "688720404426", appId: "1:688720404426:web:b05c9e67a60cc8c2773933" };
+    const firebaseConfig = {
+      apiKey: "AIzaSyAdWXDD0whg8vgdBuULaGR1IkrXDRvKQgA",
+      authDomain: "sehati-7eaba.firebaseapp.com",
+      projectId: "sehati-7eaba",
+      storageBucket: "sehati-7eaba.firebasestorage.app",
+      messagingSenderId: "688720404426",
+      appId: "1:688720404426:web:b05c9e67a60cc8c2773933"
+    };
 
     window.fbReady = false;
     window.fb = {};
@@ -1201,7 +1208,7 @@
         window.fbReady = true;
         window.fb = {
           db, auth,
-          collection, getDocs, doc, getDoc, setDoc, updateDoc, deleteDoc, addDoc,
+          collection, getDocs, doc, getDoc, setDoc, deleteDoc,
           query, where, writeBatch,
           signInWithEmailAndPassword, signOut,
           checkAdminRoleForUser
@@ -1210,7 +1217,7 @@
         await window.loadCloudAdminSettings();
         await window.refreshCloudData();
         if (window.initStorageAdsSystem) await window.initStorageAdsSystem();
-      } catch (err) {}
+      } catch (_) {}
       window.updateHeaderAlertBadges();
       window.updateHeaderProBadge();
       window.render();
@@ -1479,21 +1486,6 @@
       }
     };
 
-    window.setAdminAuthState = function(verifiedAdmin) {
-      isAdminUnlocked = Boolean(verifiedAdmin);
-      if (isAdminUnlocked && document.getElementById('secretAdminModal').classList.contains('open')) {
-        document.getElementById('secretPinBox').style.display = 'none';
-        document.getElementById('adminDashboardView').style.display = 'block';
-        document.getElementById('newAdminWa').value = window.adminConfig.wa;
-        document.getElementById('newAdText').value = window.adminConfig.adText;
-        syncEcgSoundLoop();
-        renderAdminDashboardAll();
-      }
-      if (document.getElementById('medicineModal').classList.contains('open')) {
-        renderMedicineRequests();
-      }
-    };
-
     let ecgAudioCtx = null, ecgSoundInterval = null;
 
     function playStableEcgMonitorPulse() {
@@ -1555,7 +1547,7 @@
       window.adminConfig.ecgSoundEnabled = !window.adminConfig.ecgSoundEnabled;
       localStorage.setItem('sehati_admin_cfg', JSON.stringify(window.adminConfig));
       syncEcgSoundLoop();
-      try { await window.fb.setDoc(window.fb.doc(window.fb.db, "app_config", "admin"), window.adminConfig, { merge: true }); } catch (e) {}
+      try { await window.fb.setDoc(window.fb.doc(window.fb.db, "app_config", "admin"), window.adminConfig, { merge: true }); } catch (_) {}
       showToast(window.adminConfig.ecgSoundEnabled ? tr('ecgSoundOn') : tr('ecgSoundOff'));
     }
 
@@ -1844,7 +1836,6 @@
         daySat:'السبت', daySun:'الأحد', dayMon:'الإثنين', dayTue:'الثلاثاء', dayWed:'الأربعاء', dayThu:'الخميس', dayFri:'الجمعة',
         bookTitle:'📅 حجز موعد طبي', lblName:'الاسم واللقب *', lblPhone:'رقم الهاتف للتأكيد ومتابعة الترتيب (إجباري) *',
         lblDate:'التاريخ المفضل (حجز واحد في اليوم) *', lblPeriod:'الفترة والساعة الدقيقة (حجز واحد يومياً صباحي أو مسائي) *',
-        lblExactTime:'الساعة الدقيقة المقترحة *',
         workingHoursLbl:'🕒 أوقات عمل المهني: {hours}',
         pastDateOrDoctorEndedMsg:'⛔ لا يمكنك الحجز في هذا التوقيت لأن اليوم أو توقيت الطبيب ({hours}) قد انتهى! الحجز المتاح يكون في اليوم التالي (<b>{nextDate}</b>) أو الأيام الموالية.',
         alreadyBookedDayMsg:'⚠️ لديك حجز مسجّل مسبقاً في يوم <b>{date}</b>! يُسمح بحجز واحد فقط في اليوم الواحد (صباحي أو مسائي)؛ يرجى اختيار اليوم الموالي أو الأيام القادمة.',
@@ -2031,7 +2022,6 @@
         daySat:'Sam', daySun:'Dim', dayMon:'Lun', dayTue:'Mar', dayWed:'Mer', dayThu:'Jeu', dayFri:'Ven',
         bookTitle:'📅 Prendre un rendez-vous médical', lblName:'Nom et prénom *', lblPhone:'Téléphone de confirmation (obligatoire) *',
         lblDate:'Date souhaitée (1 RDV par jour) *', lblPeriod:'Créneau & heure exacte (1 RDV/jour matin ou soir) *',
-        lblExactTime:'Heure exacte souhaitée *',
         workingHoursLbl:'🕒 Horaires du praticien : {hours}',
         pastDateOrDoctorEndedMsg:'⛔ Ce jour ou l’horaire du praticien ({hours}) est déjà passé ! La réservation suivante est disponible le lendemain (<b>{nextDate}</b>) ou jours suivants.',
         alreadyBookedDayMsg:'⚠️ Vous avez déjà un RDV enregistré le <b>{date}</b> ! Un seul RDV par jour est autorisé (matin ou soir) ; choisissez le lendemain.',
@@ -2218,7 +2208,6 @@
         daySat:'Sat', daySun:'Sun', dayMon:'Mon', dayTue:'Tue', dayWed:'Wed', dayThu:'Thu', dayFri:'Fri',
         bookTitle:'📅 Book a Medical Appointment', lblName:'Full Name *', lblPhone:'Phone Number for Confirmation (Required) *',
         lblDate:'Preferred Date (1 booking per day) *', lblPeriod:'Shift & Exact Hour (1 booking/day AM or PM) *',
-        lblExactTime:'Preferred Exact Hour *',
         workingHoursLbl:'🕒 Practitioner working hours: {hours}',
         pastDateOrDoctorEndedMsg:'⛔ This date or practitioner schedule ({hours}) has already passed! Booking is available on the next day (<b>{nextDate}</b>) or upcoming days.',
         alreadyBookedDayMsg:'⚠️ You already have an appointment on <b>{date}</b>! Only 1 booking per day is allowed (AM or PM); choose the next day.',
@@ -2569,7 +2558,7 @@
         if (isAdminUnlocked) {
           renderAdminDashboardAll();
         }
-      } catch (e) {}
+      } catch (_) {}
     };
 
     window.refreshCloudData = async function() {
@@ -2615,7 +2604,7 @@
           renderAdminDashboardAll();
         }
         window.render();
-      } catch (e) {}
+      } catch (_) {}
     };
 
     window.applyAdminConfigToUI();
@@ -3402,23 +3391,21 @@
 
       const actionBtnsHtml = (allowEdit || allowDelete)
         ? `<div class="med-owner-actions">
-            ${allowEdit ? `<button type="button" class="btn-edit-med" onclick="editMedicineRequest('${r.id}')">${tr('medEditBtnTxt')}</button>` : ''}
-            ${allowDelete ? `<button type="button" class="btn-del-med" onclick="deleteMedicineRequest('${r.id}')">${tr('medDelBtnTxt')}</button>` : ''}
+            ${allowEdit ? `<button type="button" class="btn-edit-med" onclick="startEditMedRequest('${r.id}')">✏️ ${tr('medEditBtnTxt')}</button>` : ''}
+            ${allowDelete ? `<button type="button" class="btn-del-med" onclick="deleteMedRequest('${r.id}')">🗑️ ${tr('medDelBtnTxt')}</button>` : ''}
            </div>`
         : '';
 
       return `
         <div class="med-card-item">
           <div class="med-card-top">
-            <div class="med-card-title">💊 ${r.medName || 'طلب دواء'} ${modBadgeHtml}</div>
+            <div class="med-card-title">💊 ${r.medicineName || 'دواء'} ${modBadgeHtml}</div>
             ${actionBtnsHtml}
           </div>
-          ${r.note ? `<div style="margin-bottom:6px;color:var(--text);font-size:.86rem;">📝 ${r.note}</div>` : ''}
-          ${r.imgData ? `<img src="${r.imgData}" class="med-req-img" alt="" />` : ''}
-          <div class="med-owner-phone-row">
-            <a href="tel:${r.phone}">📞 ${r.phone}</a>
-          </div>
-          <div style="font-size:.74rem;color:var(--muted);margin-top:4px;">🕒 ${new Date(r.createdAt || Date.now()).toLocaleString()}</div>
+          ${r.note ? `<div style="margin-bottom:4px;">📝 ${r.note}</div>` : ''}
+          ${r.imageData ? `<img src="${r.imageData}" class="med-req-img" alt="medicine" />` : ''}
+          <div style="font-size:.76rem;color:var(--muted);margin-top:6px;">🕒 ${r.createdAt ? new Date(r.createdAt).toLocaleString() : ''}</div>
+          <div class="med-owner-phone-row"><a href="tel:${r.phone}">📞 ${r.phone}</a></div>
         </div>
       `;
     }
@@ -3432,48 +3419,65 @@
       }
       const phone = getActiveUserPhone();
       const uId = String(currentUserSession.id || '').trim();
-      const mine = medicineRequests
-        .filter(r => !deletedMedIdsCache.includes(r.id) && ((uId && r.userId === uId) || (phone && phonesMatchLoose(r.phone, phone))))
-        .sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
-
+      const mine = medicineRequests.filter(r =>
+        !deletedMedIdsCache.includes(r.id) &&
+        ((uId && r.userId === uId) || (phone && phonesMatchLoose(r.phone, phone)))
+      );
       if (!mine.length) {
-        box.innerHTML = `<p style="text-align:center;color:var(--muted);padding:16px;">${tr('uNoArchMeds')}</p>`;
+        box.innerHTML = `<p style="text-align:center;color:var(--muted);padding:14px;">${tr('uNoArchMeds')}</p>`;
         return;
       }
-
       box.innerHTML = mine.map(r => renderMedRequestCardHtml(r, true)).join('');
     }
 
     function renderUserAccountModal() {
       const authBox = document.getElementById('userAuthBox');
       const profBox = document.getElementById('userProfileBox');
-      if (!isUserAuthenticatedActive()) {
+      if (isUserAuthenticatedActive()) {
+        authBox.style.display = 'none';
+        profBox.style.display = 'block';
+        const u = currentUserSession;
+        const serial = ensureCurrentUserHasSerial();
+        const dispName = u.fullName || u.phone || 'مستخدم';
+        const dispPhone = u.phone || '';
+
+        const heroEl = document.getElementById('uHeroBanner');
+        if (heroEl) {
+          heroEl.innerHTML = `
+            <div class="user-hero-top">
+              <div class="user-avatar-badge">👤</div>
+              <div>
+                <div style="font-size:1.06rem;font-weight:900;">${dispName}</div>
+                <div style="font-size:.82rem;opacity:.92;margin-top:2px;">📞 ${dispPhone}</div>
+              </div>
+            </div>
+          `;
+        }
+
+        const serialCodeEl = document.getElementById('uSerialCodeDisplay');
+        if (serialCodeEl) serialCodeEl.textContent = serial;
+
+        document.getElementById('uEditFullName').value = u.fullName || '';
+        document.getElementById('uEditPhone').value = u.phone || '';
+        document.getElementById('uEditNewPass').value = '';
+        renderUserArchiveAppts();
+        renderUserArchiveMeds();
+      } else {
         authBox.style.display = 'block';
         profBox.style.display = 'none';
-        switchUserAuthTab('login');
-        return;
       }
+    }
 
-      authBox.style.display = 'none';
-      profBox.style.display = 'block';
-      const serialCode = ensureCurrentUserHasSerial();
-      const dispName = currentUserSession.fullName || currentUserSession.phone;
-
-      document.getElementById('uHeroBanner').innerHTML = `
-        <div class="user-hero-top">
-          <div class="user-avatar-badge">👤</div>
-          <div>
-            <div style="font-size:1.05rem;font-weight:900;">${dispName}</div>
-            <div style="font-size:.82rem;opacity:.92;margin-top:2px;">📞 ${currentUserSession.phone}</div>
-          </div>
-        </div>
-      `;
-
-      document.getElementById('uSerialCodeDisplay').textContent = serialCode;
-      document.getElementById('uEditFullName').value = currentUserSession.fullName || '';
-      document.getElementById('uEditPhone').value = currentUserSession.phone || '';
-      document.getElementById('uEditNewPass').value = '';
-      switchUserDashTab('appts');
+    function findUserAccountByPhone(rawPhone) {
+      const target = normalizePhoneKey(rawPhone);
+      if (!target) return null;
+      for (const uid of Object.keys(userProfilesMap)) {
+        const u = userProfilesMap[uid];
+        if (u && u.phone && phonesMatchLoose(u.phone, target)) {
+          return u;
+        }
+      }
+      return null;
     }
 
     async function registerUserByPhone() {
@@ -3481,20 +3485,24 @@
       const phone = normalizePhoneKey(document.getElementById('uRegPhone').value);
       const pass = document.getElementById('uRegPass').value;
 
-      if (!fullName || !phone) { showToast(tr('toastFillReq')); return; }
-      if (!pass || pass.length < 4) { showToast(tr('toastPassShort')); return; }
+      if (!fullName || !phone || !pass) { showToast(tr('toastFillReq')); return; }
+      if (pass.length < 4) { showToast(tr('toastPassShort')); return; }
 
-      const existing = Object.values(userProfilesMap).find(u => phonesMatchLoose(u.phone, phone));
+      if (window.fbReady && window.fb.db && (!userProfilesMap || Object.keys(userProfilesMap).length === 0)) {
+        try { await window.refreshUsersCloud(); } catch (_) {}
+      }
+
+      const existing = findUserAccountByPhone(phone);
       if (existing) {
         showToast(tr('uPhoneAlreadyExists'));
         switchUserAuthTab('login');
-        document.getElementById('uLoginPhone').value = phone;
+        document.getElementById('uLoginPhone').value = existing.phone || phone;
         return;
       }
 
       const uid = 'usr_' + Date.now();
       const serialCode = generateAccountSerialCode('SH-');
-      const profileObj = {
+      const profile = {
         id: uid,
         fullName,
         phone,
@@ -3503,99 +3511,93 @@
         createdAt: new Date().toISOString()
       };
 
-      userProfilesMap[uid] = profileObj;
-      currentUserSession = profileObj;
+      userProfilesMap[uid] = profile;
       localStorage.setItem('sehati_user_profiles', JSON.stringify(userProfilesMap));
-      localStorage.setItem('sehati_current_user', JSON.stringify(profileObj));
+
+      currentUserSession = profile;
+      localStorage.setItem('sehati_current_user', JSON.stringify(currentUserSession));
 
       if (window.fbReady && window.fb.db) {
-        try {
-          await window.fb.setDoc(window.fb.doc(window.fb.db, "users", uid), profileObj, { merge: true });
-          showToast("☁️ تم رفع حساب المستخدم إلى Firebase بنجاح");
-        } catch (err) {
-          alert("❌ خطأ Firestore عند رفع المستخدم: " + (err.message || err));
-        }
-      } else {
-        alert("⚠️ Firebase غير متصل بعد (fbReady = false)");
+        try { await window.fb.setDoc(window.fb.doc(window.fb.db, "users", uid), profile, { merge: true }); } catch (_) {}
       }
 
-      document.getElementById('uRegFullName').value = '';
-      document.getElementById('uRegPhone').value = '';
-      document.getElementById('uRegPass').value = '';
-
-      updateMyApptsBadge();
+      notifyAdminNewActivityWhatsApp();
       window.updateHeaderAlertBadges();
       window.updateHeaderProBadge();
       renderUserAccountModal();
       showToast(tr('uAccountCreatedSerialMsg', { serial: serialCode }));
-      notifyAdminNewActivityWhatsApp();
     }
 
     async function userLoginByPhone() {
-      if (window.refreshUsersCloud) await window.refreshUsersCloud();
       const phone = normalizePhoneKey(document.getElementById('uLoginPhone').value);
       const pass = document.getElementById('uLoginPass').value;
+
       if (!phone || !pass) { showToast(tr('toastFillReq')); return; }
 
-      const found = Object.values(userProfilesMap).find(u => phonesMatchLoose(u.phone, phone) && u.password === pass);
-      if (!found) {
+      if (window.fbReady && window.fb.db) {
+        try { await window.refreshUsersCloud(); } catch (_) {}
+      }
+
+      const acc = findUserAccountByPhone(phone);
+      if (!acc || acc.password !== pass) {
         showToast(tr('uInvalidCredentials'));
         return;
       }
 
-      if (!found.serialCode) {
-        found.serialCode = generateAccountSerialCode('SH-');
-        userProfilesMap[found.id] = found;
-        localStorage.setItem('sehati_user_profiles', JSON.stringify(userProfilesMap));
-        if (window.fbReady && window.fb.db) {
-          try { await window.fb.setDoc(window.fb.doc(window.fb.db, "users", found.id), found, { merge: true }); } catch (_) {}
-        }
+      if (!acc.serialCode) {
+        acc.serialCode = generateAccountSerialCode('SH-');
+      }
+      userProfilesMap[acc.id] = acc;
+      localStorage.setItem('sehati_user_profiles', JSON.stringify(userProfilesMap));
+
+      currentUserSession = acc;
+      localStorage.setItem('sehati_current_user', JSON.stringify(currentUserSession));
+
+      if (window.fbReady && window.fb.db) {
+        try { await window.fb.setDoc(window.fb.doc(window.fb.db, "users", acc.id), acc, { merge: true }); } catch (_) {}
       }
 
-      currentUserSession = { ...found, phone: found.phone };
-      localStorage.setItem('sehati_current_user', JSON.stringify(currentUserSession));
-      document.getElementById('uLoginPass').value = '';
-      updateMyApptsBadge();
+      markUserApprovedBookingsAsChecked();
       window.updateHeaderAlertBadges();
       window.updateHeaderProBadge();
       renderUserAccountModal();
       checkUpcomingAppointmentReminders();
-      showToast(`✅ ${found.fullName || found.phone}`);
+      showToast(`${tr('uBtnLogin')}: ${acc.fullName || acc.phone}`);
     }
 
     async function resetUserPasswordBySerial() {
-      if (window.refreshUsersCloud) await window.refreshUsersCloud();
       const phone = normalizePhoneKey(document.getElementById('uForgotPhone').value);
-      const serialInput = String(document.getElementById('uForgotSerial').value || '').trim().toUpperCase();
+      const serial = String(document.getElementById('uForgotSerial').value || '').trim().toUpperCase();
       const newPass = document.getElementById('uForgotNewPass').value;
 
-      if (!phone || !serialInput || !newPass) { showToast(tr('toastFillReq')); return; }
+      if (!phone || !serial || !newPass) { showToast(tr('toastFillReq')); return; }
       if (newPass.length < 4) { showToast(tr('toastPassShort')); return; }
 
-      const found = Object.values(userProfilesMap).find(u =>
-        phonesMatchLoose(u.phone, phone) &&
-        String(u.serialCode || '').trim().toUpperCase() === serialInput
-      );
+      if (window.fbReady && window.fb.db) {
+        try { await window.refreshUsersCloud(); } catch (_) {}
+      }
 
-      if (!found) {
+      const acc = findUserAccountByPhone(phone);
+      if (!acc || String(acc.serialCode || '').trim().toUpperCase() !== serial) {
         showToast(tr('uInvalidSerialReset'));
         return;
       }
 
-      found.password = newPass;
-      userProfilesMap[found.id] = found;
-      currentUserSession = { ...found };
+      acc.password = newPass;
+      userProfilesMap[acc.id] = acc;
       localStorage.setItem('sehati_user_profiles', JSON.stringify(userProfilesMap));
+
+      currentUserSession = acc;
       localStorage.setItem('sehati_current_user', JSON.stringify(currentUserSession));
 
       if (window.fbReady && window.fb.db) {
-        try { await window.fb.setDoc(window.fb.doc(window.fb.db, "users", found.id), found, { merge: true }); } catch (_) {}
+        try { await window.fb.setDoc(window.fb.doc(window.fb.db, "users", acc.id), acc, { merge: true }); } catch (_) {}
       }
 
       document.getElementById('uForgotPhone').value = '';
       document.getElementById('uForgotSerial').value = '';
       document.getElementById('uForgotNewPass').value = '';
-      updateMyApptsBadge();
+
       window.updateHeaderAlertBadges();
       window.updateHeaderProBadge();
       renderUserAccountModal();
@@ -3611,31 +3613,26 @@
       if (!phone) { showToast(tr('toastPhoneRequired')); return; }
       if (newPass && newPass.length < 4) { showToast(tr('toastPassShort')); return; }
 
-      const existingId = currentUserSession.id;
-      const prevProfile = userProfilesMap[existingId] || currentUserSession;
-      const serialCode = prevProfile.serialCode || currentUserSession.serialCode || generateAccountSerialCode('SH-');
-
+      const serialCode = ensureCurrentUserHasSerial();
       const updated = {
-        ...prevProfile,
-        id: existingId,
-        fullName: fullName || prevProfile.fullName || '',
+        ...currentUserSession,
+        fullName: fullName || currentUserSession.fullName || phone,
         phone,
         serialCode,
-        password: newPass ? newPass : prevProfile.password,
-        updatedAt: new Date().toISOString()
+        password: newPass ? newPass : currentUserSession.password
       };
 
-      userProfilesMap[existingId] = updated;
-      currentUserSession = updated;
+      userProfilesMap[updated.id] = updated;
       localStorage.setItem('sehati_user_profiles', JSON.stringify(userProfilesMap));
-      localStorage.setItem('sehati_current_user', JSON.stringify(updated));
+
+      currentUserSession = updated;
+      localStorage.setItem('sehati_current_user', JSON.stringify(currentUserSession));
 
       if (window.fbReady && window.fb.db) {
-        try { await window.fb.setDoc(window.fb.doc(window.fb.db, "users", existingId), updated, { merge: true }); } catch (_) {}
+        try { await window.fb.setDoc(window.fb.doc(window.fb.db, "users", updated.id), updated, { merge: true }); } catch (_) {}
       }
 
       document.getElementById('uEditNewPass').value = '';
-      updateMyApptsBadge();
       window.updateHeaderAlertBadges();
       window.updateHeaderProBadge();
       renderUserAccountModal();
@@ -3644,110 +3641,72 @@
 
     function userLogout() {
       window.clearActiveUserSessionOnSignOut();
-      renderUserAccountModal();
       showToast(tr('toastLoggedOut'));
     }
 
-    function toggleMedFormDrawer() {
-      if (editingMedId) {
-        editingMedId = null;
-        document.getElementById('medNameInput').value = '';
-        document.getElementById('medImgInput').value = '';
-        document.getElementById('medNoteInput').value = '';
-        document.getElementById('medSubmitBtn').textContent = tr('medSubmitBtn');
-      }
+    function toggleMedFormDrawer(forceOpen = null) {
       const drawer = document.getElementById('medFormDrawer');
-      drawer.classList.toggle('open');
-      if (drawer.classList.contains('open')) {
-        const phoneInp = document.getElementById('medPhoneInput');
-        if (!phoneInp.value.trim() && isUserAuthenticatedActive()) {
-          phoneInp.value = currentUserSession.phone || '';
+      if (!drawer) return;
+      const nextState = forceOpen !== null ? forceOpen : !drawer.classList.contains('open');
+      drawer.classList.toggle('open', nextState);
+      if (!nextState) {
+        resetMedFormState();
+      } else {
+        if (isUserAuthenticatedActive() && !editingMedId) {
+          const phoneInp = document.getElementById('medPhoneInput');
+          if (phoneInp && !phoneInp.value) phoneInp.value = currentUserSession.phone || '';
         }
       }
     }
 
     function closeMedFormDrawer() {
+      toggleMedFormDrawer(false);
+    }
+
+    function resetMedFormState() {
       editingMedId = null;
       document.getElementById('medNameInput').value = '';
       document.getElementById('medImgInput').value = '';
+      document.getElementById('medPhoneInput').value = '';
       document.getElementById('medNoteInput').value = '';
       document.getElementById('medSubmitBtn').textContent = tr('medSubmitBtn');
-      document.getElementById('medFormDrawer').classList.remove('open');
     }
 
-    async function openMedicineModal() {
-      editingMedId = null;
+    function openMedicineModal() {
       document.getElementById('medSubmittedBanner').style.display = 'none';
-      document.getElementById('medFormDrawer').classList.remove('open');
-      document.getElementById('medSubmitBtn').textContent = tr('medSubmitBtn');
-      const phoneInp = document.getElementById('medPhoneInput');
-      if (!phoneInp.value.trim() && isUserAuthenticatedActive()) {
-        phoneInp.value = currentUserSession.phone || '';
-      }
+      closeMedFormDrawer();
       renderMedicineRequests();
       document.getElementById('medicineModal').classList.add('open');
-      if (window.refreshMedicineRequestsCloud) {
-        await window.refreshMedicineRequestsCloud();
-      }
+      if (window.refreshMedicineRequestsCloud) window.refreshMedicineRequestsCloud();
     }
 
-    function editMedicineRequest(medId) {
-      const req = medicineRequests.find(r => r.id === medId);
-      if (!req || !canEditMedicineRequest(req)) return;
-      editingMedId = medId;
-      document.getElementById('medSubmittedBanner').style.display = 'none';
-      document.getElementById('medNameInput').value = req.medName || '';
-      document.getElementById('medPhoneInput').value = req.phone || '';
-      document.getElementById('medNoteInput').value = req.note || '';
-      document.getElementById('medImgInput').value = '';
-      document.getElementById('medSubmitBtn').textContent = tr('medUpdateBtn');
-      document.getElementById('medFormDrawer').classList.add('open');
-      document.getElementById('medFormDrawer').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    }
-
-    async function deleteMedicineRequest(medId) {
-      const req = medicineRequests.find(r => r.id === medId);
-      if (!canDeleteMedicineRequest(req)) return;
-
-      if (!deletedMedIdsCache.includes(medId)) {
-        deletedMedIdsCache.push(medId);
-        localStorage.setItem('sehati_deleted_med_ids', JSON.stringify(deletedMedIdsCache));
-      }
-
-      medicineRequests = medicineRequests.filter(r => r.id !== medId);
-      localStorage.setItem('sehati_med_requests', JSON.stringify(medicineRequests));
-      if (editingMedId === medId) {
-        closeMedFormDrawer();
-      }
-
-      if (window.fbReady && window.fb.db) {
-        try { await window.fb.deleteDoc(window.fb.doc(window.fb.db, "medicine_requests", medId)); } catch (_) {}
-      }
-
-      renderMedicineRequests();
-      if (isUserAuthenticatedActive()) renderUserArchiveMeds();
-      if (isAdminUnlocked) renderAdminDashboardAll();
-      showToast(tr('medDeletedMsg'));
-    }
-
-    function compressMedImageFile(file) {
+    function readImageFileAsCompressedDataUrl(file, maxWidth = 820, quality = 0.72) {
       return new Promise((resolve) => {
         if (!file) return resolve('');
         const reader = new FileReader();
-        reader.onload = (e) => {
+        reader.onload = (ev) => {
+          const rawUrl = String(ev.target.result || '');
           const img = new Image();
           img.onload = () => {
-            const canvas = document.createElement('canvas');
-            const maxW = 720;
-            const scale = Math.min(1, maxW / (img.width || maxW));
-            canvas.width = Math.max(1, Math.round((img.width || maxW) * scale));
-            canvas.height = Math.max(1, Math.round((img.height || maxW) * scale));
-            const ctx = canvas.getContext('2d');
-            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-            resolve(canvas.toDataURL('image/jpeg', 0.72));
+            try {
+              const canvas = document.createElement('canvas');
+              let w = img.width || maxWidth;
+              let h = img.height || maxWidth;
+              if (w > maxWidth) {
+                h = Math.round((h * maxWidth) / w);
+                w = maxWidth;
+              }
+              canvas.width = w;
+              canvas.height = h;
+              const ctx = canvas.getContext('2d');
+              ctx.drawImage(img, 0, 0, w, h);
+              resolve(canvas.toDataURL('image/jpeg', quality));
+            } catch (_) {
+              resolve(rawUrl);
+            }
           };
-          img.onerror = () => resolve(String(e.target.result || ''));
-          img.src = e.target.result;
+          img.onerror = () => resolve(rawUrl);
+          img.src = rawUrl;
         };
         reader.onerror = () => resolve('');
         reader.readAsDataURL(file);
@@ -3761,90 +3720,73 @@
       const fileInput = document.getElementById('medImgInput');
       const file = fileInput.files && fileInput.files[0] ? fileInput.files[0] : null;
 
-      if (!phone) { showToast(tr('toastPhoneRequired')); return; }
-
-      let imgData = '';
-      if (editingMedId) {
-        const existingItem = medicineRequests.find(r => r.id === editingMedId);
-        imgData = existingItem ? (existingItem.imgData || '') : '';
-      }
-      if (file) {
-        imgData = await compressMedImageFile(file);
-      }
-
-      if (!medName && !imgData) {
+      if (!medName && !file && !editingMedId) {
         showToast(tr('medNeedNameOrImg'));
         return;
       }
+      if (!phone) {
+        showToast(tr('toastPhoneRequired'));
+        return;
+      }
 
-      const activeUserId = isUserAuthenticatedActive() ? currentUserSession.id : null;
-      const activeUserName = isUserAuthenticatedActive() ? (currentUserSession.fullName || '') : '';
+      let imageData = '';
+      if (file) {
+        imageData = await readImageFileAsCompressedDataUrl(file, 780, 0.7);
+      }
 
       if (editingMedId) {
         const idx = medicineRequests.findIndex(r => r.id === editingMedId);
         if (idx !== -1) {
-          const updatedReq = {
-            ...medicineRequests[idx],
-            medName: medName || (lang === 'fr' ? 'Médicament (photo)' : lang === 'en' ? 'Medicine (photo)' : 'دواء (مرفق بصورة)'),
+          const oldItem = medicineRequests[idx];
+          const updatedItem = {
+            ...oldItem,
+            medicineName: medName || oldItem.medicineName || 'دواء',
             phone,
             note,
-            imgData,
+            imageData: imageData || oldItem.imageData || '',
             modStatus: 'pending',
-            approved: false,
             updatedAt: new Date().toISOString()
           };
-          medicineRequests[idx] = updatedReq;
+          medicineRequests[idx] = updatedItem;
           localStorage.setItem('sehati_med_requests', JSON.stringify(medicineRequests));
           if (window.fbReady && window.fb.db) {
-            try { await window.fb.setDoc(window.fb.doc(window.fb.db, "medicine_requests", updatedReq.id), updatedReq, { merge: true }); } catch (_) {}
+            try { await window.fb.setDoc(window.fb.doc(window.fb.db, "medicine_requests", updatedItem.id), updatedItem, { merge: true }); } catch (_) {}
           }
+          notifyAdminNewActivityWhatsApp();
+          resetMedFormState();
+          closeMedFormDrawer();
+          const banner = document.getElementById('medSubmittedBanner');
+          banner.innerHTML = tr('medSubmittedBannerMsg');
+          banner.style.display = 'block';
+          renderMedicineRequests();
+          if (isUserAuthenticatedActive()) renderUserArchiveMeds();
+          if (isAdminUnlocked) renderAdminDashboardAll();
+          showToast(tr('medUpdatedMsg'));
+          return;
         }
-        editingMedId = null;
-        document.getElementById('medNameInput').value = '';
-        document.getElementById('medImgInput').value = '';
-        document.getElementById('medNoteInput').value = '';
-        document.getElementById('medSubmitBtn').textContent = tr('medSubmitBtn');
-        document.getElementById('medFormDrawer').classList.remove('open');
-
-        const banner = document.getElementById('medSubmittedBanner');
-        banner.innerHTML = tr('medSubmittedBannerMsg');
-        banner.style.display = 'block';
-
-        renderMedicineRequests();
-        if (isUserAuthenticatedActive()) renderUserArchiveMeds();
-        if (isAdminUnlocked) renderAdminDashboardAll();
-        showToast(tr('medUpdatedMsg'));
-        notifyAdminNewActivityWhatsApp();
-        return;
       }
 
       const newReq = {
         id: 'med_' + Date.now(),
-        medName: medName || (lang === 'fr' ? 'Médicament (photo)' : lang === 'en' ? 'Medicine (photo)' : 'دواء (مرفق بصورة)'),
+        medicineName: medName || 'دواء (مرفق صورة)',
         phone,
         note,
-        imgData,
-        userId: activeUserId,
-        userName: activeUserName,
+        imageData,
         modStatus: 'pending',
-        approved: false,
+        userId: isUserAuthenticatedActive() ? currentUserSession.id : null,
         createdAt: new Date().toISOString()
       };
 
-      deletedMedIdsCache = deletedMedIdsCache.filter(id => id !== newReq.id);
-      localStorage.setItem('sehati_deleted_med_ids', JSON.stringify(deletedMedIdsCache));
-
-      medicineRequests = [newReq, ...medicineRequests];
+      medicineRequests.unshift(newReq);
       localStorage.setItem('sehati_med_requests', JSON.stringify(medicineRequests));
 
       if (window.fbReady && window.fb.db) {
         try { await window.fb.setDoc(window.fb.doc(window.fb.db, "medicine_requests", newReq.id), newReq, { merge: true }); } catch (_) {}
       }
 
-      document.getElementById('medNameInput').value = '';
-      document.getElementById('medImgInput').value = '';
-      document.getElementById('medNoteInput').value = '';
-      document.getElementById('medFormDrawer').classList.remove('open');
+      notifyAdminNewActivityWhatsApp();
+      resetMedFormState();
+      closeMedFormDrawer();
 
       const banner = document.getElementById('medSubmittedBanner');
       banner.innerHTML = tr('medSubmittedBannerMsg');
@@ -3854,20 +3796,79 @@
       if (isUserAuthenticatedActive()) renderUserArchiveMeds();
       if (isAdminUnlocked) renderAdminDashboardAll();
       showToast(tr('medPostedMsg'));
-      notifyAdminNewActivityWhatsApp();
+    }
+
+    function startEditMedRequest(id) {
+      const item = medicineRequests.find(r => r.id === id);
+      if (!item || !canEditMedicineRequest(item)) return;
+      editingMedId = id;
+      toggleMedFormDrawer(true);
+      document.getElementById('medNameInput').value = item.medicineName || '';
+      document.getElementById('medPhoneInput').value = item.phone || '';
+      document.getElementById('medNoteInput').value = item.note || '';
+      document.getElementById('medSubmitBtn').textContent = tr('medUpdateBtn');
+    }
+
+    async function deleteMedRequest(id) {
+      const item = medicineRequests.find(r => r.id === id);
+      if (!item || !canDeleteMedicineRequest(item)) return;
+
+      if (!deletedMedIdsCache.includes(id)) {
+        deletedMedIdsCache.push(id);
+        localStorage.setItem('sehati_deleted_med_ids', JSON.stringify(deletedMedIdsCache));
+      }
+
+      medicineRequests = medicineRequests.filter(r => r.id !== id);
+      localStorage.setItem('sehati_med_requests', JSON.stringify(medicineRequests));
+      if (editingMedId === id) {
+        resetMedFormState();
+        closeMedFormDrawer();
+      }
+
+      if (window.fbReady && window.fb.db) {
+        try { await window.fb.deleteDoc(window.fb.doc(window.fb.db, "medicine_requests", id)); } catch (_) {}
+      }
+
+      renderMedicineRequests();
+      if (isUserAuthenticatedActive()) renderUserArchiveMeds();
+      if (isAdminUnlocked) renderAdminDashboardAll();
+      showToast(tr('medDeletedMsg'));
     }
 
     function renderMedicineRequests() {
       const box = document.getElementById('medRequestsList');
       if (!box) return;
-      const publicApprovedList = medicineRequests.filter(r =>
-        r && !deletedMedIdsCache.includes(r.id) && r.modStatus === 'approved'
+      const approvedList = medicineRequests.filter(r =>
+        !deletedMedIdsCache.includes(r.id) && r.modStatus === 'approved'
       );
-      if (!publicApprovedList.length) {
+      if (!approvedList.length) {
         box.innerHTML = `<p style="text-align:center;color:var(--muted);padding:14px;">${tr('medNoReqs')}</p>`;
         return;
       }
-      box.innerHTML = publicApprovedList.map(r => renderMedRequestCardHtml(r, false)).join('');
+      box.innerHTML = approvedList.map(r => renderMedRequestCardHtml(r, false)).join('');
+    }
+
+    async function setMedModerationStatus(id, statusVal) {
+      if (!isAdminUnlocked || !window.fbReady) { showToast(tr('adminAuthRequired')); return; }
+      const item = medicineRequests.find(r => r.id === id);
+      if (!item) return;
+
+      if (statusVal === 'rejected') {
+        await deleteMedRequest(id);
+        return;
+      }
+
+      item.modStatus = statusVal;
+      localStorage.setItem('sehati_med_requests', JSON.stringify(medicineRequests));
+
+      if (window.fbReady && window.fb.db) {
+        try { await window.fb.setDoc(window.fb.doc(window.fb.db, "medicine_requests", id), item, { merge: true }); } catch (_) {}
+      }
+
+      renderMedicineRequests();
+      if (isUserAuthenticatedActive()) renderUserArchiveMeds();
+      renderAdminDashboardAll();
+      showToast(statusVal === 'approved' ? tr('medStatusApproved') : tr('medStatusRejected'));
     }
 
     function updateMyApptsBadge() {
@@ -3883,92 +3884,259 @@
 
     function renderMyAppointmentsModal() {
       const gate = document.getElementById('myApptsAccountGate');
-      const listEl = document.getElementById('myApptsList');
+      const box = document.getElementById('myApptsList');
+
       if (!isUserAuthenticatedActive()) {
         gate.style.display = 'block';
-        listEl.innerHTML = '';
+        box.innerHTML = '';
         return;
       }
+
       gate.style.display = 'none';
-      listEl.innerHTML = buildUserAppointmentsHtml();
+      box.innerHTML = buildUserAppointmentsHtml();
     }
 
-    function normalizeTimeToHHMM(rawTime) {
-      if (!rawTime) return '';
-      const s = String(rawTime).trim();
-      const match24 = s.match(/^(\d{1,2}):(\d{2})$/);
-      if (match24) {
-        const hh = Math.min(23, Math.max(0, parseInt(match24[1], 10)));
-        const mm = Math.min(59, Math.max(0, parseInt(match24[2], 10)));
-        return `${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}`;
-      }
-      return '';
+    function normalizeTimeToHHMM(raw) {
+      if (!raw) return '';
+      const s = String(raw).trim();
+      const match = s.match(/^(\d{1,2}):(\d{2})$/);
+      if (!match) return '';
+      const hh = parseInt(match[1], 10);
+      const mm = parseInt(match[2], 10);
+      if (Number.isNaN(hh) || Number.isNaN(mm) || hh < 0 || hh > 23 || mm < 0 || mm > 59) return '';
+      return `${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}`;
     }
 
     function timeToMinutes(hhmm) {
       const norm = normalizeTimeToHHMM(hhmm);
       if (!norm) return null;
       const [h, m] = norm.split(':').map(Number);
-      return (h * 60) + m;
+      return h * 60 + m;
     }
 
-    function minutesToHHMM(mins) {
-      const clamped = Math.max(0, Math.min((23 * 60) + 59, Math.round(mins)));
+    function minutesToHHMM(totalMins) {
+      const clamped = Math.max(0, Math.min(23 * 60 + 59, Math.round(totalMins)));
       const h = Math.floor(clamped / 60);
       const m = clamped % 60;
       return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
     }
 
-    function getTodayDateString() {
-      const now = new Date();
-      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+    function parseWorkingHoursWindow(hrStr) {
+      const txt = String(hrStr || '');
+      if (/24\s*\/\s*24|24h\s*\/\s*24|24\s*ساعة|open\s*24\s*\/\s*7/i.test(txt)) {
+        return { is24: true, startMins: 0, endMins: 23 * 60 + 59, display: txt.trim() };
+      }
+      const matches = [...txt.matchAll(/(\d{1,2})[:hH](\d{2})?/g)];
+      if (matches.length >= 2) {
+        const sH = parseInt(matches[0][1], 10);
+        const sM = matches[0][2] ? parseInt(matches[0][2], 10) : 0;
+        const eH = parseInt(matches[1][1], 10);
+        const eM = matches[1][2] ? parseInt(matches[1][2], 10) : 0;
+        if (!Number.isNaN(sH) && !Number.isNaN(eH)) {
+          return {
+            is24: false,
+            startMins: sH * 60 + sM,
+            endMins: eH * 60 + eM,
+            display: txt.trim()
+          };
+        }
+      }
+      return { is24: false, startMins: 8 * 60, endMins: 18 * 60, display: txt.trim() || '08:00 - 18:00' };
     }
 
-    function getCurrentMinutesOfDay() {
-      const now = new Date();
-      return (now.getHours() * 60) + now.getMinutes();
+    function getTodayLocalDateStr() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     }
 
-    function getNextDayDateString(dateStr) {
+    function getNextDateStr(dateStr) {
       const base = dateStr ? new Date(`${dateStr}T12:00:00`) : new Date();
       base.setDate(base.getDate() + 1);
       return `${base.getFullYear()}-${String(base.getMonth() + 1).padStart(2, '0')}-${String(base.getDate()).padStart(2, '0')}`;
     }
 
-    function parseWorkingHoursWindow(place) {
-      const raw = `${place?.hr_ar || ''} ${place?.hr_fr || ''} ${place?.hr_en || ''}`.trim();
-      if (/24\s*\/\s*24|24h\s*\/\s*24|24\s*ساعة|open\s*24/i.test(raw)) {
-        return { is24: true, startMins: 0, endMins: (23 * 60) + 45, label: raw };
-      }
-      const matches = [...raw.matchAll(/(\d{1,2})[:hH](\d{2})/g)];
-      if (matches.length >= 2) {
-        const sMins = (parseInt(matches[0][1], 10) * 60) + parseInt(matches[0][2], 10);
-        const eMins = (parseInt(matches[1][1], 10) * 60) + parseInt(matches[1][2], 10);
-        if (eMins > sMins) {
-          return { is24: false, startMins: sMins, endMins: eMins, label: raw };
-        }
-      }
-      return { is24: false, startMins: 8 * 60, endMins: 18 * 60, label: raw || '08:00 - 18:00' };
+    function getNowMinutes() {
+      const d = new Date();
+      return d.getHours() * 60 + d.getMinutes();
     }
 
-    function getSuggestedTimeForRank(place, rankNumber) {
-      const win = parseWorkingHoursWindow(place);
-      const stepMins = 15;
-      const offset = Math.max(0, (Number(rankNumber || 1) - 1) * stepMins);
-      const target = Math.min(win.endMins, win.startMins + offset);
-      return minutesToHHMM(target);
+    function getBookedTimesForPlaceDate(placeId, dateStr, excludeApptId = null) {
+      if (!placeId || !dateStr) return [];
+      return localAppointments
+        .filter(a => a.placeId === placeId && a.date === dateStr && a.status !== 'rejected' && a.id !== excludeApptId)
+        .map(a => normalizeTimeToHHMM(a.assignedTime) || normalizeTimeToHHMM(a.exactTime))
+        .filter(Boolean);
+    }
+
+    function getAvailableSlotsForPlaceDate(place, dateStr, excludeApptId = null) {
+      if (!place || !dateStr) return [];
+      const win = parseWorkingHoursWindow(getLocalizedField(place, 'hr') || place.hr_ar || '');
+      const bookedSet = new Set(getBookedTimesForPlaceDate(place.id, dateStr, excludeApptId));
+      const todayStr = getTodayLocalDateStr();
+      const nowMins = getNowMinutes();
+
+      const minAllowedMins = win.is24 ? 0 : win.startMins;
+      const maxAllowedMins = win.is24 ? (22 * 60) : win.endMins;
+
+      const slots = [];
+      for (let m = minAllowedMins; m <= maxAllowedMins; m += 30) {
+        if (dateStr === todayStr && m <= nowMins) continue;
+        const hhmm = minutesToHHMM(m);
+        if (!bookedSet.has(hhmm)) {
+          slots.push(hhmm);
+        }
+      }
+      return slots;
+    }
+
+    function selectBookingShift(shift) {
+      selectedBookingShift = shift === 'evening' ? 'evening' : 'morning';
+      const btnM = document.getElementById('btnShiftMorning');
+      const btnE = document.getElementById('btnShiftEvening');
+      if (btnM) btnM.classList.toggle('active-slot', selectedBookingShift === 'morning');
+      if (btnE) btnE.classList.toggle('active-slot', selectedBookingShift === 'evening');
+
+      const place = selectedPlaceForBooking;
+      const dateStr = document.getElementById('bDate')?.value || getTodayLocalDateStr();
+      const timeInp = document.getElementById('bTime');
+      if (place && timeInp) {
+        const win = parseWorkingHoursWindow(getLocalizedField(place, 'hr') || place.hr_ar || '');
+        const slots = getAvailableSlotsForPlaceDate(place, dateStr);
+        const targetRangeSlots = slots.filter(s => {
+          const mins = timeToMinutes(s);
+          return selectedBookingShift === 'morning' ? (mins !== null && mins < 13 * 60) : (mins !== null && mins >= 13 * 60);
+        });
+        if (targetRangeSlots.length > 0) {
+          timeInp.value = targetRangeSlots[0];
+        } else if (slots.length > 0) {
+          timeInp.value = slots[0];
+        } else {
+          const defMins = selectedBookingShift === 'morning'
+            ? Math.max(win.startMins, 9 * 60)
+            : Math.max(win.startMins, 14 * 60);
+          timeInp.value = minutesToHHMM(defMins);
+        }
+      }
+      onBookDateOrTimeChange();
+    }
+
+    function refreshBookingHoursAndAvailability() {
+      const place = selectedPlaceForBooking;
+      if (!place) return;
+      const hrText = getLocalizedField(place, 'hr') || place.hr_ar || '08:00 - 18:00';
+      const hrInfoEl = document.getElementById('bookWorkingHoursInfo');
+      if (hrInfoEl) {
+        hrInfoEl.textContent = tr('workingHoursLbl', { hours: hrText });
+      }
+      onBookDateOrTimeChange();
+    }
+
+    function hasUserAlreadyBookedOnDate(placeId, dateStr, phoneRaw) {
+      if (!placeId || !dateStr) return false;
+      const uId = isUserAuthenticatedActive() ? String(currentUserSession.id || '').trim() : '';
+      const uPhone = isUserAuthenticatedActive() ? getActiveUserPhone() : '';
+      const inputPhone = normalizePhoneKey(phoneRaw);
+
+      return localAppointments.some(a => {
+        if (a.placeId !== placeId || a.date !== dateStr || a.status === 'rejected') return false;
+        if (uId && a.userId && a.userId === uId) return true;
+        if (uPhone && a.patientPhone && phonesMatchLoose(a.patientPhone, uPhone)) return true;
+        if (inputPhone && a.patientPhone && phonesMatchLoose(a.patientPhone, inputPhone)) return true;
+        return false;
+      });
+    }
+
+    function onBookDateOrTimeChange() {
+      const place = selectedPlaceForBooking;
+      const dateInp = document.getElementById('bDate');
+      const timeInp = document.getElementById('bTime');
+      const phoneInp = document.getElementById('bPhone');
+      const pastWarnEl = document.getElementById('bookPastTimeWarn');
+      const dailyWarnEl = document.getElementById('bookDailyLimitWarn');
+      const conflictBox = document.getElementById('timeConflictBox');
+      const submitBtn = document.getElementById('btnConfirmBook');
+
+      if (!place || !dateInp || !timeInp || !conflictBox) return;
+
+      const dateStr = dateInp.value;
+      const timeVal = normalizeTimeToHHMM(timeInp.value);
+      const todayStr = getTodayLocalDateStr();
+      const nowMins = getNowMinutes();
+      const win = parseWorkingHoursWindow(getLocalizedField(place, 'hr') || place.hr_ar || '');
+      const hrText = getLocalizedField(place, 'hr') || place.hr_ar || '08:00 - 18:00';
+
+      let isBlockedByPastOrClosed = false;
+      if (pastWarnEl) {
+        if (dateStr && dateStr < todayStr) {
+          isBlockedByPastOrClosed = true;
+          pastWarnEl.innerHTML = tr('pastDateOrDoctorEndedMsg', { hours: hrText, nextDate: getNextDateStr(todayStr) });
+          pastWarnEl.style.display = 'block';
+        } else if (dateStr === todayStr && !win.is24 && nowMins >= win.endMins) {
+          isBlockedByPastOrClosed = true;
+          pastWarnEl.innerHTML = tr('pastDateOrDoctorEndedMsg', { hours: hrText, nextDate: getNextDateStr(todayStr) });
+          pastWarnEl.style.display = 'block';
+        } else {
+          pastWarnEl.style.display = 'none';
+        }
+      }
+
+      let isBlockedByDailyLimit = false;
+      if (dailyWarnEl) {
+        if (dateStr && hasUserAlreadyBookedOnDate(place.id, dateStr, phoneInp ? phoneInp.value : '')) {
+          isBlockedByDailyLimit = true;
+          dailyWarnEl.innerHTML = tr('alreadyBookedDayMsg', { date: dateStr });
+          dailyWarnEl.style.display = 'block';
+        } else {
+          dailyWarnEl.style.display = 'none';
+        }
+      }
+
+      updateBookQueuePreview();
+
+      if (!dateStr) {
+        conflictBox.style.display = 'none';
+        if (submitBtn) submitBtn.disabled = isBlockedByPastOrClosed || isBlockedByDailyLimit;
+        return;
+      }
+
+      const bookedTimes = getBookedTimesForPlaceDate(place.id, dateStr);
+      const availableSlots = getAvailableSlotsForPlaceDate(place, dateStr);
+      const isTimeTaken = Boolean(timeVal && bookedTimes.includes(timeVal));
+
+      if (isTimeTaken || (!timeVal && availableSlots.length > 0)) {
+        const chipsHtml = availableSlots.slice(0, 12).map(slot =>
+          `<button type="button" class="slot-chip-btn" onclick="pickAvailableSlot('${slot}')">${slot}</button>`
+        ).join('');
+
+        conflictBox.innerHTML = `
+          <div>${tr('timeTakenMsg', { time: timeVal || '--:--', date: dateStr })}</div>
+          <div style="margin-top:7px;font-weight:800;">${tr('availableSlotsTitle', { date: dateStr })}</div>
+          <div class="available-slots-wrap">${chipsHtml || `<span>${tr('noSlotsLeftMsg')}</span>`}</div>
+        `;
+        conflictBox.style.display = 'block';
+        if (submitBtn) submitBtn.disabled = true;
+      } else {
+        conflictBox.style.display = 'none';
+        if (submitBtn) submitBtn.disabled = isBlockedByPastOrClosed || isBlockedByDailyLimit;
+      }
+    }
+
+    function pickAvailableSlot(slotHHMM) {
+      const timeInp = document.getElementById('bTime');
+      if (timeInp) {
+        timeInp.value = slotHHMM;
+      }
+      onBookDateOrTimeChange();
     }
 
     function getApptSortTimestamp(a) {
+      if (!a) return 0;
       if (a.createdAt) {
-        const t = Date.parse(a.createdAt);
-        if (!Number.isNaN(t)) return t;
+        const parsed = Date.parse(a.createdAt);
+        if (!Number.isNaN(parsed)) return parsed;
       }
-      if (a.id && a.id.startsWith('appt_')) {
-        const num = Number(a.id.replace('appt_', ''));
-        if (!Number.isNaN(num)) return num;
-      }
-      return 0;
+      const idMatch = String(a.id || '').match(/(\d{10,})/);
+      return idMatch ? Number(idMatch[1]) : 0;
     }
 
     function getAppointmentQueueNumber(appt) {
@@ -3977,216 +4145,78 @@
         .filter(a => a.placeId === appt.placeId && a.date === appt.date && a.status !== 'rejected')
         .sort((a, b) => getApptSortTimestamp(a) - getApptSortTimestamp(b));
       const idx = sameDayList.findIndex(a => a.id === appt.id);
-      return idx >= 0 ? idx + 1 : (appt.queueNumber || 1);
+      return idx >= 0 ? idx + 1 : 1;
     }
 
-    function getDayBookedTimes(placeId, dateStr, excludeApptId = null) {
-      return localAppointments
-        .filter(a => a.placeId === placeId && a.date === dateStr && a.status !== 'rejected' && a.id !== excludeApptId)
-        .map(a => normalizeTimeToHHMM(a.assignedTime) || normalizeTimeToHHMM(a.exactTime) || '')
-        .filter(Boolean);
+    function getEstimatedQueueRankForNewBooking(placeId, dateStr) {
+      if (!placeId || !dateStr) return { rank: 1, count: 0 };
+      const sameDayList = localAppointments.filter(a => a.placeId === placeId && a.date === dateStr && a.status !== 'rejected');
+      return { rank: sameDayList.length + 1, count: sameDayList.length };
     }
 
-    function getAvailableSlotsForDay(placeId, dateStr, placeObj = null) {
-      const booked = new Set(getDayBookedTimes(placeId, dateStr));
-      const win = parseWorkingHoursWindow(placeObj || selectedPlaceForBooking || {});
-      const todayStr = getTodayDateString();
-      const nowMins = getCurrentMinutesOfDay();
-      const minStart = (dateStr === todayStr) ? Math.max(win.startMins, Math.ceil((nowMins + 10) / 15) * 15) : win.startMins;
-      const maxEnd = Math.min(win.endMins, (23 * 60) + 45);
-      const slots = [];
-      for (let m = minStart; m <= maxEnd; m += 15) {
-        const hhmm = minutesToHHMM(m);
-        if (!booked.has(hhmm)) slots.push(hhmm);
-      }
-      return slots;
-    }
-
-    function findExistingBookingOnSameDay(placeId, dateStr, phoneRaw, patientNameRaw) {
-      if (!placeId || !dateStr) return null;
-      const normPhone = normalizePhoneKey(phoneRaw).replace(/^00/, '').replace(/^\+/, '');
-      const phoneTail = normPhone.length >= 9 ? normPhone.slice(-9) : normPhone;
-      const normName = String(patientNameRaw || '').trim().toLowerCase();
-      const activeUserId = isUserAuthenticatedActive() ? String(currentUserSession.id || '').trim() : '';
-
-      return localAppointments.find(a => {
-        if (a.placeId !== placeId || a.date !== dateStr || a.status === 'rejected') return false;
-        if (activeUserId && a.userId && a.userId === activeUserId) return true;
-        const aPhone = normalizePhoneKey(a.patientPhone).replace(/^00/, '').replace(/^\+/, '');
-        const aTail = aPhone.length >= 9 ? aPhone.slice(-9) : aPhone;
-        if (phoneTail.length >= 8 && aTail.length >= 8 && phoneTail === aTail) return true;
-        if (normName && String(a.patientName || '').trim().toLowerCase() === normName) return true;
-        return false;
-      }) || null;
-    }
-
-    function selectBookingShift(shift) {
-      selectedBookingShift = shift === 'evening' ? 'evening' : 'morning';
-      document.getElementById('btnShiftMorning')?.classList.toggle('active-slot', selectedBookingShift === 'morning');
-      document.getElementById('btnShiftEvening')?.classList.toggle('active-slot', selectedBookingShift === 'evening');
-      const timeInp = document.getElementById('bTime');
-      if (timeInp) {
-        timeInp.value = selectedBookingShift === 'evening' ? '15:00' : '09:00';
-      }
-      onBookDateOrTimeChange();
-    }
-
-    function refreshBookingHoursAndAvailability() {
-      if (!selectedPlaceForBooking) return;
-      const win = parseWorkingHoursWindow(selectedPlaceForBooking);
-      const hoursText = getLocalizedField(selectedPlaceForBooking, 'hr') || win.label || '08:00 - 18:00';
-      const hrInfoEl = document.getElementById('bookWorkingHoursInfo');
-      if (hrInfoEl) {
-        hrInfoEl.textContent = tr('workingHoursLbl', { hours: hoursText });
-      }
-
-      const dateInp = document.getElementById('bDate');
-      const todayStr = getTodayDateString();
-      const nowMins = getCurrentMinutesOfDay();
-      const doctorEndedToday = (!win.is24 && nowMins >= win.endMins) || (win.is24 && nowMins >= (23 * 60) + 45);
-      const minAllowedDate = doctorEndedToday ? getNextDayDateString(todayStr) : todayStr;
-
-      if (dateInp) {
-        dateInp.min = minAllowedDate;
-        if (!dateInp.value || dateInp.value < minAllowedDate) {
-          dateInp.value = minAllowedDate;
-        }
-      }
-      onBookDateOrTimeChange();
+    function suggestTimeByRankAndPlace(place, rankNumber) {
+      const win = parseWorkingHoursWindow(place ? (getLocalizedField(place, 'hr') || place.hr_ar || '') : '');
+      const baseMins = win.is24 ? (8 * 60) : win.startMins;
+      const offsetMins = Math.max(0, (Number(rankNumber || 1) - 1) * 20);
+      const candidate = baseMins + offsetMins;
+      const maxMins = win.is24 ? (22 * 60) : win.endMins;
+      return minutesToHHMM(Math.min(candidate, maxMins));
     }
 
     function updateBookQueuePreview() {
-      if (!selectedPlaceForBooking) return;
-      const dateStr = document.getElementById('bDate')?.value || getTodayDateString();
-      const sameDayCount = localAppointments.filter(a => a.placeId === selectedPlaceForBooking.id && a.date === dateStr && a.status !== 'rejected').length;
-      const nextRank = sameDayCount + 1;
-      document.getElementById('bookQueuePreview').innerHTML = tr('queuePreview', {
-        date: dateStr,
-        rank: nextRank,
-        count: sameDayCount
-      });
+      const box = document.getElementById('bookQueuePreview');
+      if (!box || !selectedPlaceForBooking) return;
+      const dateStr = document.getElementById('bDate')?.value || getTodayLocalDateStr();
+      const { rank, count } = getEstimatedQueueRankForNewBooking(selectedPlaceForBooking.id, dateStr);
+      box.innerHTML = tr('queuePreview', { date: dateStr, rank, count });
     }
 
-    function onBookDateOrTimeChange() {
-      if (!selectedPlaceForBooking) return;
-      updateBookQueuePreview();
-
-      const dateInp = document.getElementById('bDate');
-      const timeInp = document.getElementById('bTime');
-      const phoneInp = document.getElementById('bPhone');
-      const nameInp = document.getElementById('bFullName');
-      const confirmBtn = document.getElementById('btnConfirmBook');
-
-      const pastBox = document.getElementById('bookPastTimeWarn');
-      const dayLimitBox = document.getElementById('bookDailyLimitWarn');
-      const conflictBox = document.getElementById('timeConflictBox');
-
-      const dateVal = dateInp?.value || '';
-      const timeVal = normalizeTimeToHHMM(timeInp?.value || '');
-      const timeMins = timeToMinutes(timeVal);
-      const todayStr = getTodayDateString();
-      const nowMins = getCurrentMinutesOfDay();
-      const win = parseWorkingHoursWindow(selectedPlaceForBooking);
-      const hoursText = getLocalizedField(selectedPlaceForBooking, 'hr') || win.label || '08:00 - 18:00';
-
-      let isPastOrEnded = false;
-      if (dateVal && dateVal < todayStr) {
-        isPastOrEnded = true;
-      } else if (dateVal === todayStr) {
-        if (!win.is24 && nowMins >= win.endMins) {
-          isPastOrEnded = true;
-        } else if (timeMins !== null && timeMins < nowMins) {
-          isPastOrEnded = true;
-        }
-      }
-
-      if (isPastOrEnded) {
-        const suggestedNextDate = dateVal === todayStr ? getNextDayDateString(todayStr) : todayStr;
-        pastBox.style.display = 'block';
-        pastBox.innerHTML = tr('pastDateOrDoctorEndedMsg', { hours: hoursText, nextDate: suggestedNextDate });
-      } else {
-        pastBox.style.display = 'none';
-        pastBox.innerHTML = '';
-      }
-
-      const existingSameDay = findExistingBookingOnSameDay(
-        selectedPlaceForBooking.id,
-        dateVal,
-        phoneInp?.value || '',
-        nameInp?.value || ''
-      );
-
-      if (existingSameDay) {
-        dayLimitBox.style.display = 'block';
-        dayLimitBox.innerHTML = tr('alreadyBookedDayMsg', { date: dateVal });
-      } else {
-        dayLimitBox.style.display = 'none';
-        dayLimitBox.innerHTML = '';
-      }
-
-      const bookedTimes = getDayBookedTimes(selectedPlaceForBooking.id, dateVal);
-      const isTimeTaken = Boolean(timeVal && bookedTimes.includes(timeVal));
-      const freeSlots = getAvailableSlotsForDay(selectedPlaceForBooking.id, dateVal, selectedPlaceForBooking);
-
-      if (isTimeTaken && !isPastOrEnded && !existingSameDay) {
-        conflictBox.style.display = 'block';
-        let slotsHtml = '';
-        if (freeSlots.length > 0) {
-          slotsHtml = `
-            <div style="margin-top:6px;font-weight:800;color:var(--primary);">${tr('availableSlotsTitle', { date: dateVal })}</div>
-            <div class="available-slots-wrap">
-              ${freeSlots.slice(0, 12).map(s => `<button type="button" class="slot-chip-btn" onclick="selectSuggestedSlot('${s}')">${s}</button>`).join('')}
-            </div>
-          `;
-        } else {
-          slotsHtml = `<div style="margin-top:6px;font-weight:800;color:#dc2626;">${tr('noSlotsLeftMsg')}</div>`;
-        }
-        conflictBox.innerHTML = tr('timeTakenMsg', { time: timeVal, date: dateVal }) + slotsHtml;
-      } else {
-        conflictBox.style.display = 'none';
-        conflictBox.innerHTML = '';
-      }
-
-      if (confirmBtn) {
-        confirmBtn.disabled = Boolean(isPastOrEnded || existingSameDay || isTimeTaken);
-        confirmBtn.style.opacity = confirmBtn.disabled ? '0.55' : '1';
-      }
-    }
-
-    function selectSuggestedSlot(slotHHMM) {
-      const timeInp = document.getElementById('bTime');
-      if (timeInp) {
-        timeInp.value = slotHHMM;
-        const mins = timeToMinutes(slotHHMM);
-        selectedBookingShift = (mins !== null && mins >= 12 * 60) ? 'evening' : 'morning';
-        document.getElementById('btnShiftMorning')?.classList.toggle('active-slot', selectedBookingShift === 'morning');
-        document.getElementById('btnShiftEvening')?.classList.toggle('active-slot', selectedBookingShift === 'evening');
-      }
-      onBookDateOrTimeChange();
-    }
-
-    function openBookingModal(placeId) {
+    async function openBooking(id) {
       if (!isUserAuthenticatedActive()) {
         showToast(tr('toastLoginRequiredForBook'));
         openUserAccountModal();
+        switchUserAuthTab('login');
         return;
       }
 
-      const place = window.placesData.find(p => p.id === placeId);
-      if (!place) return;
-      selectedPlaceForBooking = place;
-      document.getElementById('bookTargetName').textContent = getLocalizedField(place, 'nm');
+      if (window.refreshCloudData) await window.refreshCloudData();
+      const item = window.placesData.find(x => x.id === id);
+      if (!item) return;
+      selectedPlaceForBooking = item;
+      selectedBookingShift = 'morning';
+      document.getElementById('btnShiftMorning')?.classList.add('active-slot');
+      document.getElementById('btnShiftEvening')?.classList.remove('active-slot');
+
+      document.getElementById('bookTargetName').textContent = `${getLocalizedField(item, 'nm')} — ${getLocalizedField(item, 'sp')}`;
+
+      const todayStr = getTodayLocalDateStr();
+      const win = parseWorkingHoursWindow(getLocalizedField(item, 'hr') || item.hr_ar || '');
+      const nowMins = getNowMinutes();
+      const defaultDate = (!win.is24 && dateStr === todayStr && nowMins >= win.endMins) ? getNextDateStr(todayStr) : todayStr;
+      function dateStrFix() { return defaultDate; }
+
+      const bDateEl = document.getElementById('bDate');
+      bDateEl.min = todayStr;
+      bDateEl.value = dateStrFix();
+
       document.getElementById('bFullName').value = currentUserSession.fullName || '';
       document.getElementById('bPhone').value = currentUserSession.phone || '';
-      document.getElementById('bDate').value = getTodayDateString();
-      selectedBookingShift = 'morning';
-      document.getElementById('btnShiftMorning')?.classList.toggle('active-slot', true);
-      document.getElementById('btnShiftEvening')?.classList.toggle('active-slot', false);
-      document.getElementById('bTime').value = '09:00';
       document.getElementById('bNote').value = '';
-      document.getElementById('timeConflictBox').style.display = 'none';
-      document.getElementById('bookPastTimeWarn').style.display = 'none';
-      document.getElementById('bookDailyLimitWarn').style.display = 'none';
+
+      const availableSlots = getAvailableSlotsForPlaceDate(item, bDateEl.value);
+      const morningSlots = availableSlots.filter(s => {
+        const m = timeToMinutes(s);
+        return m !== null && m < 13 * 60;
+      });
+      const bTimeEl = document.getElementById('bTime');
+      if (morningSlots.length > 0) {
+        bTimeEl.value = morningSlots[0];
+      } else if (availableSlots.length > 0) {
+        bTimeEl.value = availableSlots[0];
+      } else {
+        bTimeEl.value = minutesToHHMM(Math.max(win.startMins, 9 * 60));
+      }
+
       refreshBookingHoursAndAvailability();
       document.getElementById('bookModal').classList.add('open');
     }
@@ -4196,218 +4226,187 @@
         showToast(tr('toastLoginRequiredForBook'));
         closeModal('bookModal');
         openUserAccountModal();
+        switchUserAuthTab('login');
         return;
       }
 
-      const name = document.getElementById('bFullName').value.trim();
+      const fullName = document.getElementById('bFullName').value.trim();
       const phone = normalizePhoneKey(document.getElementById('bPhone').value);
       const date = document.getElementById('bDate').value;
       const exactTime = normalizeTimeToHHMM(document.getElementById('bTime').value);
       const note = document.getElementById('bNote').value.trim();
 
-      if (!name) { showToast(tr('toastFillReq')); return; }
-      if (!phone) { showToast(tr('toastPhoneRequired')); return; }
-      if (!date || !exactTime) { showToast(tr('toastFillReq')); return; }
+      if (!fullName || !date || !exactTime) { showToast(tr('toastFillReq')); return; }
+      if (!phone || phone.length < 8) { showToast(tr('toastPhoneRequired')); return; }
+      if (!selectedPlaceForBooking) return;
 
-      const todayStr = getTodayDateString();
-      const nowMins = getCurrentMinutesOfDay();
-      const timeMins = timeToMinutes(exactTime);
-      const win = parseWorkingHoursWindow(selectedPlaceForBooking);
-      const hoursText = getLocalizedField(selectedPlaceForBooking, 'hr') || win.label || '08:00 - 18:00';
+      const todayStr = getTodayLocalDateStr();
+      const nowMins = getNowMinutes();
+      const win = parseWorkingHoursWindow(getLocalizedField(selectedPlaceForBooking, 'hr') || selectedPlaceForBooking.hr_ar || '');
 
-      if (date < todayStr || (date === todayStr && ((!win.is24 && nowMins >= win.endMins) || (timeMins !== null && timeMins < nowMins)))) {
-        const nextD = date === todayStr ? getNextDayDateString(todayStr) : todayStr;
-        const pastBox = document.getElementById('bookPastTimeWarn');
-        pastBox.style.display = 'block';
-        pastBox.innerHTML = tr('pastDateOrDoctorEndedMsg', { hours: hoursText, nextDate: nextD });
+      if (date < todayStr || (date === todayStr && !win.is24 && nowMins >= win.endMins)) {
+        onBookDateOrTimeChange();
         return;
       }
 
-      if (findExistingBookingOnSameDay(selectedPlaceForBooking.id, date, phone, name)) {
-        const dayLimitBox = document.getElementById('bookDailyLimitWarn');
-        dayLimitBox.style.display = 'block';
-        dayLimitBox.innerHTML = tr('alreadyBookedDayMsg', { date });
+      if (hasUserAlreadyBookedOnDate(selectedPlaceForBooking.id, date, phone)) {
+        onBookDateOrTimeChange();
         return;
       }
 
-      const bookedTimes = getDayBookedTimes(selectedPlaceForBooking.id, date);
+      const bookedTimes = getBookedTimesForPlaceDate(selectedPlaceForBooking.id, date);
       if (bookedTimes.includes(exactTime)) {
         onBookDateOrTimeChange();
         return;
       }
 
-      const sameDayList = localAppointments.filter(a => a.placeId === selectedPlaceForBooking.id && a.date === date && a.status !== 'rejected');
-      const queueNumber = sameDayList.length + 1;
-
-      const appt = {
+      const newAppt = {
         id: 'appt_' + Date.now(),
         placeId: selectedPlaceForBooking.id,
         placeName: getLocalizedField(selectedPlaceForBooking, 'nm'),
-        userId: currentUserSession.id,
-        patientName: name,
+        patientName: fullName,
         patientPhone: phone,
+        userId: currentUserSession.id,
         date,
-        period: selectedBookingShift,
+        shift: selectedBookingShift,
         exactTime,
-        assignedTime: '',
-        queueNumber,
         note,
         status: 'pending',
+        assignedTime: '',
         createdAt: new Date().toISOString()
       };
 
-      localAppointments.push(appt);
+      localAppointments.push(newAppt);
       deduplicateDailyAppointments();
       localStorage.setItem('sehati_appointments', JSON.stringify(localAppointments));
-      if (window.fbReady && window.fb.db) {
-        try { await window.fb.setDoc(window.fb.doc(window.fb.db, "appointments", appt.id), appt); } catch (e) {}
-      }
-
-      closeModal('bookModal');
       updateMyApptsBadge();
       window.updateHeaderAlertBadges();
-      showToast(tr('toastBooked', { date, time: exactTime, rank: queueNumber }));
+
+      const rank = getAppointmentQueueNumber(newAppt);
+
+      if (window.fbReady && window.fb.db) {
+        try { await window.fb.setDoc(window.fb.doc(window.fb.db, "appointments", newAppt.id), newAppt, { merge: true }); } catch (_) {}
+      }
+
+      notifyAdminNewActivityWhatsApp();
+
+      showToast(tr('phoneNotifNewApptBody', { patient: fullName, date, time: exactTime }));
       triggerPhoneSystemNotification(
         tr('phoneNotifNewApptTitle'),
-        tr('phoneNotifNewApptBody', { patient: name, date, time: exactTime }),
-        `new-appt-${appt.id}`,
+        tr('phoneNotifNewApptBody', { patient: fullName, date, time: exactTime }),
+        `new-appt-${newAppt.id}`,
         1
       );
-      notifyAdminNewActivityWhatsApp();
+
+      closeModal('bookModal');
+      showToast(tr('toastBooked', { date, time: exactTime, rank }));
     }
 
-    function openProPortal() {
+    async function openProPortal() {
+      if (window.refreshCloudData) await window.refreshCloudData();
       markProBookingsAsChecked();
+      document.getElementById('proModal').classList.add('open');
+      renderAutoHoursPicker('reg');
+      renderAutoHoursPicker('edit');
+      renderFacilityPresets('reg', document.getElementById('regType')?.value || 'd');
+
       const activePro = resolveActiveProProfile();
       if (activePro) {
         showProDashboard();
       } else {
         document.getElementById('proAuthView').style.display = 'block';
         document.getElementById('proDashboardView').style.display = 'none';
-        switchAuthTab('login');
-      }
-      document.getElementById('proModal').classList.add('open');
-      if (window.refreshCloudData) {
-        window.refreshCloudData().then(() => {
-          const updatedPro = resolveActiveProProfile();
-          if (updatedPro && document.getElementById('proModal').classList.contains('open')) {
-            showProDashboard();
-          }
-        });
       }
     }
 
-    function switchAuthTab(t) {
-      document.getElementById('tabLogin').classList.toggle('active', t === 'login');
-      document.getElementById('tabRegister').classList.toggle('active', t === 'register');
-      document.getElementById('tabProForgot').classList.toggle('active', t === 'forgot');
-      document.getElementById('loginForm').style.display = t === 'login' ? 'block' : 'none';
-      document.getElementById('registerForm').style.display = t === 'register' ? 'block' : 'none';
-      document.getElementById('proForgotForm').style.display = t === 'forgot' ? 'block' : 'none';
-      if (t === 'register') {
+    function switchAuthTab(tab) {
+      document.getElementById('tabLogin').classList.toggle('active', tab === 'login');
+      document.getElementById('tabRegister').classList.toggle('active', tab === 'register');
+      document.getElementById('tabProForgot').classList.toggle('active', tab === 'forgot');
+      document.getElementById('loginForm').style.display = tab === 'login' ? 'block' : 'none';
+      document.getElementById('registerForm').style.display = tab === 'register' ? 'block' : 'none';
+      document.getElementById('proForgotForm').style.display = tab === 'forgot' ? 'block' : 'none';
+      if (tab === 'register') {
         regTempCoords = { lat: null, lng: null };
         document.getElementById('regMapInput').value = '';
-        document.getElementById('regProofFile').value = '';
-        applyAutoPresetsByFacilityType('reg', document.getElementById('regType')?.value || 'd');
-        renderLocStatus('reg', null, null);
+        document.getElementById('regLocStatus').innerHTML = `<span>${tr('locNotSet')}</span>`;
         renderAutoHoursPicker('reg');
+        renderFacilityPresets('reg', document.getElementById('regType')?.value || 'd');
       }
     }
 
-    function parseCoordinatesFromText(raw) {
-      const txt = String(raw || '').trim();
-      if (!txt) return null;
-      const atMatch = txt.match(/@(-?\d+\.\d+),\s*(-?\d+\.\d+)/);
+    function extractCoordsFromText(raw) {
+      const str = String(raw || '').trim();
+      if (!str) return null;
+      const atMatch = str.match(/@(-?\d{1,2}\.\d+),\s*(-?\d{1,3}\.\d+)/);
       if (atMatch) return { lat: parseFloat(atMatch[1]), lng: parseFloat(atMatch[2]) };
-      const qMatch = txt.match(/[?&]q=(-?\d+\.\d+),\s*(-?\d+\.\d+)/);
+      const qMatch = str.match(/[?&](?:q|ll|query)=(-?\d{1,2}\.\d+),\s*(-?\d{1,3}\.\d+)/);
       if (qMatch) return { lat: parseFloat(qMatch[1]), lng: parseFloat(qMatch[2]) };
-      const pairMatch = txt.match(/(-?\d{1,3}\.\d+)\s*[,،\s]\s*(-?\d{1,3}\.\d+)/);
+      const pairMatch = str.match(/(-?\d{1,2}\.\d+)\s*,\s*(-?\d{1,3}\.\d+)/);
       if (pairMatch) return { lat: parseFloat(pairMatch[1]), lng: parseFloat(pairMatch[2]) };
       return null;
     }
 
-    function renderLocStatus(mode, lat, lng) {
-      const el = document.getElementById(mode === 'reg' ? 'regLocStatus' : 'editLocStatus');
-      if (!el) return;
-      if (lat != null && lng != null && !Number.isNaN(Number(lat)) && !Number.isNaN(Number(lng))) {
-        const nLat = Number(lat).toFixed(5), nLng = Number(lng).toFixed(5);
-        el.innerHTML = `<span>${tr('locCaptured')}: <b>${nLat}, ${nLng}</b></span><a href="https://www.google.com/maps?q=${nLat},${nLng}" target="_blank" style="color:var(--blue);font-weight:800;text-decoration:none;">🗺️</a>`;
-      } else {
-        el.innerHTML = `<span style="color:var(--muted);">${tr('locNotSet')}</span>`;
-      }
-    }
-
     function parseProMapInput(mode, autoSave = false) {
-      const inpId = mode === 'reg' ? 'regMapInput' : 'editMapInput';
-      const val = document.getElementById(inpId).value;
-      const coords = parseCoordinatesFromText(val);
-      if (coords) {
-        if (mode === 'reg') {
-          regTempCoords = coords;
-          renderLocStatus('reg', coords.lat, coords.lng);
-        } else if (currentProProfile) {
-          currentProProfile.lat = coords.lat;
-          currentProProfile.lng = coords.lng;
-          renderLocStatus('edit', coords.lat, coords.lng);
-          if (autoSave) saveProProfile(true);
+      const inp = document.getElementById(mode === 'reg' ? 'regMapInput' : 'editMapInput');
+      const statusEl = document.getElementById(mode === 'reg' ? 'regLocStatus' : 'editLocStatus');
+      if (!inp || !statusEl) return;
+      const parsed = extractCoordsFromText(inp.value);
+      if (!parsed || Number.isNaN(parsed.lat) || Number.isNaN(parsed.lng)) return;
+
+      if (mode === 'reg') {
+        regTempCoords = { lat: parsed.lat, lng: parsed.lng };
+        statusEl.innerHTML = `<span>${tr('locCaptured')}: ${parsed.lat.toFixed(5)}, ${parsed.lng.toFixed(5)}</span>`;
+      } else if (currentProProfile) {
+        currentProProfile.lat = parsed.lat;
+        currentProProfile.lng = parsed.lng;
+        statusEl.innerHTML = `<span>${tr('locCaptured')}: ${parsed.lat.toFixed(5)}, ${parsed.lng.toFixed(5)}</span>`;
+        if (autoSave) {
+          persistCurrentProProfileChanges(false);
         }
       }
     }
 
-    async function shareProLocation(mode) {
+    function shareProLocation(mode) {
+      const statusEl = document.getElementById(mode === 'reg' ? 'regLocStatus' : 'editLocStatus');
       if (!navigator.geolocation) {
         showToast(tr('locUnsupported'));
         return;
       }
-      showToast(tr('locFetching'));
+      if (statusEl) statusEl.innerHTML = `<span>${tr('locFetching')}</span>`;
+
       navigator.geolocation.getCurrentPosition(
         async (pos) => {
           const lat = Number(pos.coords.latitude.toFixed(6));
           const lng = Number(pos.coords.longitude.toFixed(6));
-          const mapsUrl = `https://www.google.com/maps?q=${lat},${lng}`;
+          const mapUrl = `https://www.google.com/maps?q=${lat},${lng}`;
+
           if (mode === 'reg') {
             regTempCoords = { lat, lng };
-            document.getElementById('regMapInput').value = mapsUrl;
-            renderLocStatus('reg', lat, lng);
-            showToast(`${tr('locCaptured')} (${lat}, ${lng})`);
+            const mapInp = document.getElementById('regMapInput');
+            if (mapInp) mapInp.value = mapUrl;
+            if (statusEl) {
+              statusEl.innerHTML = `<span>${tr('locCaptured')}: ${lat}, ${lng}</span><a href="${mapUrl}" target="_blank" style="color:var(--blue);text-decoration:none;font-weight:800;">${tr('map')}</a>`;
+            }
+            showToast(`${tr('locCaptured')}: ${lat}, ${lng}`);
           } else if (currentProProfile) {
             currentProProfile.lat = lat;
             currentProProfile.lng = lng;
-            document.getElementById('editMapInput').value = mapsUrl;
-            renderLocStatus('edit', lat, lng);
-            await saveProProfile(true);
+            const mapInp = document.getElementById('editMapInput');
+            if (mapInp) mapInp.value = mapUrl;
+            if (statusEl) {
+              statusEl.innerHTML = `<span>${tr('locUpdatedAuto')} (${lat}, ${lng})</span><a href="${mapUrl}" target="_blank" style="color:var(--blue);text-decoration:none;font-weight:800;">${tr('map')}</a>`;
+            }
+            await persistCurrentProProfileChanges(false);
             showToast(tr('locUpdatedAuto'));
           }
         },
         () => {
+          if (statusEl) statusEl.innerHTML = `<span>${tr('locUnsupported')}</span>`;
           showToast(tr('locUnsupported'));
         },
         { enableHighAccuracy: true, timeout: 10000 }
       );
-    }
-
-    function compressProofImageFile(file) {
-      return new Promise((resolve) => {
-        if (!file) return resolve('');
-        const reader = new FileReader();
-        reader.onload = (e) => {
-          const img = new Image();
-          img.onload = () => {
-            const canvas = document.createElement('canvas');
-            const maxW = 820;
-            const scale = Math.min(1, maxW / (img.width || maxW));
-            canvas.width = Math.max(1, Math.round((img.width || maxW) * scale));
-            canvas.height = Math.max(1, Math.round((img.height || maxW) * scale));
-            const ctx = canvas.getContext('2d');
-            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-            resolve(canvas.toDataURL('image/jpeg', 0.76));
-          };
-          img.onerror = () => resolve(String(e.target.result || ''));
-          img.src = e.target.result;
-        };
-        reader.onerror = () => resolve('');
-        reader.readAsDataURL(file);
-      });
     }
 
     async function proRegister() {
@@ -4416,406 +4415,384 @@
             sp = document.getElementById('regSpec').value.trim(),
             srv = document.getElementById('regServices').value.trim(),
             ad = document.getElementById('regAddr').value.trim(),
+            hr = formatAutoWorkingHours('reg', 'ar'),
             ph = normalizePhoneKey(document.getElementById('regPhone').value),
             pw = document.getElementById('regPass').value,
-            proofFile = document.getElementById('regProofFile')?.files?.[0] || null;
-
-      const hrAr = formatAutoWorkingHours('reg', 'ar');
-      const hrFr = formatAutoWorkingHours('reg', 'fr');
-      const hrEn = formatAutoWorkingHours('reg', 'en');
+            proofInput = document.getElementById('regProofFile'),
+            proofFile = proofInput && proofInput.files && proofInput.files[0] ? proofInput.files[0] : null;
 
       if (!nm || !sp || !srv || !ad || !ph || !pw) { showToast(tr('toastFillReq')); return; }
       if (!proofFile) { showToast(tr('toastProofRequired')); return; }
       if (pw.length < 6) { showToast(tr('toastProPassShort')); return; }
 
-      const existingPro = localPlaces.find(p => p.ph && phonesMatchLoose(p.ph, ph) && !String(p.id || '').startsWith('dz_') && !String(p.id || '').startsWith('imp_'));
+      if (window.fbReady && window.fb.db) {
+        try { await window.refreshCloudData(); } catch (_) {}
+      }
+
+      const existingPro = window.placesData.find(p => p.ph && phonesMatchLoose(p.ph, ph));
       if (existingPro) {
         showToast(tr('proPhoneAlreadyExists'));
         switchAuthTab('login');
-        document.getElementById('loginPhone').value = ph;
+        document.getElementById('loginPhone').value = existingPro.ph || ph;
         return;
       }
 
-      const proofImage = await compressProofImageFile(proofFile);
-      if (!proofImage) { showToast(tr('toastProofRequired')); return; }
+      const proofImageData = await readImageFileAsCompressedDataUrl(proofFile, 900, 0.72);
+      if (!proofImageData) { showToast(tr('toastProofRequired')); return; }
 
-      const mapInputVal = document.getElementById('regMapInput').value;
-      const parsedCoords = parseCoordinatesFromText(mapInputVal) || regTempCoords;
-
-      const uid = 'pro_' + Date.now();
+      const newId = 'pro_' + Date.now();
       const serialCode = generateAccountSerialCode('PRO-');
-      const profileData = {
-        id: uid, tp, approved: false, verified: false, serialCode,
+      const newPro = {
+        id: newId, tp, approved: false, verified: false,
         planTier: selectedProPlanTier || 'pro',
-        subscriptionMonths: 0, subscriptionLabel: '',
-        subscriptionStartedAt: null, subscriptionExpiresAt: null,
+        serialCode,
+        proofImageData,
         nm_ar: nm, nm_fr: nm, nm_en: nm,
         sp_ar: sp, sp_fr: sp, sp_en: sp,
         srv_ar: srv, srv_fr: srv, srv_en: srv,
         ad_ar: ad, ad_fr: ad, ad_en: ad,
-        hr_ar: hrAr, hr_fr: hrFr, hr_en: hrEn,
-        autoHoursConfig: { ...autoHoursState.reg },
-        proofImage,
+        hr_ar: hr, hr_fr: formatAutoWorkingHours('reg', 'fr'), hr_en: formatAutoWorkingHours('reg', 'en'),
         ph, pw,
-        lat: parsedCoords.lat, lng: parsedCoords.lng,
-        feat: false, canBook: true,
-        createdAt: new Date().toISOString()
+        lat: regTempCoords.lat, lng: regTempCoords.lng,
+        feat: selectedProPlanTier === 'max', canBook: true
       };
 
-      localPlaces.push(profileData);
-      window.placesData.push(profileData);
-      currentProProfile = profileData;
-      localProSession = profileData;
+      localPlaces.push(newPro);
       localStorage.setItem('sehati_pro_places', JSON.stringify(localPlaces));
-      localStorage.setItem('sehati_pro_session', JSON.stringify(profileData));
+      window.placesData = [...window.defaultPlacesList, ...localPlaces];
 
       if (window.fbReady && window.fb.db) {
-        try {
-          const baseProData = { ...profileData, proofImage: '' };
-          await window.fb.setDoc(window.fb.doc(window.fb.db, "health_places", uid), baseProData, { merge: true });
-          if (profileData.proofImage) {
-            await window.fb.setDoc(window.fb.doc(window.fb.db, "health_places", uid), { proofImage: profileData.proofImage }, { merge: true });
-          }
-          showToast("☁️ تم رفع حساب المهني إلى Firebase بنجاح");
-        } catch (err) {
-          alert("❌ خطأ Firestore عند رفع المهني: " + (err.message || err));
-        }
-      } else {
-        alert("⚠️ Firebase غير متصل بعد (fbReady = false)");
+        try { await window.fb.setDoc(window.fb.doc(window.fb.db, "health_places", newId), newPro, { merge: true }); } catch (_) {}
       }
 
-      document.getElementById('regName').value = '';
-      document.getElementById('regSpec').value = '';
-      document.getElementById('regServices').value = '';
-      document.getElementById('regAddr').value = '';
-      document.getElementById('regProofFile').value = '';
-      document.getElementById('regPhone').value = '';
-      document.getElementById('regPass').value = '';
-      document.getElementById('regMapInput').value = '';
-      regTempCoords = { lat: null, lng: null };
+      notifyAdminNewActivityWhatsApp();
 
+      currentProProfile = newPro;
+      localProSession = newPro;
+      localStorage.setItem('sehati_pro_session', JSON.stringify(newPro));
+      if (proofInput) proofInput.value = '';
       window.updateHeaderProBadge();
-      window.updateHeaderAlertBadges();
       showProDashboard();
       showToast(tr('proAccountCreatedSerialMsg', { serial: serialCode }));
-      notifyAdminNewActivityWhatsApp();
     }
 
     async function proLogin() {
-      if (window.refreshCloudData) await window.refreshCloudData();
       const ph = normalizePhoneKey(document.getElementById('loginPhone').value),
             pw = document.getElementById('loginPass').value;
-      const found = localPlaces.find(p => p.ph && phonesMatchLoose(p.ph, ph) && p.pw === pw);
+      if (!ph || !pw) { showToast(tr('toastFillReq')); return; }
+
+      if (window.fbReady && window.fb.db) {
+        try { await window.refreshCloudData(); } catch (_) {}
+      }
+
+      const found = window.placesData.find(p => p.ph && phonesMatchLoose(p.ph, ph) && p.pw === pw);
       if (!found) { showToast(tr('uInvalidCredentials')); return; }
       if (!found.serialCode) {
         found.serialCode = generateAccountSerialCode('PRO-');
-        localPlaces = localPlaces.map(p => p.id === found.id ? found : p);
-        localStorage.setItem('sehati_pro_places', JSON.stringify(localPlaces));
-        if (window.fbReady && window.fb.db) {
-          try { await window.fb.setDoc(window.fb.doc(window.fb.db, "health_places", found.id), { serialCode: found.serialCode }, { merge: true }); } catch (_) {}
-        }
       }
       currentProProfile = found;
       localProSession = found;
       localStorage.setItem('sehati_pro_session', JSON.stringify(found));
-      document.getElementById('loginPass').value = '';
       window.updateHeaderProBadge();
-      window.updateHeaderAlertBadges();
       showProDashboard();
     }
 
     async function resetProPasswordBySerial() {
-      if (window.refreshCloudData) await window.refreshCloudData();
       const ph = normalizePhoneKey(document.getElementById('proForgotPhone').value);
-      const serialInput = String(document.getElementById('proForgotSerial').value || '').trim().toUpperCase();
-      const newPw = document.getElementById('proForgotNewPass').value;
+      const serial = String(document.getElementById('proForgotSerial').value || '').trim().toUpperCase();
+      const newPass = document.getElementById('proForgotNewPass').value;
 
-      if (!ph || !serialInput || !newPw) { showToast(tr('toastFillReq')); return; }
-      if (newPw.length < 6) { showToast(tr('toastProPassShort')); return; }
+      if (!ph || !serial || !newPass) { showToast(tr('toastFillReq')); return; }
+      if (newPass.length < 6) { showToast(tr('toastProPassShort')); return; }
 
-      const found = localPlaces.find(p =>
+      if (window.fbReady && window.fb.db) {
+        try { await window.refreshCloudData(); } catch (_) {}
+      }
+
+      const found = window.placesData.find(p =>
         p.ph && phonesMatchLoose(p.ph, ph) &&
-        String(p.serialCode || '').trim().toUpperCase() === serialInput
+        String(p.serialCode || '').trim().toUpperCase() === serial
       );
-
       if (!found) {
         showToast(tr('proInvalidSerialReset'));
         return;
       }
 
-      found.pw = newPw;
+      found.pw = newPass;
       localPlaces = localPlaces.map(p => p.id === found.id ? found : p);
-      window.placesData = window.placesData.map(p => p.id === found.id ? found : p);
+      window.placesData = [...window.defaultPlacesList, ...localPlaces];
+      localStorage.setItem('sehati_pro_places', JSON.stringify(localPlaces));
+
       currentProProfile = found;
       localProSession = found;
-      localStorage.setItem('sehati_pro_places', JSON.stringify(localPlaces));
       localStorage.setItem('sehati_pro_session', JSON.stringify(found));
 
       if (window.fbReady && window.fb.db) {
-        try { await window.fb.setDoc(window.fb.doc(window.fb.db, "health_places", found.id), { pw: newPw }, { merge: true }); } catch (_) {}
+        try { await window.fb.setDoc(window.fb.doc(window.fb.db, "health_places", found.id), found, { merge: true }); } catch (_) {}
       }
 
       document.getElementById('proForgotPhone').value = '';
       document.getElementById('proForgotSerial').value = '';
       document.getElementById('proForgotNewPass').value = '';
+
       window.updateHeaderProBadge();
-      window.updateHeaderAlertBadges();
       showProDashboard();
       showToast(tr('toastProfileSaved'));
+    }
+
+    function proLogout() {
+      currentProProfile = null;
+      localProSession = null;
+      localStorage.removeItem('sehati_pro_session');
+      document.getElementById('proDashboardView').style.display = 'none';
+      document.getElementById('proAuthView').style.display = 'block';
+      window.updateHeaderProBadge();
+      showToast(tr('toastLoggedOut'));
     }
 
     function showProDashboard() {
       const prof = resolveActiveProProfile();
       if (!prof) return;
-      const serialCode = ensureCurrentProHasSerial();
-
       document.getElementById('proAuthView').style.display = 'none';
       document.getElementById('proDashboardView').style.display = 'block';
 
+      const serialCode = ensureCurrentProHasSerial();
+      const serialDispEl = document.getElementById('proSerialCodeDisplay');
+      if (serialDispEl) serialDispEl.textContent = serialCode;
+
       const sub = getSubscriptionInfo(prof);
-      const isActivatedPro = isAdminActivatedPro(prof);
+      const isSubActive = Boolean(prof.approved === true && sub.isActive);
       const rawTier = String(prof.planTier || (prof.feat ? 'max' : 'pro')).toLowerCase();
-      const tierKey = rawTier === 'base' ? 'base' : (rawTier === 'max' ? 'max' : 'pro');
-      selectedProPlanTier = tierKey;
+      const activeTier = rawTier === 'base' ? 'base' : (rawTier === 'max' ? 'max' : 'pro');
 
-      const avatarEl = document.querySelector('.pro-avatar-circle');
-      if (avatarEl) {
-        avatarEl.classList.remove('pro-icon-tier-base', 'pro-icon-tier-pro', 'pro-icon-tier-max');
-        if (isActivatedPro) {
-          avatarEl.classList.add(`pro-icon-tier-${tierKey}`);
-        }
-      }
+      const nameDisp = getLocalizedField(prof, 'nm') || prof.nm_ar || '';
+      const specDisp = getLocalizedField(prof, 'sp') || prof.sp_ar || '';
+      const addrDisp = getLocalizedField(prof, 'ad') || prof.ad_ar || '';
 
-      const tierPillHtml = isActivatedPro
-        ? `<span class="tier-pill inline-tag tier-${tierKey} visible">${tierKey === 'max' ? tr('featuredProTag') : tierKey.toUpperCase()}</span>`
+      const verifiedHtml = prof.verified ? renderVerifiedBadgeHtml(tr('verifiedLbl')) : '';
+      const tierBadgeHtml = isSubActive
+        ? `<span class="tier-pill inline-tag tier-${activeTier} visible">${activeTier === 'max' ? tr('featuredProTag') : activeTier.toUpperCase()}</span>`
         : '';
 
-      const verifiedHtml = isActivatedPro ? renderVerifiedBadgeHtml(tr('verifiedLbl')) : '';
-      const proNameDisp = getLocalizedField(prof, 'nm') || prof.nm_ar || '-';
-      const proSpecDisp = getLocalizedField(prof, 'sp') || prof.sp_ar || '-';
-      const proAddrDisp = getLocalizedField(prof, 'ad') || prof.ad_ar || '-';
-
+      const avatarTierClass = isSubActive ? `pro-icon-tier-${activeTier}` : '';
       document.getElementById('proHeroBanner').innerHTML = `
         <div class="pro-hero-top">
-          <div class="pro-avatar-circle">${isActivatedPro ? '⭐' : '🩺'}</div>
+          <div class="pro-avatar-circle ${avatarTierClass}">${isSubActive ? '⭐' : '🩺'}</div>
           <div class="pro-hero-meta">
-            <div class="pro-hero-name">${proNameDisp} ${verifiedHtml} ${tierPillHtml}</div>
-            <div class="pro-hero-spec">${proSpecDisp}</div>
-            <div class="pro-hero-loc">📍 ${proAddrDisp} ${prof.ph ? `• 📞 ${prof.ph}` : ''}</div>
+            <div class="pro-hero-name">${nameDisp} ${verifiedHtml} ${tierBadgeHtml}</div>
+            <div class="pro-hero-spec">${specDisp}</div>
+            <div class="pro-hero-loc">📍 ${addrDisp}</div>
           </div>
         </div>
       `;
 
-      document.getElementById('proSerialCodeDisplay').textContent = serialCode;
-
-      const myAppts = localAppointments.filter(a => a.placeId === prof.id && a.status !== 'rejected');
-      const confirmedCnt = myAppts.filter(a => a.status === 'confirmed').length;
-      const pendingCnt = myAppts.filter(a => a.status !== 'confirmed').length;
+      const appts = localAppointments
+        .filter(a => a.placeId === prof.id)
+        .sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
+      const confirmedCount = appts.filter(a => a.status === 'confirmed').length;
+      const pendingCount = appts.filter(a => a.status === 'pending').length;
 
       document.getElementById('proKpiGrid').innerHTML = `
-        <div class="pro-kpi-card"><b>${myAppts.length}</b><span>${tr('kpiTotal')}</span></div>
-        <div class="pro-kpi-card"><b>${confirmedCnt}</b><span>${tr('kpiConfirmed')}</span></div>
-        <div class="pro-kpi-card"><b>${pendingCnt}</b><span>${tr('kpiPending')}</span></div>
+        <div class="pro-kpi-card"><b>${appts.length}</b><span>${tr('kpiTotal')}</span></div>
+        <div class="pro-kpi-card"><b>${confirmedCount}</b><span>${tr('kpiConfirmed')}</span></div>
+        <div class="pro-kpi-card"><b>${pendingCount}</b><span>${tr('kpiPending')}</span></div>
       `;
 
-      const statusText = sub.isActive
-        ? `<span class="status-badge status-active">${tr('confirmedBadge')}</span>`
-        : `<span class="status-badge status-pending">${sub.remainingText || tr('subInactive')}</span>`;
-
-      const expDateStr = sub.expiresAt ? new Date(sub.expiresAt).toLocaleDateString() : '-';
-
-      document.getElementById('proSubStatusBox').innerHTML = `
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-          <b>${tr('subStatusLbl')}:</b>
-          ${statusText}
-        </div>
-        <div style="font-size:.82rem;"><b>${tr('subDurationLbl')}:</b> ${sub.label}</div>
-        <div style="font-size:.82rem;margin-top:3px;"><b>${tr('subCountdownLbl')}:</b> <span style="color:var(--primary);font-weight:800;">${sub.remainingText}</span></div>
-        <div style="font-size:.82rem;margin-top:3px;"><b>${tr('subExpiresLbl')}:</b> ${expDateStr}</div>
-      `;
-
+      const box = document.getElementById('proSubStatusBox');
       const alertBox = document.getElementById('proLastWeekAlert');
-      if (sub.isActive && sub.isLastWeek) {
-        alertBox.style.display = 'block';
-        alertBox.innerHTML = `
-          <div>${tr('lastWeekWarn', { rem: sub.remainingText })}</div>
-          <button type="button" onclick="openProWhatsAppStandard()" class="btn-primary" style="margin-top:8px;background:#16a34a;">${tr('renewContactBtn')}</button>
-        `;
-      } else {
-        alertBox.style.display = 'none';
-        alertBox.innerHTML = '';
-      }
-
       const postRegBox = document.getElementById('proPostRegPlansBox');
       const lockedBox = document.getElementById('proLockedSubChangeBox');
 
-      if (!sub.isActive) {
+      if (!prof.approved || !sub.isActive) {
+        const statusTxt = !prof.approved ? tr('subInactive') : tr('subExpired');
+        box.innerHTML = `
+          <div><b>${tr('subStatusLbl')}:</b> <span style="color:#dc2626;font-weight:900;">${statusTxt}</span></div>
+          <div style="margin-top:4px;"><b>${tr('subDurationLbl')}:</b> ${sub.label || '-'}</div>
+        `;
+        alertBox.style.display = 'none';
+        lockedBox.style.display = 'none';
+        selectedProPlanTier = activeTier;
         postRegBox.style.display = 'block';
         renderPostRegSubscriptionCards('proPostRegPlansBox');
-        lockedBox.style.display = 'none';
-        lockedBox.innerHTML = '';
       } else {
+        const expDateStr = sub.expiresAt ? new Date(sub.expiresAt).toLocaleDateString() : '-';
+        box.innerHTML = `
+          <div><b>${tr('subDurationLbl')}:</b> ${sub.label}</div>
+          <div style="margin-top:4px;"><b>${tr('subCountdownLbl')}:</b> <span style="color:var(--primary);font-weight:900;">${sub.remainingText}</span></div>
+          <div style="margin-top:4px;"><b>${tr('subExpiresLbl')}:</b> ${expDateStr}</div>
+        `;
         postRegBox.style.display = 'none';
-        postRegBox.innerHTML = '';
-        lockedBox.style.display = 'block';
+
+        if (sub.isLastWeek) {
+          alertBox.innerHTML = `
+            <div>${tr('lastWeekWarn', { rem: sub.remainingText })}</div>
+            <button type="button" onclick="openProWhatsAppStandard()" class="btn-primary" style="background:#16a34a;margin-top:8px;">${tr('renewContactBtn')}</button>
+          `;
+          alertBox.style.display = 'block';
+        } else {
+          alertBox.style.display = 'none';
+        }
+
         lockedBox.innerHTML = `
           <div>${tr('lockedSubChangeMsg', { plan: sub.label })}</div>
-          <button type="button" onclick="openProWhatsAppStandard()" class="btn-primary" style="margin-top:8px;background:#16a34a;">${tr('lockedSubChangeBtn')}</button>
+          <button type="button" onclick="openProWhatsAppStandard()" class="btn-primary" style="background:#16a34a;margin-top:8px;">${tr('lockedSubChangeBtn')}</button>
         `;
+        lockedBox.style.display = 'block';
       }
 
-      document.getElementById('editName').value = getLocalizedField(prof, 'nm');
-      document.getElementById('editSpec').value = getLocalizedField(prof, 'sp');
-      document.getElementById('editServices').value = getLocalizedField(prof, 'srv');
-      document.getElementById('editAddr').value = getLocalizedField(prof, 'ad');
-      document.getElementById('editPhone').value = prof.ph || '';
+      document.getElementById('editName').value = prof.nm_ar || '';
+      document.getElementById('editSpec').value = prof.sp_ar || '';
+      document.getElementById('editServices').value = prof.srv_ar || '';
+      document.getElementById('editAddr').value = prof.ad_ar || '';
 
-      renderFacilityPresets('edit', prof.tp || 'd');
-
-      if (prof.autoHoursConfig && typeof prof.autoHoursConfig === 'object') {
-        autoHoursState.edit = {
-          is24: Boolean(prof.autoHoursConfig.is24),
-          days: Array.isArray(prof.autoHoursConfig.days) && prof.autoHoursConfig.days.length ? [...prof.autoHoursConfig.days] : ['sat', 'sun', 'mon', 'tue', 'wed', 'thu'],
-          start: normalizeTimeToHHMM(prof.autoHoursConfig.start) || '08:00',
-          end: normalizeTimeToHHMM(prof.autoHoursConfig.end) || '17:00'
-        };
+      const hrRaw = prof.hr_ar || '';
+      autoHoursState.edit.is24 = /24\s*\/\s*24|24h\s*\/\s*24|24\s*ساعة|open\s*24\s*\/\s*7/i.test(hrRaw);
+      const timeMatches = [...hrRaw.matchAll(/(\d{1,2}):(\d{2})/g)];
+      if (timeMatches.length >= 2) {
+        autoHoursState.edit.start = normalizeTimeToHHMM(`${timeMatches[0][1]}:${timeMatches[0][2]}`) || '08:00';
+        autoHoursState.edit.end = normalizeTimeToHHMM(`${timeMatches[1][1]}:${timeMatches[1][2]}`) || '17:00';
       }
       renderAutoHoursPicker('edit');
+      renderFacilityPresets('edit', prof.tp || 'd');
 
-      const mapInp = document.getElementById('editMapInput');
-      if (prof.lat != null && prof.lng != null) {
-        mapInp.value = `https://www.google.com/maps?q=${prof.lat},${prof.lng}`;
+      document.getElementById('editPhone').value = prof.ph || '';
+
+      const locStatusEl = document.getElementById('editLocStatus');
+      const editMapInp = document.getElementById('editMapInput');
+      if (typeof prof.lat === 'number' && typeof prof.lng === 'number' && !Number.isNaN(prof.lat) && !Number.isNaN(prof.lng)) {
+        const mapUrl = `https://www.google.com/maps?q=${prof.lat},${prof.lng}`;
+        if (editMapInp) editMapInp.value = mapUrl;
+        locStatusEl.innerHTML = `<span>${tr('locCaptured')}: ${prof.lat}, ${prof.lng}</span><a href="${mapUrl}" target="_blank" style="color:var(--blue);text-decoration:none;font-weight:800;">${tr('map')}</a>`;
       } else {
-        mapInp.value = '';
+        if (editMapInp) editMapInp.value = '';
+        locStatusEl.innerHTML = `<span>${tr('locNotSet')}</span>`;
       }
-      renderLocStatus('edit', prof.lat, prof.lng);
 
-      markProBookingsAsChecked();
-      renderProAppointments();
-      switchDashTab('appts');
+      document.getElementById('apptCount').textContent = appts.length;
+      const listBox = document.getElementById('apptsList');
+      listBox.innerHTML = !appts.length
+        ? `<p style="text-align:center;color:var(--muted);padding:14px;">${tr('noProAppts')}</p>`
+        : appts.map(a => {
+            const rank = getAppointmentQueueNumber(a);
+            const suggestedHour = suggestTimeByRankAndPlace(prof, rank);
+            const patientProposedHour = normalizeTimeToHHMM(a.exactTime) || a.exactTime || suggestedHour;
+            const defaultHourInputVal = normalizeTimeToHHMM(a.assignedTime) || patientProposedHour || suggestedHour;
+            const statusBadge = a.status === 'confirmed'
+              ? `<span class="status-badge status-active">${tr('confirmedBadge')}</span>`
+              : a.status === 'rejected'
+                ? `<span class="status-badge status-rejected">${tr('rejectedBadge')}</span>`
+                : `<span class="status-badge status-pending">${tr('pendingBadge')}</span>`;
+
+            return `
+              <div class="appt-item">
+                <header>
+                  <span>👤 ${a.patientName}</span>
+                  <span class="queue-badge-lg">${tr('rankLabel')}: #${rank}</span>
+                </header>
+                <div style="margin-bottom:4px;">📞 <a href="tel:${a.patientPhone}" style="color:var(--primary);font-weight:800;text-decoration:none;">${a.patientPhone}</a></div>
+                <div>📅 <b>${a.date}</b> ${a.exactTime ? `• 🕒 ${a.exactTime}` : ''} • ${statusBadge}</div>
+                ${a.note ? `<div style="margin-top:4px;color:var(--muted);">📝 ${a.note}</div>` : ''}
+                <div class="rank-reminder-box">
+                  ${tr('proRankReminder', { rank, date: a.date, patientTime: patientProposedHour, suggested: suggestedHour })}
+                </div>
+                <div id="warn_${a.id}" class="rank-logic-warn"></div>
+                <div style="margin-top:8px;display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+                  <input type="time" id="time_${a.id}" value="${defaultHourInputVal}" oninput="checkProTimeLogicWarning('${a.id}', ${rank}, '${suggestedHour}')" style="padding:6px 8px;border-radius:8px;border:1px solid var(--border);background:#fff;color:#0f172a;font-weight:800;" />
+                  <button type="button" onclick="confirmApptTime('${a.id}')" style="border:none;border-radius:8px;background:#16a34a;color:#fff;padding:6px 11px;font-weight:800;cursor:pointer;font-size:.82rem;">${tr('confirmTimeBtn')}</button>
+                  <button type="button" onclick="setApptStatus('${a.id}','rejected')" style="border:none;border-radius:8px;background:#dc2626;color:#fff;padding:6px 10px;font-weight:800;cursor:pointer;font-size:.82rem;">✕</button>
+                </div>
+              </div>
+            `;
+          }).join('');
+
+      appts.forEach(a => {
+        const rank = getAppointmentQueueNumber(a);
+        const suggestedHour = suggestTimeByRankAndPlace(prof, rank);
+        checkProTimeLogicWarning(a.id, rank, suggestedHour);
+      });
     }
 
-    function switchDashTab(t) {
-      document.getElementById('dashTabAppts').classList.toggle('active', t === 'appts');
-      document.getElementById('dashTabEdit').classList.toggle('active', t === 'edit');
-      document.getElementById('dashApptsPanel').style.display = t === 'appts' ? 'block' : 'none';
-      document.getElementById('dashEditPanel').style.display = t === 'edit' ? 'block' : 'none';
-    }
-
-    function onProAssignTimeInputChange(apptId) {
-      const prof = resolveActiveProProfile();
-      const appt = localAppointments.find(a => a.id === apptId);
-      const inp = document.getElementById(`assignTime_${apptId}`);
-      const warnEl = document.getElementById(`rankWarn_${apptId}`);
-      if (!prof || !appt || !inp || !warnEl) return;
-
-      const rank = getAppointmentQueueNumber(appt);
-      const suggested = getSuggestedTimeForRank(prof, rank);
+    function checkProTimeLogicWarning(apptId, rank, suggestedHour) {
+      const inp = document.getElementById(`time_${apptId}`);
+      const warnEl = document.getElementById(`warn_${apptId}`);
+      if (!inp || !warnEl) return;
       const chosenMins = timeToMinutes(inp.value);
-      const suggMins = timeToMinutes(suggested);
-
-      if (rank <= 3 && chosenMins !== null && suggMins !== null && (chosenMins - suggMins) > 90) {
+      const suggestedMins = timeToMinutes(suggestedHour);
+      if (chosenMins !== null && suggestedMins !== null && Number(rank) <= 3 && chosenMins > suggestedMins + 90) {
+        warnEl.innerHTML = tr('proRankLateWarn', { rank, time: inp.value, suggested: suggestedHour });
         warnEl.style.display = 'block';
-        warnEl.textContent = tr('proRankLateWarn', { rank, time: inp.value, suggested });
       } else {
         warnEl.style.display = 'none';
-        warnEl.textContent = '';
       }
     }
 
-    function renderProAppointments() {
-      const prof = resolveActiveProProfile();
-      const list = localAppointments
-        .filter(a => a.placeId === prof.id)
-        .sort((a, b) => getApptSortTimestamp(a) - getApptSortTimestamp(b));
-      document.getElementById('apptCount').textContent = list.length;
-      const box = document.getElementById('apptsList');
-      if (!list.length) { box.innerHTML = `<p style="text-align:center;color:var(--muted);padding:16px;">${tr('noProAppts')}</p>`; return; }
-      box.innerHTML = list.map(a => {
-        const rank = getAppointmentQueueNumber(a);
-        const patientProposedTime = normalizeTimeToHHMM(a.exactTime) || a.exactTime || '--:--';
-        const defaultInputTime = normalizeTimeToHHMM(a.assignedTime) || normalizeTimeToHHMM(a.exactTime) || getSuggestedTimeForRank(prof, rank);
-        const suggestedForRank = getSuggestedTimeForRank(prof, rank);
-        const isConfirmed = a.status === 'confirmed';
+    async function confirmApptTime(apptId) {
+      const timeInp = document.getElementById(`time_${apptId}`);
+      const val = normalizeTimeToHHMM(timeInp ? timeInp.value : '');
+      if (!val) { showToast(tr('toastEnterTime')); return; }
 
-        return `
-          <div class="appt-item">
-            <header>
-              <span>👤 ${a.patientName}</span>
-              <span class="queue-badge-lg">${tr('rankLabel')}: #${rank}</span>
-            </header>
-            <div style="margin-top:6px;">📞 <a href="tel:${a.patientPhone}" style="color:var(--primary);font-weight:800;text-decoration:none;">${a.patientPhone}</a> • 📅 <b>${a.date}</b></div>
-            ${a.note ? `<div style="margin-top:4px;font-size:.82rem;">📝 ${a.note}</div>` : ''}
-            <div class="rank-reminder-box">
-              ${tr('proRankReminder', { rank, date: a.date, patientTime: patientProposedTime, suggested: suggestedForRank })}
-            </div>
-            <div style="margin-top:8px;display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
-              <label style="font-size:.8rem;font-weight:800;">${tr('lblExactTime')}:</label>
-              <input type="time" id="assignTime_${a.id}" value="${defaultInputTime}" oninput="onProAssignTimeInputChange('${a.id}')" style="padding:5px 8px;border-radius:8px;border:1px solid var(--border);background:#fff;color:var(--text);font-weight:800;" />
-              <button type="button" onclick="confirmApptTimeAndApprove('${a.id}')" style="background:#16a34a;color:#fff;border:none;border-radius:7px;padding:6px 11px;font-size:.8rem;font-weight:800;cursor:pointer;">${tr('confirmTimeBtn')}</button>
-              <button type="button" onclick="setApptStatus('${a.id}','rejected')" style="background:#dc2626;color:#fff;border:none;border-radius:7px;padding:6px 10px;font-size:.8rem;font-weight:800;cursor:pointer;">✕</button>
-              ${isConfirmed ? `<span class="status-badge status-active">${tr('confirmedBadge')}</span>` : ''}
-            </div>
-            <div id="rankWarn_${a.id}" class="rank-logic-warn"></div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    async function confirmApptTimeAndApprove(id) {
-      const inp = document.getElementById(`assignTime_${id}`);
-      const assignedTime = normalizeTimeToHHMM(inp ? inp.value : '');
-      if (!assignedTime) {
-        showToast(tr('toastEnterTime'));
-        return;
-      }
-      const targetAppt = localAppointments.find(a => a.id === id);
-      localAppointments = localAppointments.map(a => a.id === id ? { ...a, assignedTime, status: 'confirmed' } : a);
+      const idx = localAppointments.findIndex(a => a.id === apptId);
+      if (idx === -1) return;
+      localAppointments[idx].assignedTime = val;
+      localAppointments[idx].status = 'confirmed';
       localStorage.setItem('sehati_appointments', JSON.stringify(localAppointments));
-      if (window.fbReady && window.fb.db) {
-        try { await window.fb.setDoc(window.fb.doc(window.fb.db, "appointments", id), { assignedTime, status: 'confirmed' }, { merge: true }); } catch (e) {}
-      }
-      renderProAppointments();
+      updateMyApptsBadge();
       window.updateHeaderAlertBadges();
+
+      if (window.fbReady && window.fb.db) {
+        try { await window.fb.setDoc(window.fb.doc(window.fb.db, "appointments", apptId), localAppointments[idx], { merge: true }); } catch (_) {}
+      }
+
+      const apptObj = localAppointments[idx];
+      const rankNum = getAppointmentQueueNumber(apptObj);
+      showToast(tr('phoneNotifApprovedBody', { place: apptObj.placeName || '', rank: rankNum, time: val }));
+      triggerPhoneSystemNotification(
+        tr('phoneNotifApprovedTitle'),
+        tr('phoneNotifApprovedBody', { place: apptObj.placeName || '', rank: rankNum, time: val }),
+        `appt-approved-${apptId}`,
+        1
+      );
+
+      showProDashboard();
       showToast(tr('toastTimeSaved'));
-      if (targetAppt) {
-        const rank = getAppointmentQueueNumber(targetAppt);
-        triggerPhoneSystemNotification(
-          tr('phoneNotifApprovedTitle'),
-          tr('phoneNotifApprovedBody', { place: targetAppt.placeName || '', rank, time: assignedTime }),
-          `approved-appt-${id}`,
-          1
-        );
-      }
     }
 
-    async function setApptStatus(id, st) {
-      localAppointments = localAppointments.map(a => a.id === id ? { ...a, status: st } : a);
+    async function setApptStatus(apptId, st) {
+      const idx = localAppointments.findIndex(a => a.id === apptId);
+      if (idx === -1) return;
+      localAppointments[idx].status = st;
       localStorage.setItem('sehati_appointments', JSON.stringify(localAppointments));
-      if (window.fbReady && window.fb.db) {
-        try { await window.fb.setDoc(window.fb.doc(window.fb.db, "appointments", id), { status: st }, { merge: true }); } catch (e) {}
-      }
-      renderProAppointments();
+      updateMyApptsBadge();
       window.updateHeaderAlertBadges();
+
+      if (window.fbReady && window.fb.db) {
+        try { await window.fb.setDoc(window.fb.doc(window.fb.db, "appointments", apptId), localAppointments[idx], { merge: true }); } catch (_) {}
+      }
+      showProDashboard();
     }
 
-    async function saveProProfile(silent = false) {
+    function switchDashTab(tab) {
+      document.getElementById('dashTabAppts').classList.toggle('active', tab === 'appts');
+      document.getElementById('dashTabEdit').classList.toggle('active', tab === 'edit');
+      document.getElementById('dashApptsPanel').style.display = tab === 'appts' ? 'block' : 'none';
+      document.getElementById('dashEditPanel').style.display = tab === 'edit' ? 'block' : 'none';
+      if (tab === 'edit') {
+        renderAutoHoursPicker('edit');
+        renderFacilityPresets('edit', currentProProfile?.tp || 'd');
+      }
+    }
+
+    async function persistCurrentProProfileChanges(showFeedbackToast = true) {
       const prof = resolveActiveProProfile();
       if (!prof) return;
-      const nm = document.getElementById('editName').value.trim(),
-            sp = document.getElementById('editSpec').value.trim(),
-            srv = document.getElementById('editServices').value.trim(),
-            ad = document.getElementById('editAddr').value.trim(),
-            ph = normalizePhoneKey(document.getElementById('editPhone').value);
+      const nm = document.getElementById('editName').value.trim();
+      const sp = document.getElementById('editSpec').value.trim();
+      const srv = document.getElementById('editServices').value.trim();
+      const ad = document.getElementById('editAddr').value.trim();
+      const hr = formatAutoWorkingHours('edit', 'ar');
+      const ph = normalizePhoneKey(document.getElementById('editPhone').value);
 
-      const hrAr = formatAutoWorkingHours('edit', 'ar');
-      const hrFr = formatAutoWorkingHours('edit', 'fr');
-      const hrEn = formatAutoWorkingHours('edit', 'en');
-
-      const mapVal = document.getElementById('editMapInput').value;
-      const parsed = parseCoordinatesFromText(mapVal);
-      const latVal = parsed ? parsed.lat : (prof.lat ?? null);
-      const lngVal = parsed ? parsed.lng : (prof.lng ?? null);
+      if (!nm || !sp || !ad || !ph) { showToast(tr('toastFillReq')); return; }
 
       const updated = {
         ...prof,
@@ -4823,66 +4800,67 @@
         sp_ar: sp, sp_fr: sp, sp_en: sp,
         srv_ar: srv, srv_fr: srv, srv_en: srv,
         ad_ar: ad, ad_fr: ad, ad_en: ad,
-        hr_ar: hrAr, hr_fr: hrFr, hr_en: hrEn,
-        autoHoursConfig: { ...autoHoursState.edit },
-        ph,
-        lat: latVal,
-        lng: lngVal
+        hr_ar: hr, hr_fr: formatAutoWorkingHours('edit', 'fr'), hr_en: formatAutoWorkingHours('edit', 'en'),
+        ph
       };
 
-      localPlaces = localPlaces.map(p => p.id === prof.id ? updated : p);
-      window.placesData = window.placesData.map(p => p.id === prof.id ? updated : p);
+      localPlaces = localPlaces.map(p => p.id === updated.id ? updated : p);
+      window.placesData = [...window.defaultPlacesList, ...localPlaces];
+      localStorage.setItem('sehati_pro_places', JSON.stringify(localPlaces));
+
       currentProProfile = updated;
       localProSession = updated;
-      localStorage.setItem('sehati_pro_places', JSON.stringify(localPlaces));
       localStorage.setItem('sehati_pro_session', JSON.stringify(updated));
 
       if (window.fbReady && window.fb.db) {
-        try { await window.fb.setDoc(window.fb.doc(window.fb.db, "health_places", prof.id), updated, { merge: true }); } catch (e) {}
+        try { await window.fb.setDoc(window.fb.doc(window.fb.db, "health_places", updated.id), updated, { merge: true }); } catch (_) {}
       }
 
-      render();
-      showProDashboard();
-      if (!silent) showToast(tr('toastProfileSaved'));
+      window.updateHeaderProBadge();
+      window.render();
+      if (showFeedbackToast) {
+        showProDashboard();
+        showToast(tr('toastProfileSaved'));
+      }
     }
 
-    function proLogout() {
-      currentProProfile = null;
-      localProSession = null;
-      localStorage.removeItem('sehati_pro_session');
-      window.updateHeaderProBadge();
-      window.updateHeaderAlertBadges();
-      closeModal('proModal');
-      showToast(tr('toastLoggedOut'));
+    async function saveProProfile() {
+      await persistCurrentProProfileChanges(true);
     }
 
     async function unlockAdminPanel() {
       const email = document.getElementById('adminEmailInput').value.trim();
       const pin = document.getElementById('adminPinInput').value;
-      if (!email || !pin) { showToast(tr('adminAuthRequired')); return; }
+      if (!email || !pin) { showToast(tr('toastFillReq')); return; }
+
       if (!window.fbReady || !window.fb.auth || !window.fb.signInWithEmailAndPassword) {
         showToast(tr('adminAuthRequired'));
         return;
       }
+
       try {
         const cred = await window.fb.signInWithEmailAndPassword(window.fb.auth, email, pin);
-        const isAllowedAdmin = await window.fb.checkAdminRoleForUser(window.fb.db, cred.user);
-        if (!isAllowedAdmin) {
-          await window.fb.signOut(window.fb.auth);
+        const isAdm = window.fb.checkAdminRoleForUser
+          ? await window.fb.checkAdminRoleForUser(window.fb.db, cred.user)
+          : false;
+
+        if (!isAdm) {
+          try { await window.fb.signOut(window.fb.auth); } catch (_) {}
           showToast(tr('adminLoginFailed'));
           return;
         }
+
         isAdminUnlocked = true;
-        localStorage.removeItem('sehati_admin_session_active');
         document.getElementById('secretPinBox').style.display = 'none';
         document.getElementById('adminDashboardView').style.display = 'block';
         if (window.loadCloudAdminSettings) await window.loadCloudAdminSettings();
+        if (window.refreshCloudData) await window.refreshCloudData();
         document.getElementById('newAdminWa').value = window.adminConfig.wa;
         document.getElementById('newAdText').value = window.adminConfig.adText;
         syncEcgSoundLoop();
         renderAdminDashboardAll();
-        if (window.refreshCloudData) window.refreshCloudData();
-      } catch (err) {
+        showToast('تم فتح لوحة تحكم المدير بنجاح');
+      } catch (_) {
         showToast(tr('adminLoginFailed'));
       }
     }
@@ -4903,30 +4881,32 @@
       if (tab === 'meds') renderAdminMeds();
     }
 
-    function setAdminProFilter(filterKey, btnEl) {
+    function setAdminProFilter(filterKey, btn) {
       adminProFilter = filterKey;
       document.querySelectorAll('.adm-filter-btn').forEach(b => b.classList.remove('active'));
-      if (btnEl) btnEl.classList.add('active');
+      if (btn) btn.classList.add('active');
       renderAdminAccounts();
     }
 
     function renderAdminDashboardAll() {
-      const pros = localPlaces.filter(p => !String(p.id || '').startsWith('dz_') && !String(p.id || '').startsWith('imp_'));
-      const pendingPros = pros.filter(p => !isAdminActivatedPro(p));
-      const activePros = pros.filter(p => isAdminActivatedPro(p));
-      const usersList = Object.values(userProfilesMap || {});
-      const pendingMeds = medicineRequests.filter(r => r && !deletedMedIdsCache.includes(r.id) && r.modStatus !== 'approved');
+      const proList = localPlaces.filter(p => !String(p.id).startsWith('dz_') && !String(p.id).startsWith('imp_'));
+      const pendingPros = proList.filter(p => !p.approved).length;
+      const usersArr = Object.values(userProfilesMap || {});
+      const pendingMeds = medicineRequests.filter(r => !deletedMedIdsCache.includes(r.id) && (r.modStatus || 'pending') === 'pending').length;
 
-      document.getElementById('pendingCountBadge').textContent = pendingPros.length;
-      document.getElementById('admUsersBadge').textContent = usersList.length;
-      document.getElementById('admMedsBadge').textContent = pendingMeds.length;
+      document.getElementById('pendingCountBadge').textContent = pendingPros;
+      document.getElementById('admUsersBadge').textContent = usersArr.length;
+      document.getElementById('admMedsBadge').textContent = pendingMeds;
 
-      document.getElementById('admStatsGrid').innerHTML = `
-        <div class="adm-stat-card"><b>${activePros.length}</b><span>مهني مفعّل</span></div>
-        <div class="adm-stat-card"><b>${pendingPros.length}</b><span>بانتظار التفعيل</span></div>
-        <div class="adm-stat-card"><b>${usersList.length}</b><span>مستخدم</span></div>
-        <div class="adm-stat-card"><b>${pendingMeds.length}</b><span>دوائي مراجعة</span></div>
-      `;
+      const statsEl = document.getElementById('admStatsGrid');
+      if (statsEl) {
+        statsEl.innerHTML = `
+          <div class="adm-stat-card"><b>${proList.length}</b><span>المهنيون</span></div>
+          <div class="adm-stat-card"><b>${usersArr.length}</b><span>المستخدمون</span></div>
+          <div class="adm-stat-card"><b>${localAppointments.length}</b><span>المواعيد</span></div>
+          <div class="adm-stat-card"><b>${pendingMeds}</b><span>طلبات دوائي</span></div>
+        `;
+      }
 
       renderAdminAccounts();
       renderAdminUsers();
@@ -4934,362 +4914,351 @@
     }
 
     function renderAdminAccounts() {
-      if (!isAdminUnlocked) return;
       const box = document.getElementById('adminAccountsList');
-      const searchQ = String(document.getElementById('admProSearchInput')?.value || '').trim().toLowerCase();
+      const searchQ = (document.getElementById('admProSearchInput')?.value || '').trim().toLowerCase();
 
-      let pros = localPlaces.filter(p => !String(p.id || '').startsWith('dz_') && !String(p.id || '').startsWith('imp_'));
+      let proList = localPlaces.filter(p => !String(p.id).startsWith('dz_') && !String(p.id).startsWith('imp_'));
 
       if (adminProFilter === 'pending') {
-        pros = pros.filter(p => !isAdminActivatedPro(p));
+        proList = proList.filter(p => !p.approved);
       } else if (adminProFilter === 'active') {
-        pros = pros.filter(p => isAdminActivatedPro(p));
+        proList = proList.filter(p => p.approved && getSubscriptionInfo(p).isActive);
       } else if (adminProFilter === 'expiring') {
-        pros = pros.filter(p => {
-          const s = getSubscriptionInfo(p);
-          return s.isActive && s.isLastWeek;
-        });
+        proList = proList.filter(p => p.approved && getSubscriptionInfo(p).isActive && getSubscriptionInfo(p).isLastWeek);
       }
 
       if (searchQ) {
-        pros = pros.filter(p => {
-          const blob = `${p.nm_ar || ''} ${p.sp_ar || ''} ${p.ph || ''} ${p.serialCode || ''} ${p.ad_ar || ''}`.toLowerCase();
-          return blob.includes(searchQ);
-        });
+        proList = proList.filter(p =>
+          String(p.nm_ar || '').toLowerCase().includes(searchQ) ||
+          String(p.sp_ar || '').toLowerCase().includes(searchQ) ||
+          String(p.ph || '').toLowerCase().includes(searchQ) ||
+          String(p.serialCode || '').toLowerCase().includes(searchQ)
+        );
       }
 
-      if (!pros.length) {
-        box.innerHTML = `<p style="text-align:center;color:var(--muted);padding:14px;">لا توجد حسابات مطابقة.</p>`;
+      if (!proList.length) {
+        box.innerHTML = `<p style="text-align:center;color:var(--muted);padding:14px;">لا توجد حسابات مهنية مطابقة.</p>`;
         return;
       }
 
-      box.innerHTML = pros.map(p => {
+      box.innerHTML = proList.map(p => {
         const sub = getSubscriptionInfo(p);
-        const isActive = isAdminActivatedPro(p);
-        const defaultTier = String(p.planTier || (p.feat ? 'max' : 'pro')).toLowerCase();
-        const defaultMonths = Number(p.subscriptionMonths || 1);
-        const serialBadge = p.serialCode ? `<span style="font-family:monospace;background:rgba(15,118,110,.12);padding:2px 6px;border-radius:6px;font-weight:800;">🔑 ${p.serialCode}</span>` : '';
+        const curTier = String(p.planTier || (p.feat ? 'max' : 'pro')).toLowerCase();
+        const curMonths = Number(p.subscriptionMonths || 1);
+        const isVerified = Boolean(p.verified);
+        const serialStr = p.serialCode ? `<div style="font-size:.76rem;font-family:monospace;font-weight:800;color:var(--blue);margin-top:2px;">🔐 ${p.serialCode}</div>` : '';
+        const proofHtml = p.proofImageData
+          ? `<div style="margin-top:8px;"><div style="font-size:.78rem;font-weight:800;color:var(--primary);margin-bottom:4px;">🪪 وثيقة الإثبات المهني المرفقة:</div><img src="${p.proofImageData}" class="proof-preview-img" alt="proof" /></div>`
+          : `<div style="margin-top:6px;font-size:.76rem;color:#dc2626;font-weight:700;">⚠️ لا توجد وثيقة إثبات مرفقة</div>`;
 
         return `
           <div class="appt-item">
             <header>
-              <span>🏥 ${p.nm_ar || p.nm_fr || '-'}</span>
-              <span class="status-badge ${isActive ? 'status-active' : 'status-pending'}">${isActive ? 'مفعّل' : (sub.remainingText || 'غير مفعّل')}</span>
+              <span>${p.nm_ar} ${renderTierBadgeHtml(p)}</span>
+              <span class="status-badge ${p.approved && sub.isActive ? 'status-active' : 'status-pending'}">${p.approved && sub.isActive ? 'مفعّل' : 'غير مفعّل'}</span>
             </header>
-            <div style="font-size:.82rem;margin-top:4px;">🩺 ${p.sp_ar || '-'} • 📞 <a href="tel:${p.ph}" style="color:var(--primary);font-weight:800;">${p.ph || '-'}</a> ${serialBadge}</div>
-            <div style="font-size:.8rem;color:var(--muted);margin-top:3px;">📍 ${p.ad_ar || '-'} • 🕒 ${p.hr_ar || '-'}</div>
-            ${p.proofImage ? `
-              <div style="margin-top:8px;">
-                <div style="font-size:.78rem;font-weight:800;color:var(--primary);margin-bottom:4px;">🪪 وثيقة الإثبات المهني:</div>
-                <img src="${p.proofImage}" class="proof-preview-img" alt="Proof" />
-              </div>
-            ` : `<div style="font-size:.76rem;color:#dc2626;font-weight:700;margin-top:5px;">⚠️ لا توجد صورة إثبات مرفقة</div>`}
-
-            <div style="margin-top:9px;display:grid;grid-template-columns:1fr 1fr;gap:6px;">
-              <div>
-                <label style="font-size:.74rem;font-weight:800;display:block;margin-bottom:2px;">الباقة:</label>
-                <select id="admTier_${p.id}" style="width:100%;padding:6px;border-radius:8px;border:1px solid var(--border);background:#fff;color:var(--text);font-size:.8rem;font-weight:800;">
-                  <option value="base" ${defaultTier === 'base' ? 'selected' : ''}>Base (2000 DA)</option>
-                  <option value="pro" ${defaultTier === 'pro' ? 'selected' : ''}>Pro (2500 DA)</option>
-                  <option value="max" ${defaultTier === 'max' ? 'selected' : ''}>Max (3000 DA)</option>
-                </select>
-              </div>
-              <div>
-                <label style="font-size:.74rem;font-weight:800;display:block;margin-bottom:2px;">المدة:</label>
-                <select id="admMonths_${p.id}" style="width:100%;padding:6px;border-radius:8px;border:1px solid var(--border);background:#fff;color:var(--text);font-size:.8rem;font-weight:800;">
-                  <option value="1" ${defaultMonths === 1 ? 'selected' : ''}>شهر (30 يوم)</option>
-                  <option value="3" ${defaultMonths === 3 ? 'selected' : ''}>3 أشهر (90 يوم)</option>
-                  <option value="6" ${defaultMonths === 6 ? 'selected' : ''}>6 أشهر (180 يوم)</option>
-                  <option value="12" ${defaultMonths === 12 ? 'selected' : ''}>سنة (365 يوم)</option>
-                </select>
-              </div>
+            <div>${p.sp_ar} • 📞 ${p.ph} • 📍 ${p.ad_ar}</div>
+            ${serialStr}
+            <div style="font-size:.8rem;color:var(--muted);margin-top:4px;">${tr('subDurationLbl')}: ${sub.label || '-'} • ${tr('subCountdownLbl')}: ${sub.remainingText}</div>
+            ${proofHtml}
+            <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+              <select id="admTier_${p.id}" style="padding:5px 7px;border-radius:8px;border:1px solid var(--border);background:#fff;color:#0f172a;font-size:.78rem;font-weight:800;">
+                <option value="base" ${curTier === 'base' ? 'selected' : ''}>Base (2000 DA)</option>
+                <option value="pro" ${curTier === 'pro' ? 'selected' : ''}>Pro (2500 DA)</option>
+                <option value="max" ${curTier === 'max' ? 'selected' : ''}>Max (3000 DA)</option>
+              </select>
+              <select id="admMonths_${p.id}" style="padding:5px 7px;border-radius:8px;border:1px solid var(--border);background:#fff;color:#0f172a;font-size:.78rem;font-weight:800;">
+                <option value="1" ${curMonths === 1 ? 'selected' : ''}>1 شهر</option>
+                <option value="3" ${curMonths === 3 ? 'selected' : ''}>3 أشهر</option>
+                <option value="6" ${curMonths === 6 ? 'selected' : ''}>6 أشهر</option>
+                <option value="12" ${curMonths === 12 ? 'selected' : ''}>1 سنة</option>
+              </select>
+              <button type="button" onclick="activateProSubscription('${p.id}')" style="border:none;border-radius:8px;background:#16a34a;color:#fff;padding:6px 10px;font-weight:800;cursor:pointer;font-size:.78rem;">✓ تفعيل وتجديد</button>
+              <button type="button" onclick="toggleProVerifiedBadge('${p.id}')" style="border:none;border-radius:8px;background:${isVerified ? '#ca8a04' : '#0284c7'};color:#fff;padding:6px 10px;font-weight:800;cursor:pointer;font-size:.78rem;">${isVerified ? tr('unverifyAction') : tr('verifyAction')}</button>
             </div>
-
-            <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap;">
-              <button type="button" onclick="adminActivateProSubscription('${p.id}')" style="background:#16a34a;color:#fff;border:none;border-radius:8px;padding:6px 10px;font-size:.78rem;font-weight:800;cursor:pointer;">✅ تفعيل / تجديد الاشتراك</button>
-              ${isActive ? `<button type="button" onclick="adminDeactivatePro('${p.id}')" style="background:#d97706;color:#fff;border:none;border-radius:8px;padding:6px 10px;font-size:.78rem;font-weight:800;cursor:pointer;">⏸️ إيقاف مؤقت</button>` : ''}
-            </div>
-
             <div class="adm-danger-zone">
-              <button type="button" onclick="adminDeleteProPermanently('${p.id}')" style="background:#dc2626;color:#fff;border:none;border-radius:8px;padding:5px 10px;font-size:.76rem;font-weight:800;cursor:pointer;">${tr('deleteFinalBtn')}</button>
+              <button type="button" onclick="deleteProAccount('${p.id}')" style="border:none;border-radius:8px;background:#dc2626;color:#fff;padding:6px 12px;font-weight:800;cursor:pointer;font-size:.78rem;">${tr('deleteFinalBtn')}</button>
             </div>
           </div>
         `;
       }).join('');
     }
 
-    async function adminActivateProSubscription(proId) {
-      if (!isAdminUnlocked) return;
-      const tierEl = document.getElementById(`admTier_${proId}`);
-      const monthsEl = document.getElementById(`admMonths_${proId}`);
-      const tier = tierEl ? tierEl.value : 'pro';
-      const months = Number(monthsEl ? monthsEl.value : 1) || 1;
-      const now = Date.now();
-      const expiresAt = now + (months * 30 * 24 * 60 * 60 * 1000);
-      const isMax = tier === 'max';
+    async function activateProSubscription(proId) {
+      if (!isAdminUnlocked || !window.fbReady) { showToast(tr('adminAuthRequired')); return; }
+      const idx = localPlaces.findIndex(p => p.id === proId);
+      if (idx === -1) return;
 
-      const patch = {
+      const tierSel = document.getElementById(`admTier_${proId}`);
+      const monthsSel = document.getElementById(`admMonths_${proId}`);
+      const planTier = tierSel ? String(tierSel.value || 'pro').toLowerCase() : 'pro';
+      const months = monthsSel ? parseInt(monthsSel.value, 10) : 1;
+      const validMonths = [1, 3, 6, 12].includes(months) ? months : 1;
+      const durationMs = validMonths * 30 * 24 * 60 * 60 * 1000;
+
+      const currentExp = Number(localPlaces[idx].subscriptionExpiresAt || 0);
+      const baseTime = currentExp > Date.now() ? currentExp : Date.now();
+      const nextExpiresAt = baseTime + durationMs;
+
+      localPlaces[idx] = {
+        ...localPlaces[idx],
         approved: true,
-        verified: tier === 'pro' || tier === 'max',
-        planTier: tier,
-        feat: isMax,
-        subscriptionMonths: months,
-        subscriptionStartedAt: now,
-        subscriptionExpiresAt: expiresAt
+        planTier,
+        feat: planTier === 'max',
+        subscriptionMonths: validMonths,
+        subscriptionExpiresAt: nextExpiresAt
       };
 
-      localPlaces = localPlaces.map(p => p.id === proId ? { ...p, ...patch } : p);
-      window.placesData = window.placesData.map(p => p.id === proId ? { ...p, ...patch } : p);
       localStorage.setItem('sehati_pro_places', JSON.stringify(localPlaces));
-
-      if (localProSession && localProSession.id === proId) {
-        localProSession = { ...localProSession, ...patch };
-        currentProProfile = localProSession;
-        localStorage.setItem('sehati_pro_session', JSON.stringify(localProSession));
-      }
+      window.placesData = [...window.defaultPlacesList, ...localPlaces];
 
       if (window.fbReady && window.fb.db) {
-        try { await window.fb.setDoc(window.fb.doc(window.fb.db, "health_places", proId), patch, { merge: true }); } catch (_) {}
+        try { await window.fb.setDoc(window.fb.doc(window.fb.db, "health_places", proId), localPlaces[idx], { merge: true }); } catch (_) {}
       }
 
       window.updateHeaderProBadge();
-      window.updateHeaderAlertBadges();
-      render();
       renderAdminDashboardAll();
-      showToast('✅ تم تفعيل اشتراك المهني بنجاح');
+      window.render();
+      showToast(`✅ تم تفعيل ${getPlanDisplayInfo(planTier).name} لمدة ${validMonths} شهر`);
     }
 
-    async function adminDeactivatePro(proId) {
-      if (!isAdminUnlocked) return;
-      const patch = { approved: false, subscriptionExpiresAt: Date.now() - 1000 };
-      localPlaces = localPlaces.map(p => p.id === proId ? { ...p, ...patch } : p);
-      window.placesData = window.placesData.map(p => p.id === proId ? { ...p, ...patch } : p);
+    async function toggleProVerifiedBadge(proId) {
+      if (!isAdminUnlocked || !window.fbReady) { showToast(tr('adminAuthRequired')); return; }
+      const idx = localPlaces.findIndex(p => p.id === proId);
+      if (idx === -1) return;
+      localPlaces[idx].verified = !Boolean(localPlaces[idx].verified);
       localStorage.setItem('sehati_pro_places', JSON.stringify(localPlaces));
-
-      if (localProSession && localProSession.id === proId) {
-        localProSession = { ...localProSession, ...patch };
-        currentProProfile = localProSession;
-        localStorage.setItem('sehati_pro_session', JSON.stringify(localProSession));
-      }
-
+      window.placesData = [...window.defaultPlacesList, ...localPlaces];
       if (window.fbReady && window.fb.db) {
-        try { await window.fb.setDoc(window.fb.doc(window.fb.db, "health_places", proId), patch, { merge: true }); } catch (_) {}
+        try { await window.fb.setDoc(window.fb.doc(window.fb.db, "health_places", proId), { verified: localPlaces[idx].verified }, { merge: true }); } catch (_) {}
       }
-
-      window.updateHeaderProBadge();
-      window.updateHeaderAlertBadges();
-      render();
       renderAdminDashboardAll();
-      showToast('⏸️ تم إيقاف تفعيل الحساب المهني');
+      window.render();
     }
 
-    async function adminDeleteProPermanently(proId) {
-      if (!isAdminUnlocked) return;
+    async function deleteProAccount(proId) {
+      if (!isAdminUnlocked || !window.fbReady) { showToast(tr('adminAuthRequired')); return; }
       const targetPro = localPlaces.find(p => p.id === proId);
-      const relatedApptIds = localAppointments.filter(a => a.placeId === proId).map(a => a.id);
+      const targetPhone = targetPro?.ph || '';
 
       localPlaces = localPlaces.filter(p => p.id !== proId);
-      window.placesData = window.placesData.filter(p => p.id !== proId);
-      favs = favs.filter(id => id !== proId);
-      localAppointments = localAppointments.filter(a => a.placeId !== proId);
-
       localStorage.setItem('sehati_pro_places', JSON.stringify(localPlaces));
-      localStorage.setItem('sehati_favs', JSON.stringify(favs));
+      window.placesData = [...window.defaultPlacesList, ...localPlaces];
+
+      const relatedAppts = localAppointments.filter(a => a.placeId === proId);
+      localAppointments = localAppointments.filter(a => a.placeId !== proId);
       localStorage.setItem('sehati_appointments', JSON.stringify(localAppointments));
 
-      if ((localProSession && localProSession.id === proId) || (currentProProfile && currentProProfile.id === proId)) {
-        localProSession = null;
+      if (currentProProfile && (currentProProfile.id === proId || (targetPhone && currentProProfile.ph && phonesMatchLoose(currentProProfile.ph, targetPhone)))) {
         currentProProfile = null;
+        localProSession = null;
         localStorage.removeItem('sehati_pro_session');
+        document.getElementById('proDashboardView').style.display = 'none';
+        document.getElementById('proAuthView').style.display = 'block';
       }
 
       if (window.fbReady && window.fb.db) {
         try { await window.fb.deleteDoc(window.fb.doc(window.fb.db, "health_places", proId)); } catch (_) {}
-        for (const aid of relatedApptIds) {
-          try { await window.fb.deleteDoc(window.fb.doc(window.fb.db, "appointments", aid)); } catch (_) {}
+        for (const ap of relatedAppts) {
+          try { await window.fb.deleteDoc(window.fb.doc(window.fb.db, "appointments", ap.id)); } catch (_) {}
         }
       }
 
-      window.updateHeaderProBadge();
+      updateMyApptsBadge();
       window.updateHeaderAlertBadges();
-      render();
+      window.updateHeaderProBadge();
       renderAdminDashboardAll();
+      window.render();
       showToast(tr('proDeletedFinalMsg'));
     }
 
     async function adminPurgeAllProsCloudAndLocal() {
-      if (!isAdminUnlocked) return;
-      const prosToDelete = localPlaces.filter(p => !String(p.id || '').startsWith('dz_') && !String(p.id || '').startsWith('imp_'));
-      const proIdsSet = new Set(prosToDelete.map(p => p.id));
-      const apptsToDeleteIds = localAppointments.filter(a => proIdsSet.has(a.placeId)).map(a => a.id);
+      if (!isAdminUnlocked || !window.fbReady) { showToast(tr('adminAuthRequired')); return; }
 
-      localPlaces = localPlaces.filter(p => !proIdsSet.has(p.id));
-      window.placesData = window.placesData.filter(p => !proIdsSet.has(p.id));
-      favs = favs.filter(id => !proIdsSet.has(id));
-      localAppointments = localAppointments.filter(a => !proIdsSet.has(a.placeId));
+      const proIds = localPlaces
+        .filter(p => !String(p.id).startsWith('dz_') && !String(p.id).startsWith('imp_'))
+        .map(p => p.id);
 
+      const apptIdsToDelete = localAppointments
+        .filter(a => proIds.includes(a.placeId))
+        .map(a => a.id);
+
+      localPlaces = localPlaces.filter(p => !proIds.includes(p.id));
       localStorage.setItem('sehati_pro_places', JSON.stringify(localPlaces));
-      localStorage.setItem('sehati_favs', JSON.stringify(favs));
+      window.placesData = [...window.defaultPlacesList, ...localPlaces];
+
+      localAppointments = localAppointments.filter(a => !proIds.includes(a.placeId));
       localStorage.setItem('sehati_appointments', JSON.stringify(localAppointments));
-      localProSession = null;
+
       currentProProfile = null;
+      localProSession = null;
       localStorage.removeItem('sehati_pro_session');
+      document.getElementById('proDashboardView').style.display = 'none';
+      document.getElementById('proAuthView').style.display = 'block';
 
       if (window.fbReady && window.fb.db) {
-        for (const p of prosToDelete) {
-          try { await window.fb.deleteDoc(window.fb.doc(window.fb.db, "health_places", p.id)); } catch (_) {}
+        try {
+          const snap = await window.fb.getDocs(window.fb.collection(window.fb.db, "health_places"));
+          for (const d of snap.docs) {
+            if (!String(d.id).startsWith('dz_') && !String(d.id).startsWith('imp_')) {
+              try { await window.fb.deleteDoc(window.fb.doc(window.fb.db, "health_places", d.id)); } catch (_) {}
+            }
+          }
+        } catch (_) {}
+        for (const id of proIds) {
+          try { await window.fb.deleteDoc(window.fb.doc(window.fb.db, "health_places", id)); } catch (_) {}
         }
-        for (const aid of apptsToDeleteIds) {
+        for (const aid of apptIdsToDelete) {
           try { await window.fb.deleteDoc(window.fb.doc(window.fb.db, "appointments", aid)); } catch (_) {}
         }
       }
 
-      window.updateHeaderProBadge();
+      updateMyApptsBadge();
       window.updateHeaderAlertBadges();
-      render();
+      window.updateHeaderProBadge();
       renderAdminDashboardAll();
+      window.render();
       showToast(tr('allProsPurgedMsg'));
     }
 
     function renderAdminUsers() {
-      if (!isAdminUnlocked) return;
       const box = document.getElementById('adminUsersList');
-      const searchQ = String(document.getElementById('admUserSearchInput')?.value || '').trim().toLowerCase();
+      if (!box) return;
+      const searchQ = (document.getElementById('admUserSearchInput')?.value || '').trim().toLowerCase();
 
-      let list = Object.values(userProfilesMap || {});
+      let users = Object.values(userProfilesMap || {});
       if (searchQ) {
-        list = list.filter(u => {
-          const blob = `${u.fullName || ''} ${u.phone || ''} ${u.serialCode || ''}`.toLowerCase();
-          return blob.includes(searchQ);
-        });
+        users = users.filter(u =>
+          String(u.fullName || '').toLowerCase().includes(searchQ) ||
+          String(u.phone || '').toLowerCase().includes(searchQ) ||
+          String(u.serialCode || '').toLowerCase().includes(searchQ)
+        );
       }
 
-      if (!list.length) {
+      if (!users.length) {
         box.innerHTML = `<p style="text-align:center;color:var(--muted);padding:14px;">${tr('noUsersRegistered')}</p>`;
         return;
       }
 
-      box.innerHTML = list.map(u => {
-        const uApptsCount = localAppointments.filter(a => (u.id && a.userId === u.id) || (u.phone && phonesMatchLoose(a.patientPhone, u.phone))).length;
-        const uMedsCount = medicineRequests.filter(r => !deletedMedIdsCache.includes(r.id) && ((u.id && r.userId === u.id) || (u.phone && phonesMatchLoose(r.phone, u.phone)))).length;
-
+      box.innerHTML = users.map(u => {
+        const uApptsCount = localAppointments.filter(a => a.userId === u.id || (u.phone && phonesMatchLoose(a.patientPhone, u.phone))).length;
+        const uMedsCount = medicineRequests.filter(r => !deletedMedIdsCache.includes(r.id) && (r.userId === u.id || (u.phone && phonesMatchLoose(r.phone, u.phone)))).length;
         return `
           <div class="appt-item">
             <header>
-              <span>👤 ${u.fullName || '-'}</span>
-              <span class="status-badge status-active">🔑 ${u.serialCode || '-'}</span>
+              <span>👤 ${u.fullName || u.phone}</span>
+              <span class="status-badge status-active">${u.serialCode || 'SH-USER'}</span>
             </header>
-            <div style="font-size:.82rem;margin-top:4px;">📞 <a href="tel:${u.phone}" style="color:var(--primary);font-weight:800;">${u.phone || '-'}</a> • 📅 ${uApptsCount} موعد • 💊 ${uMedsCount} طلب دواء</div>
+            <div>📞 ${u.phone || '-'} • 📅 ${uApptsCount} • 💊 ${uMedsCount}</div>
             <div class="adm-danger-zone">
-              <button type="button" onclick="adminDeleteUserPermanently('${u.id}')" style="background:#dc2626;color:#fff;border:none;border-radius:8px;padding:5px 10px;font-size:.76rem;font-weight:800;cursor:pointer;">${tr('deleteFinalBtn')}</button>
+              <button type="button" onclick="adminDeleteSingleUser('${u.id}')" style="border:none;border-radius:8px;background:#dc2626;color:#fff;padding:6px 12px;font-weight:800;cursor:pointer;font-size:.78rem;">${tr('deleteFinalBtn')}</button>
             </div>
           </div>
         `;
       }).join('');
     }
 
-    async function adminDeleteUserPermanently(userId) {
-      if (!isAdminUnlocked) return;
-      const usr = userProfilesMap[userId];
-      if (!usr) return;
-
-      const matchedApptIds = localAppointments
-        .filter(a => (userId && a.userId === userId) || (usr.phone && phonesMatchLoose(a.patientPhone, usr.phone)))
-        .map(a => a.id);
-
-      const matchedMedIds = medicineRequests
-        .filter(r => (userId && r.userId === userId) || (usr.phone && phonesMatchLoose(r.phone, usr.phone)))
-        .map(r => r.id);
+    async function adminDeleteSingleUser(userId) {
+      if (!isAdminUnlocked || !window.fbReady) { showToast(tr('adminAuthRequired')); return; }
+      const targetUser = userProfilesMap[userId];
+      const uPhone = targetUser?.phone || '';
 
       delete userProfilesMap[userId];
       localStorage.setItem('sehati_user_profiles', JSON.stringify(userProfilesMap));
+
+      const removedAppts = localAppointments.filter(a => a.userId === userId || (uPhone && phonesMatchLoose(a.patientPhone, uPhone)));
+      localAppointments = localAppointments.filter(a => !(a.userId === userId || (uPhone && phonesMatchLoose(a.patientPhone, uPhone))));
+      localStorage.setItem('sehati_appointments', JSON.stringify(localAppointments));
+
+      const removedMeds = medicineRequests.filter(r => r.userId === userId || (uPhone && phonesMatchLoose(r.phone, uPhone)));
+      const removedMedIds = removedMeds.map(r => r.id);
+      deletedMedIdsCache = Array.from(new Set([...deletedMedIdsCache, ...removedMedIds]));
+      localStorage.setItem('sehati_deleted_med_ids', JSON.stringify(deletedMedIdsCache));
+      medicineRequests = medicineRequests.filter(r => !removedMedIds.includes(r.id));
+      localStorage.setItem('sehati_med_requests', JSON.stringify(medicineRequests));
 
       if (currentUserSession && currentUserSession.id === userId) {
         currentUserSession = null;
         localStorage.removeItem('sehati_current_user');
       }
 
-      localAppointments = localAppointments.filter(a => !matchedApptIds.includes(a.id));
-      localStorage.setItem('sehati_appointments', JSON.stringify(localAppointments));
-
-      deletedMedIdsCache = Array.from(new Set([...deletedMedIdsCache, ...matchedMedIds]));
-      localStorage.setItem('sehati_deleted_med_ids', JSON.stringify(deletedMedIdsCache));
-      medicineRequests = medicineRequests.filter(r => !matchedMedIds.includes(r.id));
-      localStorage.setItem('sehati_med_requests', JSON.stringify(medicineRequests));
-
       if (window.fbReady && window.fb.db) {
         try { await window.fb.deleteDoc(window.fb.doc(window.fb.db, "users", userId)); } catch (_) {}
-        for (const aid of matchedApptIds) {
-          try { await window.fb.deleteDoc(window.fb.doc(window.fb.db, "appointments", aid)); } catch (_) {}
+        for (const ap of removedAppts) {
+          try { await window.fb.deleteDoc(window.fb.doc(window.fb.db, "appointments", ap.id)); } catch (_) {}
         }
-        for (const mid of matchedMedIds) {
+        for (const mid of removedMedIds) {
           try { await window.fb.deleteDoc(window.fb.doc(window.fb.db, "medicine_requests", mid)); } catch (_) {}
         }
       }
 
       updateMyApptsBadge();
       window.updateHeaderAlertBadges();
+      window.updateHeaderProBadge();
       renderAdminDashboardAll();
+      renderMedicineRequests();
       showToast(tr('userDeletedFinalMsg'));
     }
 
     async function adminPurgeAllUsersCloudAndLocal() {
-      if (!isAdminUnlocked) return;
-      const allUsers = Object.values(userProfilesMap || {});
-      const allUserIds = allUsers.map(u => u.id).filter(Boolean);
-      const allUserPhones = allUsers.map(u => u.phone).filter(Boolean);
+      if (!isAdminUnlocked || !window.fbReady) { showToast(tr('adminAuthRequired')); return; }
 
-      const matchedApptIds = localAppointments
-        .filter(a => (a.userId && allUserIds.includes(a.userId)) || allUserPhones.some(ph => phonesMatchLoose(a.patientPhone, ph)))
-        .map(a => a.id);
-
-      const matchedMedIds = medicineRequests
-        .filter(r => (r.userId && allUserIds.includes(r.userId)) || allUserPhones.some(ph => phonesMatchLoose(r.phone, ph)))
-        .map(r => r.id);
+      const allUserIds = Object.keys(userProfilesMap || {});
+      const allApptIds = localAppointments.map(a => a.id);
+      const allMedIds = medicineRequests.map(r => r.id);
 
       userProfilesMap = {};
-      currentUserSession = null;
       localStorage.setItem('sehati_user_profiles', JSON.stringify(userProfilesMap));
+
+      currentUserSession = null;
       localStorage.removeItem('sehati_current_user');
 
-      localAppointments = localAppointments.filter(a => !matchedApptIds.includes(a.id));
+      localAppointments = [];
       localStorage.setItem('sehati_appointments', JSON.stringify(localAppointments));
 
-      deletedMedIdsCache = Array.from(new Set([...deletedMedIdsCache, ...matchedMedIds]));
+      deletedMedIdsCache = Array.from(new Set([...deletedMedIdsCache, ...allMedIds]));
       localStorage.setItem('sehati_deleted_med_ids', JSON.stringify(deletedMedIdsCache));
-      medicineRequests = medicineRequests.filter(r => !matchedMedIds.includes(r.id));
+      medicineRequests = [];
       localStorage.setItem('sehati_med_requests', JSON.stringify(medicineRequests));
 
       if (window.fbReady && window.fb.db) {
+        try {
+          const uSnap = await window.fb.getDocs(window.fb.collection(window.fb.db, "users"));
+          for (const d of uSnap.docs) {
+            try { await window.fb.deleteDoc(window.fb.doc(window.fb.db, "users", d.id)); } catch (_) {}
+          }
+        } catch (_) {}
         for (const uid of allUserIds) {
           try { await window.fb.deleteDoc(window.fb.doc(window.fb.db, "users", uid)); } catch (_) {}
         }
-        for (const aid of matchedApptIds) {
+        for (const aid of allApptIds) {
           try { await window.fb.deleteDoc(window.fb.doc(window.fb.db, "appointments", aid)); } catch (_) {}
         }
-        for (const mid of matchedMedIds) {
+        for (const mid of allMedIds) {
           try { await window.fb.deleteDoc(window.fb.doc(window.fb.db, "medicine_requests", mid)); } catch (_) {}
         }
       }
 
       updateMyApptsBadge();
       window.updateHeaderAlertBadges();
+      window.updateHeaderProBadge();
       renderAdminDashboardAll();
+      renderMedicineRequests();
       showToast(tr('allUsersPurgedMsg'));
     }
 
     function renderAdminMeds() {
-      if (!isAdminUnlocked) return;
       const box = document.getElementById('adminMedsList');
-      const list = medicineRequests.filter(r => r && !deletedMedIdsCache.includes(r.id));
-      if (!list.length) {
+      if (!box) return;
+      const visibleMeds = medicineRequests.filter(r => !deletedMedIdsCache.includes(r.id));
+      if (!visibleMeds.length) {
         box.innerHTML = `<p style="text-align:center;color:var(--muted);padding:14px;">${tr('medNoReqs')}</p>`;
         return;
       }
 
-      box.innerHTML = list.map(r => {
+      box.innerHTML = visibleMeds.map(r => {
         const st = r.modStatus || 'pending';
-        const stBadge = st === 'approved'
+        const badge = st === 'approved'
           ? `<span class="status-badge status-active">${tr('medStatusApproved')}</span>`
           : st === 'rejected'
             ? `<span class="status-badge status-rejected">${tr('medStatusRejected')}</span>`
@@ -5297,111 +5266,124 @@
 
         return `
           <div class="med-card-item">
-            <div class="med-card-top">
-              <div class="med-card-title">💊 ${r.medName || 'طلب دواء'} ${stBadge}</div>
-              <button type="button" class="btn-del-med" onclick="deleteMedicineRequest('${r.id}')">${tr('medDelBtnTxt')}</button>
-            </div>
-            ${r.note ? `<div style="margin-bottom:6px;font-size:.84rem;">📝 ${r.note}</div>` : ''}
-            ${r.imgData ? `<img src="${r.imgData}" class="med-req-img" alt="" />` : ''}
-            <div style="font-size:.82rem;font-weight:800;margin-top:6px;">📞 <a href="tel:${r.phone}" style="color:var(--primary);">${r.phone || '-'}</a></div>
+            <header style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px;">
+              <b>💊 ${r.medicineName || 'دواء'}</b>
+              ${badge}
+            </header>
+            <div>📞 <a href="tel:${r.phone}" style="color:#dc2626;font-weight:800;text-decoration:none;">${r.phone}</a></div>
+            ${r.note ? `<div style="margin-top:3px;">📝 ${r.note}</div>` : ''}
+            ${r.imageData ? `<img src="${r.imageData}" class="med-req-img" alt="medicine" />` : ''}
             <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap;">
-              <button type="button" onclick="adminSetMedModStatus('${r.id}', 'approved')" style="background:#16a34a;color:#fff;border:none;border-radius:8px;padding:6px 11px;font-size:.78rem;font-weight:800;cursor:pointer;">✅ موافقة ونشر</button>
-              <button type="button" onclick="adminSetMedModStatus('${r.id}', 'rejected')" style="background:#d97706;color:#fff;border:none;border-radius:8px;padding:6px 11px;font-size:.78rem;font-weight:800;cursor:pointer;">❌ رفض</button>
+              <button type="button" onclick="setMedModerationStatus('${r.id}', 'approved')" style="border:none;border-radius:8px;background:#16a34a;color:#fff;padding:6px 10px;font-weight:800;cursor:pointer;font-size:.78rem;">✓ موافقة ونشر</button>
+              <button type="button" onclick="setMedModerationStatus('${r.id}', 'rejected')" style="border:none;border-radius:8px;background:#dc2626;color:#fff;padding:6px 10px;font-weight:800;cursor:pointer;font-size:.78rem;">✕ رفض وحذف</button>
             </div>
           </div>
         `;
       }).join('');
     }
 
-    async function adminSetMedModStatus(medId, nextStatus) {
-      if (!isAdminUnlocked) return;
-      const isApproved = nextStatus === 'approved';
-      medicineRequests = medicineRequests.map(r => r.id === medId ? { ...r, modStatus: nextStatus, approved: isApproved } : r);
-      localStorage.setItem('sehati_med_requests', JSON.stringify(medicineRequests));
-
-      if (window.fbReady && window.fb.db) {
-        try { await window.fb.setDoc(window.fb.doc(window.fb.db, "medicine_requests", medId), { modStatus: nextStatus, approved: isApproved }, { merge: true }); } catch (_) {}
-      }
-
-      renderMedicineRequests();
-      if (isUserAuthenticatedActive()) renderUserArchiveMeds();
-      renderAdminDashboardAll();
-      showToast(isApproved ? '✅ تم نشر طلب الدواء للعموم' : '❌ تم رفض طلب الدواء');
+    function mapOsmAmenityToCat(amenity, healthcare) {
+      const a = String(amenity || '').toLowerCase();
+      const h = String(healthcare || '').toLowerCase();
+      if (a === 'pharmacy' || h === 'pharmacy') return 'p';
+      if (a === 'hospital' || h === 'hospital') return 'h';
+      if (a === 'clinic' || h === 'clinic') return 'c';
+      if (a === 'dentist' || h === 'dentist') return 'g';
+      if (h === 'laboratory' || a === 'laboratory') return 'l';
+      return 'd';
     }
 
     async function processBulkImport() {
-      if (!isAdminUnlocked) { showToast(tr('adminAuthRequired')); return; }
-      const fileInp = document.getElementById('importFile');
-      const file = fileInp.files && fileInp.files[0] ? fileInp.files[0] : null;
-      if (!file) { showToast('اختر ملف GeoJSON أو JSON أولاً'); return; }
-      const limit = Number(document.getElementById('importLimit').value) || 200;
+      if (!isAdminUnlocked || !window.fbReady) { showToast(tr('adminAuthRequired')); return; }
+      const fileInput = document.getElementById('importFile');
       const statusEl = document.getElementById('importStatus');
-      statusEl.textContent = '⏳ جاري قراءة الملف والاستيراد...';
+      const limit = parseInt(document.getElementById('importLimit').value, 10) || 200;
 
+      if (!fileInput.files || !fileInput.files[0]) {
+        statusEl.textContent = 'يرجى اختيار ملف GeoJSON أو JSON أولاً.';
+        return;
+      }
+
+      statusEl.textContent = '⏳ جاري قراءة ومعالجة الملف...';
       try {
-        const txt = await file.text();
-        const parsed = JSON.parse(txt);
-        const features = Array.isArray(parsed.features) ? parsed.features : (Array.isArray(parsed) ? parsed : []);
-        const items = features.slice(0, limit).map((f, idx) => {
-          const props = f.properties || f || {};
-          const coords = f.geometry && Array.isArray(f.geometry.coordinates) ? f.geometry.coordinates : [null, null];
-          const lng = props.lng ?? props.lon ?? (typeof coords[0] === 'number' ? coords[0] : null);
-          const lat = props.lat ?? (typeof coords[1] === 'number' ? coords[1] : null);
-          const rawTp = String(props.tp || props.type || props.amenity || 'c').toLowerCase();
-          const tp = ['d', 'c', 'p', 'h', 'l', 'g', 'r'].includes(rawTp)
-            ? rawTp
-            : (rawTp.includes('pharm') ? 'p' : rawTp.includes('hosp') ? 'h' : rawTp.includes('dent') ? 'g' : rawTp.includes('lab') ? 'l' : 'c');
+        const text = await fileInput.files[0].text();
+        const json = JSON.parse(text);
+        const features = Array.isArray(json.features) ? json.features : (Array.isArray(json) ? json : []);
 
-          const nm = props.nm_ar || props.name || props.nm || `مرفق صحي #${idx + 1}`;
-          const sp = props.sp_ar || props.specialty || props.sp || 'خدمات طبية';
-          const srv = props.srv_ar || props.services || props.srv || 'فحوصات واستشارات';
-          const ad = props.ad_ar || props.address || props.wilaya || props.ad || 'الجزائر';
-          const hr = props.hr_ar || props.hours || props.hr || '08:00 - 17:00';
-          const ph = String(props.ph || props.phone || '').trim();
+        const parsedItems = [];
+        for (let i = 0; i < features.length && parsedItems.length < limit; i++) {
+          const f = features[i] || {};
+          const props = f.properties || {};
+          const geom = f.geometry || {};
+          const coords = Array.isArray(geom.coordinates) ? geom.coordinates : [];
+          const lng = typeof coords[0] === 'number' ? coords[0] : null;
+          const lat = typeof coords[1] === 'number' ? coords[1] : null;
 
-          return {
-            id: `imp_${Date.now()}_${idx}`,
-            tp, approved: true, verified: false,
-            nm_ar: nm, nm_fr: props.nm_fr || nm, nm_en: props.nm_en || nm,
-            sp_ar: sp, sp_fr: props.sp_fr || sp, sp_en: props.sp_en || sp,
-            srv_ar: srv, srv_fr: props.srv_fr || srv, srv_en: props.srv_en || srv,
-            ad_ar: ad, ad_fr: props.ad_fr || ad, ad_en: props.ad_en || ad,
-            hr_ar: hr, hr_fr: props.hr_fr || hr, hr_en: props.hr_en || hr,
-            ph, lat, lng, feat: false, canBook: false
-          };
-        });
+          const nameAr = props['name:ar'] || props.name || props.nm_ar || '';
+          const nameFr = props['name:fr'] || props.name || props.nm_fr || nameAr;
+          const nameEn = props['name:en'] || props.name || props.nm_en || nameFr;
+          if (!nameAr && !nameFr) continue;
 
-        const nonImported = localPlaces.filter(p => !String(p.id || '').startsWith('imp_'));
-        localPlaces = [...nonImported, ...items];
-        window.placesData = [...window.defaultPlacesList, ...localPlaces];
-        localStorage.setItem('sehati_pro_places', JSON.stringify(localPlaces));
+          const tp = props.tp || mapOsmAmenityToCat(props.amenity, props.healthcare);
+          const phone = props.phone || props['contact:phone'] || props.ph || '';
+          const addr = props['addr:full'] || props['addr:city'] || props['addr:street'] || props.ad_ar || 'الجزائر';
+          const hours = props.opening_hours || props.hr_ar || '08:00 - 17:00';
+          const spec = props['healthcare:speciality'] || props.speciality || props.sp_ar || '';
 
-        if (window.fbReady && window.fb.db && window.fb.writeBatch) {
-          const batchSize = 50;
-          for (let i = 0; i < items.length; i += batchSize) {
-            const batch = window.fb.writeBatch(window.fb.db);
-            const chunk = items.slice(i, i + batchSize);
-            chunk.forEach(item => {
-              batch.set(window.fb.doc(window.fb.db, "health_places", item.id), item, { merge: true });
-            });
-            await batch.commit();
-          }
+          parsedItems.push({
+            id: props.id || `imp_${Date.now()}_${i}`,
+            tp,
+            approved: true,
+            verified: false,
+            nm_ar: nameAr || nameFr,
+            nm_fr: nameFr || nameAr,
+            nm_en: nameEn || nameFr,
+            sp_ar: spec || 'مرفق صحي',
+            sp_fr: spec || 'Établissement de santé',
+            sp_en: spec || 'Health Facility',
+            srv_ar: props.srv_ar || 'خدمات صحية واستشارات',
+            srv_fr: props.srv_fr || 'Services médicaux',
+            srv_en: props.srv_en || 'Medical services',
+            ad_ar: addr,
+            ad_fr: addr,
+            ad_en: addr,
+            hr_ar: hours,
+            hr_fr: hours,
+            hr_en: hours,
+            ph: phone,
+            lat,
+            lng,
+            feat: false,
+            canBook: tp !== 'h'
+          });
         }
 
-        statusEl.textContent = `✅ تم استيراد ${items.length} مرفق بنجاح`;
-        render();
-        renderAdminDashboardAll();
+        const nonImported = localPlaces.filter(p => !String(p.id).startsWith('imp_'));
+        localPlaces = [...nonImported, ...parsedItems];
+        localStorage.setItem('sehati_pro_places', JSON.stringify(localPlaces));
+        window.placesData = [...window.defaultPlacesList, ...localPlaces];
+
+        if (window.fbReady && window.fb.db && window.fb.writeBatch) {
+          const batch = window.fb.writeBatch(window.fb.db);
+          parsedItems.forEach(item => {
+            batch.set(window.fb.doc(window.fb.db, "health_places", item.id), item, { merge: true });
+          });
+          await batch.commit();
+        }
+
+        statusEl.textContent = `✅ تم استيراد ${parsedItems.length} مرفق بنجاح!`;
+        window.render();
       } catch (e) {
-        statusEl.textContent = '❌ تعذّر استيراد الملف';
+        statusEl.textContent = `❌ خطأ أثناء الاستيراد: ${e.message || e}`;
       }
     }
 
     async function clearImportedData() {
-      if (!isAdminUnlocked) { showToast(tr('adminAuthRequired')); return; }
-      const importedIds = localPlaces.filter(p => String(p.id || '').startsWith('imp_')).map(p => p.id);
-      localPlaces = localPlaces.filter(p => !String(p.id || '').startsWith('imp_'));
-      window.placesData = [...window.defaultPlacesList, ...localPlaces];
+      if (!isAdminUnlocked || !window.fbReady) { showToast(tr('adminAuthRequired')); return; }
+      const importedIds = localPlaces.filter(p => String(p.id).startsWith('imp_')).map(p => p.id);
+      localPlaces = localPlaces.filter(p => !String(p.id).startsWith('imp_'));
       localStorage.setItem('sehati_pro_places', JSON.stringify(localPlaces));
+      window.placesData = [...window.defaultPlacesList, ...localPlaces];
 
       if (window.fbReady && window.fb.db) {
         for (const id of importedIds) {
@@ -5409,245 +5391,262 @@
         }
       }
 
-      document.getElementById('importStatus').textContent = '🗑️ تم حذف البيانات المستوردة';
-      render();
-      renderAdminDashboardAll();
+      document.getElementById('importStatus').textContent = `🗑️ تم حذف ${importedIds.length} مرفق مستورد.`;
+      window.render();
     }
 
     async function saveAdminSettings() {
-      if (!isAdminUnlocked) { showToast(tr('adminAuthRequired')); return; }
-      window.adminConfig.wa = document.getElementById('newAdminWa').value.trim() || "213550000000";
-      window.adminConfig.adText = document.getElementById('newAdText').value.trim() || tr('defaultAdText');
+      if (!isAdminUnlocked || !window.fbReady) { showToast(tr('adminAuthRequired')); return; }
+      const wa = document.getElementById('newAdminWa').value.trim();
+      const adText = document.getElementById('newAdText').value.trim();
+
+      if (wa) window.adminConfig.wa = wa;
+      if (adText) window.adminConfig.adText = adText;
+
       localStorage.setItem('sehati_admin_cfg', JSON.stringify(window.adminConfig));
       window.applyAdminConfigToUI();
+
       if (window.fbReady && window.fb.db) {
-        try { await window.fb.setDoc(window.fb.doc(window.fb.db, "app_config", "admin"), window.adminConfig, { merge: true }); } catch (e) {}
+        try { await window.fb.setDoc(window.fb.doc(window.fb.db, "app_config", "admin"), window.adminConfig, { merge: true }); } catch (_) {}
       }
-      render();
-      showToast('✅ تم حفظ الإعدادات ونشرها');
+      showToast('✅ تم حفظ الإعدادات بنجاح');
     }
 
-    function render() {
-      const q = document.getElementById('searchInput').value.toLowerCase().trim(),
-            box = document.getElementById('listContainer');
+    window.render = function() {
+      const q = (document.getElementById('searchInput')?.value || '').trim().toLowerCase();
+      const container = document.getElementById('listContainer');
+      if (!container) return;
 
-      const visibleList = window.placesData.filter(isItemPubliclyVisible);
+      const visibleList = window.placesData.filter(item => {
+        if (!isItemPubliclyVisible(item)) return false;
+        if (currentCat === 'fav' && !favs.includes(item.id)) return false;
+        if (currentCat !== 'all' && currentCat !== 'fav' && item.tp !== currentCat) return false;
 
-      const list = visibleList.filter(p => {
-        if (!p) return false;
-        const isFeaturedTier = isProMaxTier(p);
-        const matchCat =
-          currentCat === 'all' ? true :
-          currentCat === 'fav' ? favs.includes(p.id) :
-          p.tp === currentCat;
-
-        const blob = `${p.nm_ar || ''} ${p.nm_fr || ''} ${p.nm_en || ''} ${p.sp_ar || ''} ${p.sp_fr || ''} ${p.sp_en || ''} ${p.srv_ar || ''} ${p.srv_fr || ''} ${p.srv_en || ''} ${p.ad_ar || ''} ${p.ad_fr || ''} ${p.ad_en || ''} ${p.ph || ''}`.toLowerCase();
-        return matchCat && (!q || blob.includes(q));
-      }).sort((a, b) => {
-        const aMax = isProMaxTier(a) ? 1 : 0;
-        const bMax = isProMaxTier(b) ? 1 : 0;
-        return bMax - aMax;
+        if (!q) return true;
+        const haystack = [
+          item.nm_ar, item.nm_fr, item.nm_en,
+          item.sp_ar, item.sp_fr, item.sp_en,
+          item.srv_ar, item.srv_fr, item.srv_en,
+          item.ad_ar, item.ad_fr, item.ad_en,
+          item.ph
+        ].filter(Boolean).join(' ').toLowerCase();
+        return haystack.includes(q);
       });
 
-      document.getElementById('totalCounter').textContent = `${list.length}`;
-      if (!list.length) { box.innerHTML = `<p style="text-align:center;color:var(--muted);padding:24px;">${tr('empty')}</p>`; return; }
+      visibleList.sort((a, b) => {
+        const aMax = isProMaxTier(a) ? 1 : 0;
+        const bMax = isProMaxTier(b) ? 1 : 0;
+        if (aMax !== bMax) return bMax - aMax;
+        const aPro = isAdminActivatedPro(a) ? 1 : 0;
+        const bPro = isAdminActivatedPro(b) ? 1 : 0;
+        return bPro - aPro;
+      });
 
-      box.innerHTML = list.map(p => {
-        const isFav = favs.includes(p.id),
-              isMaxFeatured = isProMaxTier(p),
-              showVerBadge = isAdminActivatedPro(p) && (p.verified === true || String(p.planTier || '').toLowerCase() === 'pro' || isMaxFeatured),
-              tierBadgeHtml = renderTierBadgeHtml(p),
-              hasCoords = (p.lat != null && p.lng != null && !Number.isNaN(Number(p.lat)) && !Number.isNaN(Number(p.lng))),
-              mapUrl = hasCoords
-                ? `https://www.google.com/maps?q=${p.lat},${p.lng}`
-                : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(getLocalizedField(p, 'ad') || getLocalizedField(p, 'nm'))}`,
-              canBookNow = Boolean(p.canBook !== false),
-              dispName = getLocalizedField(p, 'nm'),
-              dispSpec = getLocalizedField(p, 'sp'),
-              dispSrv = getLocalizedField(p, 'srv'),
-              dispAddr = getLocalizedField(p, 'ad'),
-              dispHr = getLocalizedField(p, 'hr');
+      const counterEl = document.getElementById('totalCounter');
+      if (counterEl) counterEl.textContent = `${visibleList.length}`;
+
+      if (!visibleList.length) {
+        container.innerHTML = `<p style="text-align:center;color:var(--muted);padding:24px;">${tr('empty')}</p>`;
+        return;
+      }
+
+      container.innerHTML = visibleList.map(item => {
+        const isFav = favs.includes(item.id);
+        const nm = getLocalizedField(item, 'nm');
+        const sp = getLocalizedField(item, 'sp');
+        const srv = getLocalizedField(item, 'srv');
+        const ad = getLocalizedField(item, 'ad');
+        const hr = getLocalizedField(item, 'hr');
+        const isMax = isProMaxTier(item);
+        const canBook = item.canBook !== false && item.tp !== 'h';
+        const hasCoords = typeof item.lat === 'number' && typeof item.lng === 'number' && !Number.isNaN(item.lat) && !Number.isNaN(item.lng);
+        const mapUrl = hasCoords
+          ? `https://www.google.com/maps?q=${item.lat},${item.lng}`
+          : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${nm} ${ad}`)}`;
+
+        const verifiedBadge = item.verified ? renderVerifiedBadgeHtml(tr('verifiedLbl')) : '';
+        const tierBadge = renderTierBadgeHtml(item);
 
         return `
-          <div class="item-card ${isMaxFeatured ? 'featured' : ''}">
-            <div class="item-title">
-              <span>${dispName}</span>
-              ${showVerBadge ? renderVerifiedBadgeHtml(tr('verifiedLbl')) : ''}
-              ${tierBadgeHtml}
-            </div>
-            <div class="item-sub">${dispSpec}</div>
-            <div class="item-services">🩺 ${dispSrv}</div>
+          <article class="item-card ${isMax ? 'featured' : ''}">
+            <div class="item-title">${nm} ${verifiedBadge} ${tierBadge}</div>
+            <div class="item-sub">${sp}</div>
+            ${srv ? `<div class="item-services">${srv}</div>` : ''}
             <div class="item-meta">
-              <div>📍 ${dispAddr}</div>
-              <div><span class="dot-open"></span>${dispHr}</div>
-              ${p.ph ? `<div>📞 <b>${p.ph}</b></div>` : ''}
+              <div>📍 ${ad}</div>
+              ${hr ? `<div><span class="dot-open"></span>${hr}</div>` : ''}
             </div>
-            <div class="item-doctor-footer">🩺 ${dispName}</div>
             <div class="actions">
-              ${canBookNow ? `<button class="act-btn act-book" onclick="openBookingModal('${p.id}')">${tr('book')}</button>` : ''}
-              ${p.ph ? `<a href="tel:${p.ph}" class="act-btn act-call">${tr('call')}</a>` : ''}
-              <a href="${mapUrl}" target="_blank" class="act-btn act-map">${tr('map')}</a>
-              <button class="act-btn act-fav ${isFav ? 'saved' : ''}" onclick="toggleFav('${p.id}')">♥</button>
+              ${canBook
+                ? `<button class="act-btn act-book" onclick="openBooking('${item.id}')">${tr('book')}</button>`
+                : `<a class="act-btn act-call" href="tel:${item.ph || '115'}">${tr('call')}</a>`}
+              <a class="act-btn act-call" href="tel:${item.ph || ''}">${tr('call')}</a>
+              <a class="act-btn act-map" href="${mapUrl}" target="_blank" rel="noopener noreferrer">${tr('map')}</a>
+              <button class="act-btn act-fav ${isFav ? 'saved' : ''}" onclick="toggleFav('${item.id}')">${isFav ? '♥' : '♡'}</button>
             </div>
-          </div>`;
+          </article>
+        `;
       }).join('');
-    }
+    };
 
     (function () {
-      const adsCollection = 'ads';
-      const fallbackText = 'ضاعف عدد مرضاك وزبائنك! أعلن عن عيادتك، صيدليتك، أو مخبرك في الواجهة الرئيسية لتطبيق صحتي أمام آلاف الباحثين يومياً.';
-      let adsList = [], currentIndex = 0, rotateTimer = null, editingAdId = null;
+      const STORAGE_KEY = 'sehati_storage_ads_v1';
+      let adsList = [];
+      let activeIndex = 0;
+      let cycleTimer = null;
+      let editingAdId = null;
 
-      const POS_CLASSES = [
-        'pos-top-right', 'pos-mid-right', 'pos-bottom-right',
-        'pos-top-center', 'pos-mid-center', 'pos-bottom-center',
-        'pos-top-left', 'pos-mid-left', 'pos-bottom-left'
-      ];
-
-      function applyTextPositionClass(overlayEl, posVal) {
-        if (!overlayEl) return;
-        POS_CLASSES.forEach(c => overlayEl.classList.remove(c));
-        const cleanPos = POS_CLASSES.includes('pos-' + posVal) ? ('pos-' + posVal) : 'pos-bottom-right';
-        overlayEl.classList.add(cleanPos);
+      function readStoredAds() {
+        try {
+          const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (_) {
+          return [];
+        }
       }
 
-      function normalizeAdLink(raw) {
-        const v = String(raw || '').trim();
-        if (!v) return '';
-        if (/^https?:\/\//i.test(v)) return v;
-        if (/^(www\.|maps\.|goo\.gl|youtu\.be|youtube\.com|instagram\.com|facebook\.com|tiktok\.com|wa\.me)/i.test(v)) {
-          return 'https://' + v;
-        }
-        return '';
+      function writeStoredAds(list) {
+        adsList = Array.isArray(list) ? list : [];
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(adsList));
+        } catch (_) {}
       }
 
-      window.handleMainAdTap = function () {
-        const ad = adsList[currentIndex] || adsList[0];
-        const targetUrl = normalizeAdLink(ad && (ad.clickUrl || ad.linkUrl || ad.url || ad.targetUrl));
-        if (targetUrl) {
-          window.open(targetUrl, '_blank', 'noopener,noreferrer');
-        }
-      };
+      function isVideoUrl(url) {
+        return /\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(String(url || '').trim());
+      }
 
-      function showAd(ad) {
-        const box = document.getElementById('mainAdBox'),
-              placeholder = document.getElementById('adEmptyPlaceholder'),
-              imgEl = document.getElementById('adImgEl'),
-              vidEl = document.getElementById('adVideoEl'),
-              overlay = document.getElementById('adOverlayBox'),
-              titleEl = document.getElementById('adTitle'),
-              descEl = document.getElementById('adDesc');
-        if (!box) return;
+      function normalizeExternalUrl(raw) {
+        const s = String(raw || '').trim();
+        if (!s) return '';
+        if (/^https?:\/\//i.test(s)) return s;
+        return `https://${s}`;
+      }
 
-        box.style.display = 'block';
-        vidEl.pause();
-        vidEl.removeAttribute('src');
-        vidEl.style.display = 'none';
-        imgEl.removeAttribute('src');
-        imgEl.style.display = 'none';
+      function applyOverlayPosition(el, posKey) {
+        if (!el) return;
+        const allowed = [
+          'top-right', 'mid-right', 'bottom-right',
+          'top-center', 'mid-center', 'bottom-center',
+          'top-left', 'mid-left', 'bottom-left'
+        ];
+        const cleanPos = allowed.includes(posKey) ? posKey : 'bottom-right';
+        el.className = `ads-overlay-grad pos-${cleanPos}`;
+      }
 
-        if (!ad) {
+      function showAdAt(idx) {
+        const box = document.getElementById('mainAdBox');
+        const placeholder = document.getElementById('adEmptyPlaceholder');
+        const imgEl = document.getElementById('adImgEl');
+        const vidEl = document.getElementById('adVideoEl');
+        const ovEl = document.getElementById('adOverlayBox');
+        const tEl = document.getElementById('adTitle');
+        const dEl = document.getElementById('adDesc');
+
+        if (!box || !placeholder || !imgEl || !vidEl || !ovEl || !tEl || !dEl) return;
+
+        if (!adsList.length) {
+          imgEl.style.display = 'none';
+          imgEl.removeAttribute('src');
+          vidEl.style.display = 'none';
+          vidEl.removeAttribute('src');
+          ovEl.style.display = 'none';
+          placeholder.style.display = 'flex';
           box.classList.remove('clickable-ad');
-          if (placeholder) placeholder.style.display = 'flex';
-          if (overlay) overlay.style.display = 'none';
-          if (titleEl) titleEl.textContent = '';
-          if (descEl) descEl.textContent = '';
           return;
         }
 
-        if (placeholder) placeholder.style.display = 'none';
-        const clickableUrl = normalizeAdLink(ad.clickUrl || ad.linkUrl || ad.url || ad.targetUrl);
-        box.classList.toggle('clickable-ad', Boolean(clickableUrl));
+        activeIndex = ((idx % adsList.length) + adsList.length) % adsList.length;
+        const ad = adsList[activeIndex];
+        const mediaSrc = String(ad.mediaUrl || ad.imageData || '').trim();
+        const titleTxt = String(ad.title || '').trim();
+        const descTxt = String(ad.desc || '').trim();
+        const clickUrl = normalizeExternalUrl(ad.clickUrl || '');
 
-        const hasTitle = Boolean(ad.title && String(ad.title).trim());
-        const hasDesc = Boolean(ad.desc && String(ad.desc).trim());
+        placeholder.style.display = 'none';
+        box.classList.toggle('clickable-ad', Boolean(clickUrl));
 
-        if (overlay) {
-          applyTextPositionClass(overlay, ad.textPos || 'bottom-right');
-          if (hasTitle || hasDesc) {
-            overlay.style.display = 'flex';
-            if (titleEl) {
-              titleEl.textContent = hasTitle ? ad.title : '';
-              titleEl.style.display = hasTitle ? 'block' : 'none';
-            }
-            if (descEl) {
-              descEl.textContent = hasDesc ? ad.desc : '';
-              descEl.style.display = hasDesc ? 'block' : 'none';
-            }
-          } else {
-            overlay.style.display = 'none';
-          }
-        }
-
-        const mediaUrl = ad.mediaUrl || ad.imageUrl || ad.imgData || '';
-        const isVideo = ad.mediaType === 'video' || /\.(mp4|webm|ogg)(\?|$)/i.test(mediaUrl);
-
-        if (mediaUrl && isVideo) {
-          vidEl.src = mediaUrl;
+        if (mediaSrc && isVideoUrl(mediaSrc)) {
+          imgEl.style.display = 'none';
+          imgEl.removeAttribute('src');
+          vidEl.src = mediaSrc;
           vidEl.style.display = 'block';
-          vidEl.play().catch(() => {});
-        } else if (mediaUrl) {
-          imgEl.src = mediaUrl;
+        } else if (mediaSrc) {
+          vidEl.style.display = 'none';
+          vidEl.removeAttribute('src');
+          imgEl.src = mediaSrc;
           imgEl.style.display = 'block';
         } else {
-          if (placeholder) placeholder.style.display = 'flex';
+          imgEl.style.display = 'none';
+          vidEl.style.display = 'none';
+        }
+
+        if (titleTxt || descTxt) {
+          tEl.textContent = titleTxt;
+          dEl.textContent = descTxt;
+          applyOverlayPosition(ovEl, ad.textPos || 'bottom-right');
+          ovEl.style.display = 'flex';
+        } else {
+          ovEl.style.display = 'none';
         }
       }
 
-      function renderTickerText(ads) {
-        updateGoldTickerState();
+      function restartAdCycle() {
+        if (cycleTimer) {
+          clearTimeout(cycleTimer);
+          cycleTimer = null;
+        }
+        if (adsList.length <= 1) return;
+        const currentAd = adsList[activeIndex] || {};
+        const sec = Math.max(1, Math.min(120, Number(currentAd.durationSec || 6)));
+        cycleTimer = setTimeout(() => {
+          showAdAt(activeIndex + 1);
+          restartAdCycle();
+        }, sec * 1000);
       }
 
-      function startRotation() {
-        clearInterval(rotateTimer);
-        if (!adsList.length) { showAd(null); renderTickerText([]); return; }
-        currentIndex = 0;
-        showAd(adsList[0]);
-        renderTickerText(adsList);
-        if (adsList.length === 1) return;
-        const sec = Math.max(2, Number(adsList[0].durationSec) || 6) * 1000;
-        rotateTimer = setInterval(() => {
-          currentIndex = (currentIndex + 1) % adsList.length;
-          showAd(adsList[currentIndex]);
-        }, sec);
-      }
+      window.handleMainAdTap = function() {
+        if (!adsList.length) return;
+        const ad = adsList[activeIndex] || {};
+        const clickUrl = normalizeExternalUrl(ad.clickUrl || '');
+        if (!clickUrl) return;
+        window.open(clickUrl, '_blank', 'noopener,noreferrer');
+      };
 
-      async function loadAdsFromFirestore() {
-        if (!window.fbReady || !window.fb.db) return;
-        try {
-          const snap = await window.fb.getDocs(window.fb.collection(window.fb.db, adsCollection));
-          const list = [];
-          snap.forEach(d => {
-            const data = d.data() || {};
-            if (data.active !== false) {
-              list.push({ id: d.id, ...data });
+      async function syncAdsFromCloud() {
+        const local = readStoredAds();
+        if (local.length) {
+          writeStoredAds(local);
+          showAdAt(0);
+          restartAdCycle();
+        }
+        if (window.fbReady && window.fb.db) {
+          try {
+            const snap = await window.fb.getDocs(window.fb.collection(window.fb.db, "ads"));
+            const cloudAds = [];
+            snap.forEach(d => {
+              const dt = d.data() || {};
+              cloudAds.push({ id: dt.id || d.id, ...dt });
+            });
+            cloudAds.sort((a, b) => Number(a.order || 0) - Number(b.order || 0));
+            if (cloudAds.length > 0) {
+              writeStoredAds(cloudAds);
+              showAdAt(0);
+              restartAdCycle();
             }
-          });
-          list.sort((a, b) => (a.order || 0) - (b.order || 0));
-          adsList = list;
-          startRotation();
-          if (isAdminUnlocked) renderManagerList();
-        } catch (e) {}
-      }
-
-      function fileToDataUrl(file) {
-        return new Promise((res, rej) => {
-          const r = new FileReader();
-          r.onload = () => res(r.result);
-          r.onerror = rej;
-          r.readAsDataURL(file);
-        });
+          } catch (_) {}
+        }
       }
 
       function setQuickStatus(msg) {
-        const el = document.getElementById('sehatiQuickStatus');
-        if (!el) return;
+        const st = document.getElementById('sehatiQuickStatus');
+        if (!st) return;
         if (!msg) {
-          el.textContent = '';
-          el.style.display = 'none';
+          st.style.display = 'none';
+          st.textContent = '';
         } else {
-          el.textContent = msg;
-          el.style.display = 'block';
+          st.style.display = 'block';
+          st.textContent = msg;
         }
       }
 
@@ -5662,137 +5661,155 @@
         document.getElementById('sehatiQuickTextPos').value = 'bottom-right';
         document.getElementById('sehatiQuickAdd').textContent = 'إضافة ونشر الإعلان';
         document.getElementById('sehatiQuickCancelEdit').style.display = 'none';
+        setQuickStatus('');
       }
 
-      window.startEditSehatiAd = function (id) {
-        if (!isAdminUnlocked) { showToast(tr('adminAuthRequired')); return; }
-        const ad = adsList.find(x => x.id === id);
-        if (!ad) return;
-        editingAdId = id;
-        document.getElementById('sehatiQuickSec').value = ad.durationSec || 6;
-        document.getElementById('sehatiQuickUrl').value = ad.mediaUrl || ad.imageUrl || '';
+      window.editQuickAd = function(adId) {
+        const target = adsList.find(a => a.id === adId);
+        if (!target) return;
+        editingAdId = adId;
+        document.getElementById('sehatiQuickSec').value = String(target.durationSec || 6);
+        document.getElementById('sehatiQuickUrl').value = target.mediaUrl || '';
         document.getElementById('sehatiQuickFile').value = '';
-        document.getElementById('sehatiQuickClickUrl').value = ad.clickUrl || ad.linkUrl || ad.url || '';
-        document.getElementById('sehatiQuickTitle').value = ad.title || '';
-        document.getElementById('sehatiQuickDesc').value = ad.desc || '';
-        document.getElementById('sehatiQuickTextPos').value = ad.textPos || 'bottom-right';
-        document.getElementById('sehatiQuickAdd').textContent = '💾 حفظ التعديل';
+        document.getElementById('sehatiQuickClickUrl').value = target.clickUrl || '';
+        document.getElementById('sehatiQuickTitle').value = target.title || '';
+        document.getElementById('sehatiQuickDesc').value = target.desc || '';
+        document.getElementById('sehatiQuickTextPos').value = target.textPos || 'bottom-right';
+        document.getElementById('sehatiQuickAdd').textContent = 'حفظ تعديل الإعلان';
         document.getElementById('sehatiQuickCancelEdit').style.display = 'block';
-        setQuickStatus('✏️ وضع تعديل الإعلان نشط');
+        setQuickStatus(`جاري تعديل الإعلان: ${target.title || target.id}`);
       };
 
-      function renderManagerList() {
+      window.deleteQuickAd = async function(adId) {
+        if (!isAdminUnlocked) { showToast(tr('adminAuthRequired')); return; }
+        const filtered = adsList.filter(a => a.id !== adId);
+        writeStoredAds(filtered);
+        if (window.fbReady && window.fb.db) {
+          try { await window.fb.deleteDoc(window.fb.doc(window.fb.db, "ads", adId)); } catch (_) {}
+        }
+        if (editingAdId === adId) resetQuickForm();
+        showAdAt(0);
+        restartAdCycle();
+        renderQuickAdsList();
+      };
+
+      function renderQuickAdsList() {
         const listEl = document.getElementById('sehatiQuickList');
         if (!listEl) return;
-        if (!isAdminUnlocked) { listEl.innerHTML = ''; return; }
-        listEl.innerHTML = adsList.map(a =>
-          `<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;background:#091614;padding:6px 8px;border-radius:8px;border:1px solid #263238;">
-            <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${a.title || a.desc || 'إعلان'} (${a.durationSec || 6}ث)</span>
-            <span style="display:flex;gap:4px;flex-shrink:0;">
-              <button type="button" onclick="window.startEditSehatiAd('${a.id}')" style="background:#0284c7;color:#fff;border:none;border-radius:6px;padding:3px 8px;cursor:pointer;font-size:11px;">تعديل</button>
-              <button type="button" onclick="window.deleteSehatiAd('${a.id}')" style="background:#d32f2f;color:#fff;border:none;border-radius:6px;padding:3px 8px;cursor:pointer;font-size:11px;">حذف</button>
-            </span>
-          </div>`
-        ).join('');
+        if (!adsList.length) {
+          listEl.innerHTML = `<div style="text-align:center;color:#94a3b8;padding:8px;">لا توجد إعلانات مضافة حالياً.</div>`;
+          return;
+        }
+        listEl.innerHTML = adsList.map((a, i) => `
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;background:#091614;border:1px solid #1f4e46;border-radius:9px;padding:7px 9px;">
+            <div style="min-width:0;flex:1;">
+              <div style="font-weight:800;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">#${i + 1} • ${a.title || 'إعلان'} (${a.durationSec || 6}ث)</div>
+              <div style="font-size:11px;color:#94a3b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${a.desc || a.clickUrl || ''}</div>
+            </div>
+            <div style="display:flex;gap:5px;flex-shrink:0;">
+              <button type="button" onclick="window.editQuickAd('${a.id}')" style="background:#0284c7;color:#fff;border:none;border-radius:6px;padding:4px 8px;font-size:11px;font-weight:800;cursor:pointer;">تعديل</button>
+              <button type="button" onclick="window.deleteQuickAd('${a.id}')" style="background:#dc2626;color:#fff;border:none;border-radius:6px;padding:4px 8px;font-size:11px;font-weight:800;cursor:pointer;">حذف</button>
+            </div>
+          </div>
+        `).join('');
       }
 
-      window.deleteSehatiAd = async function (id) {
+      window.openSehatiAdsManager = function() {
         if (!isAdminUnlocked) { showToast(tr('adminAuthRequired')); return; }
-        if (!window.fbReady || !window.fb.db) { showToast(tr('adminAuthRequired')); return; }
-        try {
-          await window.fb.deleteDoc(window.fb.doc(window.fb.db, adsCollection, id));
-          if (editingAdId === id) resetQuickForm();
-          setQuickStatus('🗑️ تم حذف الإعلان من Firebase');
-          await loadAdsFromFirestore();
-        } catch (e) {
-          setQuickStatus('❌ تعذّر حذف الإعلان: ' + (e.message || e));
-        }
-      };
-
-      window.openSehatiAdsManager = async function () {
-        if (!isAdminUnlocked) { showToast(tr('adminAuthRequired')); return; }
-        setQuickStatus('');
         resetQuickForm();
-        await loadAdsFromFirestore();
-        renderManagerList();
+        renderQuickAdsList();
         document.getElementById('sehatiQuickModal').style.display = 'block';
       };
 
-      document.getElementById('sehatiQuickClose').onclick = () => {
-        resetQuickForm();
-        setQuickStatus('');
+      document.getElementById('sehatiQuickClose')?.addEventListener('click', () => {
         document.getElementById('sehatiQuickModal').style.display = 'none';
-      };
+      });
 
-      document.getElementById('sehatiQuickCancelEdit').onclick = () => {
+      document.getElementById('sehatiQuickCancelEdit')?.addEventListener('click', () => {
         resetQuickForm();
-        setQuickStatus('تم إلغاء التعديل');
-      };
+      });
 
-      document.getElementById('sehatiQuickAdd').onclick = async () => {
+      document.getElementById('sehatiQuickAdd')?.addEventListener('click', async () => {
         if (!isAdminUnlocked) { showToast(tr('adminAuthRequired')); return; }
-        if (!window.fbReady || !window.fb.db) { showToast(tr('adminAuthRequired')); return; }
-
-        const durationSec = Math.max(1, Number(document.getElementById('sehatiQuickSec').value) || 6);
-        const directUrl = document.getElementById('sehatiQuickUrl').value.trim();
-        const file = document.getElementById('sehatiQuickFile').files[0];
-        const rawClickUrl = document.getElementById('sehatiQuickClickUrl').value.trim();
-        const clickUrl = normalizeAdLink(rawClickUrl);
+        const sec = Math.max(1, Math.min(120, parseInt(document.getElementById('sehatiQuickSec').value, 10) || 6));
+        const mediaUrl = document.getElementById('sehatiQuickUrl').value.trim();
+        const clickUrl = document.getElementById('sehatiQuickClickUrl').value.trim();
         const title = document.getElementById('sehatiQuickTitle').value.trim();
         const desc = document.getElementById('sehatiQuickDesc').value.trim();
         const textPos = document.getElementById('sehatiQuickTextPos').value || 'bottom-right';
+        const fileInp = document.getElementById('sehatiQuickFile');
+        const file = fileInp && fileInp.files && fileInp.files[0] ? fileInp.files[0] : null;
 
-        let mediaUrl = directUrl;
+        let imageData = '';
         if (file) {
-          setQuickStatus('⏳ جاري تجهيز الصورة...');
-          mediaUrl = await fileToDataUrl(file);
+          imageData = await readImageFileAsCompressedDataUrl(file, 960, 0.74);
         }
 
-        const isVideo = /\.(mp4|webm|ogg)(\?|$)/i.test(mediaUrl);
-        const adData = {
-          title,
-          desc,
-          mediaUrl,
-          mediaType: isVideo ? 'video' : 'image',
-          clickUrl,
-          textPos,
-          durationSec,
-          active: true
-        };
+        if (!mediaUrl && !imageData && !title && !desc && !editingAdId) {
+          setQuickStatus('يرجى إدخال عنوان أو وصف أو صورة/رابط للإعلان.');
+          return;
+        }
 
-        try {
-          if (editingAdId) {
-            setQuickStatus('⏳ جاري حفظ التعديل في Firebase...');
-            await window.fb.setDoc(window.fb.doc(window.fb.db, adsCollection, editingAdId), adData, { merge: true });
-            resetQuickForm();
-            setQuickStatus('✅ تم تعديل الإعلان وحفظه في Firebase');
-          } else {
-            setQuickStatus('⏳ جاري نشر الإعلان في Firebase...');
-            adData.order = Date.now();
-            await window.fb.addDoc(window.fb.collection(window.fb.db, adsCollection), adData);
-            resetQuickForm();
-            setQuickStatus('✅ تم إضافة ونشر الإعلان في Firebase');
+        if (editingAdId) {
+          const idx = adsList.findIndex(a => a.id === editingAdId);
+          if (idx !== -1) {
+            const prev = adsList[idx];
+            const updatedAd = {
+              ...prev,
+              durationSec: sec,
+              mediaUrl: mediaUrl || (imageData ? '' : prev.mediaUrl || ''),
+              imageData: imageData || (mediaUrl ? '' : prev.imageData || ''),
+              clickUrl,
+              title,
+              desc,
+              textPos,
+              updatedAt: new Date().toISOString()
+            };
+            adsList[idx] = updatedAd;
+            writeStoredAds(adsList);
+            if (window.fbReady && window.fb.db) {
+              try { await window.fb.setDoc(window.fb.doc(window.fb.db, "ads", updatedAd.id), updatedAd, { merge: true }); } catch (_) {}
+            }
           }
-          await loadAdsFromFirestore();
-        } catch (err) {
-          setQuickStatus('❌ تعذّر حفظ الإعلان في Firebase: ' + (err.message || err));
+        } else {
+          const adId = 'ad_' + Date.now();
+          const newAd = {
+            id: adId,
+            order: adsList.length + 1,
+            durationSec: sec,
+            mediaUrl,
+            imageData,
+            clickUrl,
+            title,
+            desc,
+            textPos,
+            createdAt: new Date().toISOString()
+          };
+          const nextList = [...adsList, newAd];
+          writeStoredAds(nextList);
+          if (window.fbReady && window.fb.db) {
+            try { await window.fb.setDoc(window.fb.doc(window.fb.db, "ads", adId), newAd, { merge: true }); } catch (_) {}
+          }
         }
+
+        resetQuickForm();
+        showAdAt(0);
+        restartAdCycle();
+        renderQuickAdsList();
+        setQuickStatus('✅ تم حفظ ونشر الإعلان بنجاح.');
+      });
+
+      window.initStorageAdsSystem = async function() {
+        await syncAdsFromCloud();
       };
 
-      window.initStorageAdsSystem = loadAdsFromFirestore;
+      writeStoredAds(readStoredAds());
+      showAdAt(0);
+      restartAdCycle();
     })();
 
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
-      });
-    }
-
     applyTranslationsToStaticUI();
-    render();
-    window.updateHeaderProBadge();
-    window.updateHeaderAlertBadges();
-    checkUpcomingAppointmentReminders();
+    window.render();
     setTimeout(() => updateCatIndicator(document.querySelector('.cat-pill.active')), 80);
   </script>
 </body>
