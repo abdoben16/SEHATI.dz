@@ -13,39 +13,37 @@
   <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #ecfdf5;
-      --bg-mesh: radial-gradient(circle at 12% 10%, rgba(20,184,166,0.22), transparent 40%),
-                 radial-gradient(circle at 88% 15%, rgba(2,132,199,0.18), transparent 42%),
-                 radial-gradient(circle at 50% 90%, rgba(16,185,129,0.14), transparent 45%);
+      --bg: #e8fbf5;
+      --bg-mesh: radial-gradient(circle at 10% 8%, rgba(20,184,166,0.26), transparent 42%),
+                 radial-gradient(circle at 90% 14%, rgba(2,132,199,0.22), transparent 45%),
+                 radial-gradient(circle at 50% 95%, rgba(16,185,129,0.18), transparent 48%);
       --surface-solid: #ffffff;
-      --surface-3d: linear-gradient(145deg, rgba(255,255,255,0.96) 0%, rgba(240,253,250,0.9) 100%);
+      --surface-3d: linear-gradient(155deg, rgba(255,255,255,0.97) 0%, rgba(240,253,250,0.92) 100%);
       --text: #0f172a;
       --muted: #475569;
       --primary: #0f766e;
       --primary-2: #14b8a6;
       --blue: #0284c7;
       --danger: #dc2626;
-      --border: rgba(15, 118, 110, 0.16);
-      --shadow-3d: 0 14px 30px -10px rgba(15, 118, 110, 0.22), 0 6px 12px -4px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255,255,255,0.9);
-      --shadow-btn: 0 6px 0 #0d5e57, 0 12px 20px -6px rgba(15,118,110,0.4);
-      --shadow-btn-blue: 0 5px 0 #0369a1, 0 10px 18px -6px rgba(2,132,199,0.4);
+      --border: rgba(15, 118, 110, 0.18);
+      --shadow-3d: 0 18px 34px -12px rgba(15, 118, 110, 0.24), 0 8px 16px -6px rgba(15, 23, 42, 0.1), inset 0 1px 0 rgba(255,255,255,0.95);
+      --shadow-btn: 0 6px 0 #0d5e57, 0 14px 22px -6px rgba(15,118,110,0.42);
       --radius: 22px;
     }
 
     body.dark {
-      --bg: #04110f;
-      --bg-mesh: radial-gradient(circle at 12% 10%, rgba(20,184,166,0.16), transparent 40%),
-                 radial-gradient(circle at 88% 15%, rgba(56,189,248,0.12), transparent 42%),
-                 radial-gradient(circle at 50% 90%, rgba(16,185,129,0.10), transparent 45%);
-      --surface-solid: #0f2925;
-      --surface-3d: linear-gradient(145deg, rgba(16,44,39,0.96) 0%, rgba(9,26,23,0.95) 100%);
+      --bg: #03110f;
+      --bg-mesh: radial-gradient(circle at 10% 8%, rgba(20,184,166,0.2), transparent 42%),
+                 radial-gradient(circle at 90% 14%, rgba(56,189,248,0.14), transparent 45%),
+                 radial-gradient(circle at 50% 95%, rgba(16,185,129,0.12), transparent 48%);
+      --surface-solid: #0d2622;
+      --surface-3d: linear-gradient(155deg, rgba(16,46,41,0.96) 0%, rgba(8,24,21,0.96) 100%);
       --text: #f8fafc;
       --muted: #94a3b8;
       --primary: #14b8a6;
-      --border: rgba(45, 212, 191, 0.22);
-      --shadow-3d: 0 18px 36px -12px rgba(0, 0, 0, 0.65), 0 8px 16px -6px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255,255,255,0.08);
-      --shadow-btn: 0 6px 0 #0a4f4a, 0 12px 22px -6px rgba(0,0,0,0.55);
-      --shadow-btn-blue: 0 5px 0 #075985, 0 10px 18px -6px rgba(0,0,0,0.55);
+      --border: rgba(45, 212, 191, 0.24);
+      --shadow-3d: 0 20px 40px -14px rgba(0,0,0,0.7), inset 0 1px 0 rgba(255,255,255,0.09);
+      --shadow-btn: 0 6px 0 #0a4f4a, 0 14px 24px -6px rgba(0,0,0,0.6);
     }
 
     * {
@@ -63,69 +61,57 @@
       color: var(--text);
       font-size: 15px;
       line-height: 1.55;
-      padding-bottom: 132px;
+      padding-bottom: 136px;
       min-height: 100vh;
       overflow-x: hidden;
-      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    .tilt-3d {
+      transform-style: preserve-3d;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+      will-change: transform;
     }
 
     .hero {
       position: relative;
       overflow: hidden;
-      background: linear-gradient(135deg, #064e48 0%, #0f766e 45%, #0d9488 78%, #0284c7 100%);
+      background: linear-gradient(135deg, #043f3a 0%, #0f766e 45%, #0d9488 78%, #0284c7 100%);
       color: #fff;
       padding: 16px 15px 28px;
-      border-radius: 0 0 30px 30px;
-      box-shadow: 0 18px 36px -10px rgba(6, 78, 72, 0.48), inset 0 -4px 12px rgba(0,0,0,0.18), inset 0 1px 0 rgba(255,255,255,0.28);
-      transform-style: preserve-3d;
-    }
-    .hero::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      opacity: 0.14;
-      pointer-events: none;
-      background-image: radial-gradient(circle at 20% 20%, #fff 1px, transparent 1px),
-                        radial-gradient(circle at 80% 60%, #fff 1.2px, transparent 1.2px);
-      background-size: 38px 38px;
+      border-radius: 0 0 32px 32px;
+      box-shadow: 0 20px 40px -12px rgba(4, 63, 58, 0.55), inset 0 -4px 14px rgba(0,0,0,0.22), inset 0 1px 0 rgba(255,255,255,0.3);
     }
     .hero-inner { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 13px; }
     .brand-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .brand-info b { font-size: 1.55rem; font-weight: 900; display: block; line-height: 1.1; text-shadow: 0 3px 10px rgba(0,0,0,0.22); }
+    .brand-info b { font-size: 1.58rem; font-weight: 900; display: block; line-height: 1.1; text-shadow: 0 4px 12px rgba(0,0,0,0.28); }
     .brand-info small { display: block; opacity: 0.92; font-size: 0.78rem; margin-top: 3px; }
     .brand-tools { display: flex; align-items: center; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
-    .seg { display: inline-flex; background: rgba(0,0,0,0.22); border: 1px solid rgba(255,255,255,0.22); border-radius: 12px; padding: 2px; box-shadow: inset 0 2px 6px rgba(0,0,0,0.22); }
+    .seg { display: inline-flex; background: rgba(0,0,0,0.24); border: 1px solid rgba(255,255,255,0.24); border-radius: 12px; padding: 2px; }
     .seg button { border: 0; background: transparent; color: #fff; font-weight: 800; font-size: 0.72rem; padding: 4px 8px; border-radius: 9px; cursor: pointer; }
-    .seg button.on { background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 100%); color: #0f766e; box-shadow: 0 2px 6px rgba(0,0,0,0.2); }
-    .glass-btn { border: 1px solid rgba(255,255,255,0.28); background: rgba(255,255,255,0.16); backdrop-filter: blur(8px); color: #fff; padding: 5px 10px; border-radius: 11px; font-size: 0.76rem; font-weight: 800; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.16); }
-    .glass-btn:active { transform: translateY(2px) scale(0.96); }
+    .seg button.on { background: #fff; color: #0f766e; }
+    .glass-btn { border: 1px solid rgba(255,255,255,0.3); background: rgba(255,255,255,0.16); backdrop-filter: blur(8px); color: #fff; padding: 5px 10px; border-radius: 11px; font-size: 0.76rem; font-weight: 800; cursor: pointer; }
 
     .logo-3d {
-      width: 72px; height: 72px; border-radius: 22px;
-      background: linear-gradient(145deg, rgba(255,255,255,0.34), rgba(255,255,255,0.08));
-      border: 1px solid rgba(255,255,255,0.45); backdrop-filter: blur(10px);
+      width: 74px; height: 74px; border-radius: 23px;
+      background: linear-gradient(145deg, rgba(255,255,255,0.36), rgba(255,255,255,0.08));
+      border: 1px solid rgba(255,255,255,0.5); backdrop-filter: blur(12px);
       display: grid; place-items: center; cursor: pointer; flex-shrink: 0;
-      box-shadow: 0 12px 24px rgba(0,0,0,0.24), inset 0 2px 4px rgba(255,255,255,0.55), inset 0 -4px 8px rgba(0,0,0,0.18);
-      animation: float3d 4s ease-in-out infinite;
+      box-shadow: 0 14px 26px rgba(0,0,0,0.28), inset 0 2px 5px rgba(255,255,255,0.6);
+      animation: float3d 4.2s ease-in-out infinite;
     }
-    .logo-3d svg { width: 48px; height: 48px; stroke: #fff; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
-    .ecg-path { stroke-dasharray: 120; stroke-dashoffset: 240; animation: ecgDraw 2.3s linear infinite; }
+    .logo-3d svg { width: 48px; height: 48px; stroke: #fff; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .ecg-path { stroke-dasharray: 120; stroke-dashoffset: 240; animation: ecgDraw 2.2s linear infinite; }
     @keyframes ecgDraw { to { stroke-dashoffset: 0; } }
-    @keyframes float3d { 0%, 100% { transform: translateY(0) rotateY(0deg); } 50% { transform: translateY(-4px) rotateY(8deg); } }
+    @keyframes float3d { 0%,100% { transform: translateY(0) rotateY(0deg); } 50% { transform: translateY(-5px) rotateY(10deg); } }
 
     .quick-nav { display: grid; grid-template-columns: 1.25fr 1fr 0.95fr; gap: 8px; }
-    .nav-3d-btn { position: relative; border: 0; border-radius: 14px; padding: 10px 6px; font-size: 0.8rem; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 5px; white-space: nowrap; transition: transform 0.14s ease, box-shadow 0.14s ease; }
-    .nav-3d-btn.portal { background: linear-gradient(180deg, #ffffff 0%, #e6fffa 100%); color: #0f766e; box-shadow: 0 5px 0 #0a5852, 0 10px 18px rgba(0,0,0,0.22); }
-    .nav-3d-btn.glass { background: linear-gradient(180deg, rgba(255,255,255,0.28) 0%, rgba(255,255,255,0.14) 100%); color: #fff; border: 1px solid rgba(255,255,255,0.32); box-shadow: 0 5px 0 rgba(0,0,0,0.24), 0 10px 18px rgba(0,0,0,0.18); backdrop-filter: blur(8px); }
-    .nav-3d-btn:active { transform: translateY(4px); box-shadow: 0 1px 0 rgba(0,0,0,0.22); }
+    .nav-3d-btn { position: relative; border: 0; border-radius: 15px; padding: 10px 6px; font-size: 0.8rem; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 5px; white-space: nowrap; transition: transform 0.14s ease; }
+    .nav-3d-btn.portal { background: linear-gradient(180deg, #ffffff 0%, #e6fffa 100%); color: #0f766e; box-shadow: 0 5px 0 #0a5852, 0 10px 18px rgba(0,0,0,0.24); }
+    .nav-3d-btn.glass { background: linear-gradient(180deg, rgba(255,255,255,0.28) 0%, rgba(255,255,255,0.14) 100%); color: #fff; border: 1px solid rgba(255,255,255,0.32); box-shadow: 0 5px 0 rgba(0,0,0,0.26); }
+    .nav-3d-btn:active { transform: translateY(4px); }
 
     .red-badge { display: none; align-items: center; justify-content: center; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; background: linear-gradient(180deg, #ef4444, #b91c1c); color: #fff; font-size: 0.65rem; font-weight: 900; border: 1.5px solid #fff; }
-    .search-3d input { width: 100%; padding: 12px 16px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.55); outline: none; font-size: 0.94rem; background: rgba(255,255,255,0.96); color: #0f172a; box-shadow: 0 10px 24px rgba(0,0,0,0.18); }
-
-    .bottom-ecg-wave { position: absolute; bottom: 2px; left: 0; width: 100%; height: 20px; pointer-events: none; opacity: 0.68; }
-    .bottom-ecg-wave svg { width: 100%; height: 100%; fill: none; stroke: #fff; stroke-width: 1.7; }
-    .ecg-bottom-line { stroke-dasharray: 900; stroke-dashoffset: 1800; animation: ecgBottom 5.5s linear infinite; }
-    @keyframes ecgBottom { to { stroke-dashoffset: 0; } }
+    .search-3d input { width: 100%; padding: 12px 16px; border-radius: 17px; border: 1px solid rgba(255,255,255,0.6); outline: none; font-size: 0.94rem; background: rgba(255,255,255,0.97); color: #0f172a; box-shadow: 0 12px 26px rgba(0,0,0,0.2); }
 
     .section-wrap { padding: 12px 15px 4px; }
     .sec-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 0.86rem; font-weight: 800; color: var(--muted); }
@@ -133,35 +119,34 @@
     .sync-pill.err { color: var(--danger); border-color: rgba(220,38,38,0.35); }
 
     .emerg-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-    .emerg-tile { display: flex; flex-direction: column; align-items: center; justify-content: center; text-decoration: none; color: #fff; padding: 9px 4px; border-radius: 15px; text-align: center; font-size: 0.68rem; font-weight: 800; transition: transform 0.14s ease; }
+    .emerg-tile { display: flex; flex-direction: column; align-items: center; justify-content: center; text-decoration: none; color: #fff; padding: 9px 4px; border-radius: 16px; text-align: center; font-size: 0.68rem; font-weight: 800; }
     .emerg-tile b { font-size: 1rem; margin-top: 2px; }
-    .emerg-tile:active { transform: translateY(3px); }
-    .emerg-tile.civil { background: linear-gradient(160deg, #ef4444, #991b1b); box-shadow: 0 5px 0 #7f1d1d, 0 10px 16px -6px rgba(185,28,28,0.5); }
-    .emerg-tile.police { background: linear-gradient(160deg, #3b82f6, #1e3a8a); box-shadow: 0 5px 0 #172554, 0 10px 16px -6px rgba(29,78,216,0.5); }
-    .emerg-tile.gendarme { background: linear-gradient(160deg, #22c55e, #14532d); box-shadow: 0 5px 0 #052e16, 0 10px 16px -6px rgba(21,128,61,0.5); }
-    .emerg-tile.ambulance { background: linear-gradient(160deg, #ffffff, #e2e8f0); color: #0f172a; box-shadow: 0 5px 0 #94a3b8, 0 10px 16px -6px rgba(15,23,42,0.18); }
+    .emerg-tile.civil { background: linear-gradient(160deg, #ef4444, #991b1b); box-shadow: 0 5px 0 #7f1d1d; }
+    .emerg-tile.police { background: linear-gradient(160deg, #3b82f6, #1e3a8a); box-shadow: 0 5px 0 #172554; }
+    .emerg-tile.gendarme { background: linear-gradient(160deg, #22c55e, #14532d); box-shadow: 0 5px 0 #052e16; }
+    .emerg-tile.ambulance { background: linear-gradient(160deg, #ffffff, #e2e8f0); color: #0f172a; box-shadow: 0 5px 0 #94a3b8; }
 
-    .ad-card-3d { position: relative; margin: 12px auto 8px; width: calc(100% - 30px); max-width: 360px; aspect-ratio: 16 / 9; border-radius: 22px; overflow: hidden; background: linear-gradient(135deg, #0f766e 0%, #0d9488 55%, #0284c7 100%); border: 2px solid rgba(250, 204, 21, 0.85); box-shadow: 0 16px 32px -10px rgba(15,118,110,0.42), 0 0 0 4px rgba(250,204,21,0.14); cursor: pointer; }
+    .ad-card-3d { position: relative; margin: 12px auto 8px; width: calc(100% - 30px); max-width: 380px; aspect-ratio: 16 / 9; border-radius: 24px; overflow: hidden; background: linear-gradient(135deg, #0f766e 0%, #0d9488 55%, #0284c7 100%); border: 2px solid rgba(250, 204, 21, 0.9); box-shadow: 0 18px 36px -10px rgba(15,118,110,0.45), 0 0 0 4px rgba(250,204,21,0.16); cursor: pointer; }
     .ad-empty { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fff; text-align: center; padding: 14px; }
     .ad-media { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: none; }
-    .ad-overlay { position: absolute; inset: 0; padding: 12px 14px; display: none; flex-direction: column; justify-content: flex-end; background: linear-gradient(to top, rgba(2,18,16,0.82) 0%, rgba(2,18,16,0.22) 48%, transparent 80%); color: #fff; }
+    .ad-overlay { position: absolute; inset: 0; padding: 12px 14px; display: none; flex-direction: column; justify-content: flex-end; background: linear-gradient(to top, rgba(2,18,16,0.86) 0%, rgba(2,18,16,0.22) 52%, transparent 85%); color: #fff; }
 
-    .gold-ticker { width: 100%; margin: 4px 0 12px; background: linear-gradient(90deg, #facc15 0%, #fef08a 30%, #fde047 65%, #f59e0b 100%); color: #1f1600; border-top: 2px solid #fef9c3; border-bottom: 2px solid #d97706; overflow: hidden; white-space: nowrap; padding: 7px 0; direction: ltr; }
-    .ticker-marquee { display: flex; width: max-content; will-change: transform; animation: marqueeRtl 24s linear infinite; }
+    .gold-ticker { width: 100%; margin: 6px 0 12px; background: linear-gradient(90deg, #facc15 0%, #fef08a 35%, #fde047 70%, #f59e0b 100%); color: #1f1600; border-top: 2px solid #fef9c3; border-bottom: 2px solid #d97706; overflow: hidden; white-space: nowrap; padding: 7px 0; direction: ltr; }
+    .ticker-marquee { display: flex; width: max-content; animation: marqueeRtl 24s linear infinite; }
     .ticker-track { display: inline-flex; align-items: center; font-size: 0.85rem; font-weight: 900; padding-inline: 28px; direction: rtl; }
     @keyframes marqueeRtl { 0% { transform: translate3d(-50%,0,0); } 100% { transform: translate3d(0%,0,0); } }
 
-    .list { padding: 0 15px; display: flex; flex-direction: column; gap: 14px; }
+    .list { padding: 0 15px; display: flex; flex-direction: column; gap: 15px; }
     .place-card { background: var(--surface-3d); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow-3d); position: relative; overflow: hidden; }
-    .place-card::before { content: ""; position: absolute; top: 0; right: 0; width: 100%; height: 4px; background: linear-gradient(90deg, var(--primary-2), var(--blue)); opacity: 0.65; }
+    .place-card::before { content: ""; position: absolute; top: 0; right: 0; width: 100%; height: 4px; background: linear-gradient(90deg, var(--primary-2), var(--blue)); }
     .place-card.featured { border: 2px solid #eab308; }
-    .place-title { font-size: 1.08rem; font-weight: 900; display: inline-flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+    .place-title { font-size: 1.1rem; font-weight: 900; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .tier-badge { display: inline-flex; align-items: center; font-size: 0.68rem; font-weight: 900; padding: 2px 8px; border-radius: 999px; }
     .tier-base { background: linear-gradient(135deg, #f59e0b, #b45309); color: #fff; }
     .tier-pro { background: linear-gradient(135deg, #e2e8f0, #64748b); color: #0f172a; }
     .tier-max { background: linear-gradient(135deg, #fef08a, #eab308); color: #1a1400; border: 1px solid #fef9c3; }
     .place-sub { font-size: 0.86rem; font-weight: 800; color: var(--primary); margin-top: 3px; }
-    .place-services { font-size: 0.82rem; background: rgba(15,118,110,0.07); border: 1px solid var(--border); padding: 7px 10px; border-radius: 11px; margin: 8px 0; }
+    .place-services { font-size: 0.82rem; background: rgba(15,118,110,0.08); border: 1px solid var(--border); padding: 7px 10px; border-radius: 12px; margin: 8px 0; }
     .place-meta { font-size: 0.84rem; color: var(--muted); display: flex; flex-direction: column; gap: 3px; margin-bottom: 12px; }
     .dot-open { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #22c55e; margin-inline-end: 6px; }
 
@@ -178,35 +163,39 @@
     .fab-support { left: 15px; background: linear-gradient(135deg, #0f766e, #16a34a); box-shadow: 0 6px 0 #064e3b, 0 12px 24px rgba(15,118,110,0.45); }
     .fab-med { right: 15px; background: linear-gradient(135deg, #0284c7, #0f766e); box-shadow: 0 6px 0 #075985, 0 12px 24px rgba(2,132,199,0.45); }
 
-    .bottom-dock { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(6, 78, 72, 0.94); backdrop-filter: blur(14px); border-top: 1px solid rgba(255,255,255,0.22); display: flex; gap: 8px; overflow-x: auto; padding: 10px 12px 13px; z-index: 140; scrollbar-width: none; }
+    .bottom-dock { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(4, 63, 58, 0.95); backdrop-filter: blur(14px); border-top: 1px solid rgba(255,255,255,0.22); display: flex; gap: 8px; overflow-x: auto; padding: 10px 12px 13px; z-index: 140; scrollbar-width: none; }
     .bottom-dock::-webkit-scrollbar { display: none; }
-    .cat-pill { background: rgba(255,255,255,0.92); color: #0f766e; border: 0; padding: 7px 14px; border-radius: 999px; white-space: nowrap; font-size: 0.82rem; font-weight: 800; cursor: pointer; flex-shrink: 0; box-shadow: 0 3px 0 rgba(0,0,0,0.18); }
+    .cat-pill { background: rgba(255,255,255,0.94); color: #0f766e; border: 0; padding: 7px 14px; border-radius: 999px; white-space: nowrap; font-size: 0.82rem; font-weight: 800; cursor: pointer; flex-shrink: 0; box-shadow: 0 3px 0 rgba(0,0,0,0.18); }
     .cat-pill.active { background: linear-gradient(180deg, #fef08a, #facc15); color: #1a1400; transform: translateY(-2px); box-shadow: 0 5px 0 #b45309; }
 
-    .modal { display: none; position: fixed; inset: 0; background: rgba(3, 15, 13, 0.72); backdrop-filter: blur(6px); z-index: 200; align-items: center; justify-content: center; padding: 14px; overflow-y: auto; }
+    .modal { display: none; position: fixed; inset: 0; background: rgba(3, 15, 13, 0.75); backdrop-filter: blur(7px); z-index: 200; align-items: center; justify-content: center; padding: 14px; overflow-y: auto; }
     .modal.open { display: flex; }
-    .modal-card { background: var(--surface-3d); color: var(--text); width: 100%; max-width: 500px; border-radius: 26px; padding: 20px; border: 1px solid var(--border); box-shadow: 0 26px 60px -12px rgba(0,0,0,0.55); max-height: 90vh; overflow-y: auto; }
+    .modal-card { background: var(--surface-3d); color: var(--text); width: 100%; max-width: 520px; border-radius: 28px; padding: 20px; border: 1px solid var(--border); box-shadow: 0 28px 64px -12px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.35); max-height: 91vh; overflow-y: auto; }
     .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
     .close-x { width: 34px; height: 34px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface-solid); color: var(--text); font-weight: 900; cursor: pointer; }
 
     .form-group { margin-bottom: 11px; }
     .form-group label { display: block; font-size: 0.82rem; font-weight: 800; color: var(--muted); margin-bottom: 4px; }
-    .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 10px 12px; border-radius: 13px; border: 1.5px solid var(--border); background: var(--surface-solid); color: var(--text); font-size: 0.92rem; outline: none; }
-    .btn-3d { width: 100%; padding: 12px; border: 0; border-radius: 14px; font-weight: 900; font-size: 0.94rem; cursor: pointer; color: #fff; margin-top: 6px; }
+    .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 10px 12px; border-radius: 14px; border: 1.5px solid var(--border); background: var(--surface-solid); color: var(--text); font-size: 0.92rem; outline: none; }
+    .chip-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+    .preset-chip { border: 1px solid var(--border); background: var(--surface-solid); color: var(--primary); padding: 4px 10px; border-radius: 999px; font-size: 0.74rem; font-weight: 800; cursor: pointer; }
+    .preset-chip:hover { background: var(--primary); color: #fff; }
+
+    .btn-3d { width: 100%; padding: 12px; border: 0; border-radius: 15px; font-weight: 900; font-size: 0.94rem; cursor: pointer; color: #fff; margin-top: 6px; }
     .btn-3d:active { transform: translateY(3px); }
     .btn-3d.primary { background: linear-gradient(180deg, #14b8a6, #0f766e); box-shadow: var(--shadow-btn); }
     .btn-3d.danger { background: linear-gradient(180deg, #ef4444, #b91c1c); box-shadow: 0 5px 0 #7f1d1d; }
     .btn-3d.ghost { background: var(--surface-solid); color: var(--text); border: 1.5px solid var(--border); }
 
-    .tabs-3d { display: flex; gap: 5px; margin-bottom: 14px; background: rgba(15,118,110,0.09); padding: 5px; border-radius: 15px; overflow-x: auto; scrollbar-width: none; }
+    .tabs-3d { display: flex; gap: 5px; margin-bottom: 14px; background: rgba(15,118,110,0.09); padding: 5px; border-radius: 16px; overflow-x: auto; scrollbar-width: none; }
     .tabs-3d::-webkit-scrollbar { display: none; }
-    .tab-btn { flex: 1; min-width: 72px; padding: 8px 6px; border: 0; border-radius: 11px; background: transparent; color: var(--text); font-weight: 800; font-size: 0.76rem; cursor: pointer; white-space: nowrap; }
-    .tab-btn.active { background: linear-gradient(180deg, #14b8a6, #0f766e); color: #fff; }
+    .tab-btn { flex: 1; min-width: 72px; padding: 8px 6px; border: 0; border-radius: 12px; background: transparent; color: var(--text); font-weight: 800; font-size: 0.76rem; cursor: pointer; white-space: nowrap; }
+    .tab-btn.active { background: linear-gradient(180deg, #14b8a6, #0f766e); color: #fff; box-shadow: 0 4px 10px rgba(15,118,110,0.3); }
 
-    .info-box { background: rgba(15,118,110,0.09); border: 1px solid var(--border); border-radius: 14px; padding: 10px 12px; margin-bottom: 12px; font-size: 0.85rem; }
-    .sub-card { background: var(--surface-solid); border: 1px solid var(--border); border-radius: 16px; padding: 12px; margin-bottom: 10px; box-shadow: 0 6px 14px -6px rgba(15,23,42,0.12); }
+    .info-box { background: rgba(15,118,110,0.09); border: 1px solid var(--border); border-radius: 16px; padding: 11px 13px; margin-bottom: 12px; font-size: 0.85rem; }
+    .sub-card { background: var(--surface-solid); border: 1px solid var(--border); border-radius: 18px; padding: 13px; margin-bottom: 10px; box-shadow: var(--shadow-3d); }
     .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
-    .stat-tile { background: var(--surface-solid); border: 1px solid var(--border); border-radius: 15px; padding: 10px 6px; text-align: center; }
+    .stat-tile { background: var(--surface-solid); border: 1px solid var(--border); border-radius: 16px; padding: 10px 6px; text-align: center; box-shadow: var(--shadow-3d); }
     .stat-tile b { display: block; font-size: 1.25rem; color: var(--primary); font-weight: 900; }
     .stat-tile small { font-size: 0.7rem; color: var(--muted); font-weight: 700; }
 
@@ -215,20 +204,51 @@
     .st-active { background: #dcfce7; color: #166534; }
     .st-rejected { background: #fee2e2; color: #991b1b; }
 
-    .mini-btn { border: 0; border-radius: 9px; padding: 6px 10px; font-size: 0.76rem; font-weight: 800; color: #fff; cursor: pointer; }
+    .mini-btn { border: 0; border-radius: 10px; padding: 6px 10px; font-size: 0.76rem; font-weight: 800; color: #fff; cursor: pointer; }
     .mini-btn.ok { background: #16a34a; }
     .mini-btn.del { background: #dc2626; }
     .mini-btn.blue { background: #0284c7; }
 
-    .med-hero { background: linear-gradient(135deg, #0f766e, #0284c7); color: #fff; border-radius: 18px; padding: 14px; margin-bottom: 12px; }
-    .med-chip-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
-    .med-chip { border: 1px solid var(--border); background: var(--surface-solid); color: var(--text); padding: 5px 11px; border-radius: 999px; font-size: 0.75rem; font-weight: 800; cursor: pointer; }
-    .med-chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .preview-box { margin-top: 8px; border-radius: 16px; overflow: hidden; border: 1px dashed var(--border); background: rgba(15,118,110,0.05); display: none; }
+    .preview-box img, .preview-box video { width: 100%; max-height: 210px; object-fit: cover; display: block; }
+    .med-thumb { width: 100%; max-height: 170px; object-fit: cover; border-radius: 14px; margin: 8px 0; border: 1px solid var(--border); }
 
-    .toast { position: fixed; bottom: 130px; left: 50%; transform: translateX(-50%); background: #0f172a; color: #fff; padding: 10px 20px; border-radius: 999px; font-size: 0.86rem; font-weight: 800; z-index: 300; display: none; max-width: 92%; text-align: center; }
+    .pro-3d-card { background: linear-gradient(135deg, #064e48 0%, #0f766e 55%, #0284c7 100%); color: #fff; border-radius: 22px; padding: 16px; margin-bottom: 12px; box-shadow: 0 18px 34px -10px rgba(6,78,72,0.5), inset 0 1px 0 rgba(255,255,255,0.35); }
+
+    .toast { position: fixed; bottom: 132px; left: 50%; transform: translateX(-50%); background: #0f172a; color: #fff; padding: 10px 20px; border-radius: 999px; font-size: 0.86rem; font-weight: 800; z-index: 300; display: none; max-width: 92%; text-align: center; box-shadow: 0 12px 24px rgba(0,0,0,0.35); }
   </style>
 </head>
 <body>
+  <datalist id="specSuggestions">
+    <option value="طب عام"></option>
+    <option value="أمراض القلب والشرايين"></option>
+    <option value="طب الأطفال"></option>
+    <option value="النساء والتوليد"></option>
+    <option value="الأنف والأذن والحنجرة"></option>
+    <option value="العيون"></option>
+    <option value="الأمراض الجلدية"></option>
+    <option value="العظام والمفاصل"></option>
+    <option value="جراحة الأسنان"></option>
+    <option value="تحاليل طبية"></option>
+    <option value="تصوير بالأشعة و IRM"></option>
+    <option value="صيدلية مناوبة 24/24"></option>
+  </datalist>
+
+  <datalist id="wilayaSuggestions">
+    <option value="الجزائر العاصمة"></option>
+    <option value="وهران"></option>
+    <option value="قسنطينة"></option>
+    <option value="سطيف"></option>
+    <option value="عنابة"></option>
+    <option value="البليدة"></option>
+    <option value="تلمسان"></option>
+    <option value="باتنة"></option>
+    <option value="بجاية"></option>
+    <option value="تيزي وزو"></option>
+    <option value="أم البواقي"></option>
+    <option value="سكيكدة"></option>
+  </datalist>
+
   <header class="hero">
     <div class="hero-inner">
       <div class="brand-row">
@@ -247,7 +267,7 @@
             <button class="glass-btn" onclick="openModal('privacyModal')">🛡️</button>
           </div>
         </div>
-        <div class="logo-3d" onclick="handleSecretLogoTap()">
+        <div class="logo-3d" onclick="handleSecretLogoTap()" title="اضغط 5 مرات لفتح لوحة الإدارة">
           <svg viewBox="0 0 24 24"><polyline class="ecg-path" points="2 12 6 12 9 3 13 21 16 12 22 12"></polyline></svg>
         </div>
       </div>
@@ -266,11 +286,6 @@
         <input type="text" id="searchInput" oninput="render()" placeholder="ابحث عن طبيب، صيدلية، عيادة، أو ولاية..." />
       </div>
     </div>
-    <div class="bottom-ecg-wave">
-      <svg viewBox="0 0 480 24" preserveAspectRatio="none">
-        <polyline class="ecg-bottom-line" points="0 14 42 14 50 11 56 16 62 14 82 14 90 1 98 23 105 10 112 14 148 14 155 12 160 15 166 14 210 14 218 3 226 21 233 11 240 14 276 14 282 12 287 15 293 14 335 14 342 8 348 18 354 12 360 14 405 14 412 2 420 22 427 10 434 14 480 14"></polyline>
-      </svg>
-    </div>
   </header>
 
   <section class="section-wrap">
@@ -282,14 +297,14 @@
       </div>
     </div>
     <div class="emerg-grid">
-      <a href="tel:14" class="emerg-tile civil"><span>الحماية المدنية</span><b>14</b></a>
-      <a href="tel:1548" class="emerg-tile police"><span>الشرطة</span><b>1548</b></a>
-      <a href="tel:1055" class="emerg-tile gendarme"><span>الدرك الوطني</span><b>1055</b></a>
-      <a href="tel:115" class="emerg-tile ambulance"><span>الإسعاف</span><b>115</b></a>
+      <a href="tel:14" class="emerg-tile emerg-tile tilt-3d civil"><span>الحماية المدنية</span><b>14</b></a>
+      <a href="tel:1548" class="emerg-tile tilt-3d police"><span>الشرطة</span><b>1548</b></a>
+      <a href="tel:1055" class="emerg-tile tilt-3d gendarme"><span>الدرك الوطني</span><b>1055</b></a>
+      <a href="tel:115" class="emerg-tile tilt-3d ambulance"><span>الإسعاف</span><b>115</b></a>
     </div>
   </section>
 
-  <section class="ad-card-3d" id="mainAdBox" onclick="handleMainAdTap()">
+  <section class="ad-card-3d tilt-3d" id="mainAdBox" onclick="handleMainAdTap()">
     <div class="ad-empty" id="adEmptyPlaceholder">
       <b style="font-size:1.05rem;">صحتي | SEHATI.dz</b>
       <small>مساحة إعلانية للمؤسسات الصحية والصيدليات</small>
@@ -323,6 +338,7 @@
     <button class="cat-pill" onclick="setCat('r', this)">أشعة</button>
   </nav>
 
+  <!-- Privacy -->
   <div class="modal" id="privacyModal">
     <div class="modal-card">
       <div class="modal-header"><h3>🛡️ سياسة الخصوصية</h3><button class="close-x" onclick="closeModal('privacyModal')">✕</button></div>
@@ -332,9 +348,10 @@
     </div>
   </div>
 
+  <!-- User Account -->
   <div class="modal" id="userAccountModal">
     <div class="modal-card">
-      <div class="modal-header"><h3>👤 حساب المستخدم</h3><button class="close-x" onclick="closeModal('userAccountModal')">✕</button></div>
+      <div class="modal-header"><h3>👤 حساب المستخدم 3D</h3><button class="close-x" onclick="closeModal('userAccountModal')">✕</button></div>
       <div id="userAuthBox">
         <div class="tabs-3d">
           <button class="tab-btn active" id="uTabLogin" onclick="switchUserAuthTab('login')">دخول</button>
@@ -349,6 +366,7 @@
         <div id="uRegisterPanel" style="display:none;">
           <div class="form-group"><label>الاسم واللقب *</label><input type="text" id="uRegFullName" /></div>
           <div class="form-group"><label>رقم الهاتف *</label><input type="tel" id="uRegPhone" /></div>
+          <div class="form-group"><label>الولاية (اختياري)</label><input type="text" id="uRegWilaya" list="wilayaSuggestions" placeholder="اختر أو اكتب ولايتك" /></div>
           <div class="form-group"><label>كلمة المرور (4+) *</label><input type="password" id="uRegPass" /></div>
           <button class="btn-3d primary" onclick="registerUserByPhone()">إنشاء الحساب</button>
         </div>
@@ -360,7 +378,7 @@
         </div>
       </div>
       <div id="userProfileBox" style="display:none;">
-        <div class="info-box" id="uHeroBanner"></div>
+        <div class="pro-3d-card tilt-3d" id="uHeroBanner"></div>
         <div class="sub-card" style="display:flex;justify-content:space-between;align-items:center;">
           <span>🔐 التسلسلي: <b id="uSerialCodeDisplay"></b></span>
           <button class="mini-btn blue" onclick="copyText(document.getElementById('uSerialCodeDisplay').textContent)">نسخ</button>
@@ -371,9 +389,10 @@
     </div>
   </div>
 
+  <!-- My Appointments -->
   <div class="modal" id="myApptsModal">
     <div class="modal-card">
-      <div class="modal-header"><h3>📋 مواعيدي</h3><button class="close-x" onclick="closeModal('myApptsModal')">✕</button></div>
+      <div class="modal-header"><h3>📋 مواعيدي التفاعلية</h3><button class="close-x" onclick="closeModal('myApptsModal')">✕</button></div>
       <div id="myApptsAccountGate" style="display:none;">
         <div class="info-box">سجّل دخولك برقم الهاتف لعرض مواعيدك على أي جهاز.</div>
         <button class="btn-3d primary" onclick="closeModal('myApptsModal');openUserAccountModal();">تسجيل الدخول</button>
@@ -382,12 +401,13 @@
     </div>
   </div>
 
+  <!-- Medicine Modal (with Image Upload + URL) -->
   <div class="modal" id="medicineModal">
     <div class="modal-card">
       <div class="modal-header"><h3>💊 دوائي — البحث التضامني</h3><button class="close-x" onclick="closeModal('medicineModal')">✕</button></div>
-      <div class="med-hero">
+      <div class="pro-3d-card tilt-3d" style="padding:14px;">
         <b style="font-size:1rem;">هل تبحث عن دواء نادر أو مفقود؟</b>
-        <div style="font-size:0.8rem;opacity:0.92;margin-top:3px;">أرسل طلبك لتراجعه الإدارة وينشر ليصل لأكبر عدد من الصيدليات والمواطنين.</div>
+        <div style="font-size:0.8rem;opacity:0.92;margin-top:3px;">أرفق صورة العلبة أو الوصفة ليتمكن الصيادلة والمواطنون من التعرف عليه بسهولة.</div>
       </div>
       <div class="tabs-3d">
         <button class="tab-btn active" id="medTabNew" onclick="switchMedTab('new')">➕ طلب جديد</button>
@@ -395,25 +415,35 @@
       </div>
       <div id="medNewPanel">
         <div class="form-group"><label>اسم الدواء *</label><input type="text" id="medNameInput" placeholder="مثال: Insulin / Levothyrox..." /></div>
-        <div class="form-group"><label>الولاية *</label><input type="text" id="medWilayaInput" placeholder="مثال: الجزائر، وهران، قسنطينة..." /></div>
+        <div class="form-group">
+          <label>الولاية *</label>
+          <input type="text" id="medWilayaInput" list="wilayaSuggestions" placeholder="مثال: الجزائر، وهران، قسنطينة..." />
+        </div>
         <div class="form-group"><label>درجة الاستعجال</label>
           <select id="medUrgencyInput"><option value="normal">عادي</option><option value="urgent">مستعجل 🔥</option></select>
         </div>
         <div class="form-group"><label>رقم الهاتف *</label><input type="tel" id="medPhoneInput" placeholder="0550123456" /></div>
         <div class="form-group"><label>ملاحظة (التركيز / الكمية)</label><textarea id="medNoteInput" rows="2"></textarea></div>
+        <div class="form-group">
+          <label>📷 صورة الدواء أو الوصفة (من الهاتف)</label>
+          <input type="file" id="medImageFile" accept="image/*" onchange="handleMedImageFile(this)" />
+          <input type="url" id="medImageUrl" placeholder="أو ضع رابط صورة (اختياري)" style="margin-top:6px;" oninput="previewMedUrl()" />
+          <div class="preview-box" id="medPreviewBox"><img id="medPreviewImg" alt="معاينة الدواء" /></div>
+        </div>
         <button class="btn-3d primary" onclick="submitMedicineRequest()">إرسال طلب الدواء</button>
       </div>
       <div id="medListPanel" style="display:none;">
         <div class="form-group"><input type="text" id="medSearchInput" oninput="renderMeds()" placeholder="ابحث باسم الدواء أو الولاية..." /></div>
-        <div class="med-chip-row">
-          <button class="med-chip active" onclick="setMedFilter('all', this)">الكل</button>
-          <button class="med-chip" onclick="setMedFilter('urgent', this)">المستعجلة 🔥</button>
+        <div class="chip-row" style="margin-bottom:10px;">
+          <button class="preset-chip" onclick="setMedFilter('all', this)">الكل</button>
+          <button class="preset-chip" onclick="setMedFilter('urgent', this)">المستعجلة 🔥</button>
         </div>
         <div id="medRequestsList"></div>
       </div>
     </div>
   </div>
 
+  <!-- Booking Modal -->
   <div class="modal" id="bookModal">
     <div class="modal-card">
       <div class="modal-header"><h3>📅 حجز موعد طبي</h3><button class="close-x" onclick="closeModal('bookModal')">✕</button></div>
@@ -423,14 +453,15 @@
       <div class="form-group"><label>رقم الهاتف *</label><input type="tel" id="bPhone" /></div>
       <div class="form-group"><label>التاريخ *</label><input type="date" id="bDate" onchange="updateBookQueuePreview()" /></div>
       <div class="form-group"><label>الساعة *</label><input type="time" id="bTime" value="09:00" /></div>
-      <div class="form-group"><label>السبب</label><input type="text" id="bNote" /></div>
+      <div class="form-group"><label>السبب</label><input type="text" id="bNote" placeholder="فحص، متابعة، تحاليل..." /></div>
       <button class="btn-3d primary" onclick="submitAppointment()">تأكيد الموعد</button>
     </div>
   </div>
 
+  <!-- Pro Portal -->
   <div class="modal" id="proModal">
     <div class="modal-card">
-      <div class="modal-header"><h3>🩺 بوابة المهنيين</h3><button class="close-x" onclick="closeModal('proModal')">✕</button></div>
+      <div class="modal-header"><h3>🩺 بوابة المهنيين 3D</h3><button class="close-x" onclick="closeModal('proModal')">✕</button></div>
       <div id="proAuthView">
         <div class="tabs-3d">
           <button class="tab-btn active" id="tabLogin" onclick="switchAuthTab('login')">دخول</button>
@@ -444,16 +475,46 @@
         </div>
         <div id="registerForm" style="display:none;">
           <div class="form-group"><label>النوع</label>
-            <select id="regType">
+            <select id="regType" onchange="applyTypeAutoFill()">
               <option value="d">طبيب</option><option value="p">صيدلية</option><option value="c">عيادة</option>
               <option value="l">مخبر</option><option value="g">أسنان</option><option value="r">أشعة</option><option value="h">مستشفى</option>
             </select>
           </div>
-          <div class="form-group"><label>الاسم *</label><input type="text" id="regName" /></div>
-          <div class="form-group"><label>التخصص *</label><input type="text" id="regSpec" /></div>
-          <div class="form-group"><label>الخدمات</label><input type="text" id="regServices" /></div>
-          <div class="form-group"><label>العنوان والولاية *</label><input type="text" id="regAddr" /></div>
-          <div class="form-group"><label>أوقات العمل</label><input type="text" id="regHours" value="08:00 - 17:00" /></div>
+          <div class="form-group"><label>الاسم *</label><input type="text" id="regName" placeholder="مثال: د. أمين بن علي" /></div>
+          <div class="form-group">
+            <label>التخصص (إدخال يدوي أو آلي) *</label>
+            <input type="text" id="regSpec" list="specSuggestions" placeholder="اكتب أو اختر تخصصاً..." />
+            <div class="chip-row">
+              <button type="button" class="preset-chip" onclick="fillField('regSpec','طب عام')">طب عام</button>
+              <button type="button" class="preset-chip" onclick="fillField('regSpec','أمراض القلب والشرايين')">القلب</button>
+              <button type="button" class="preset-chip" onclick="fillField('regSpec','طب الأطفال')">الأطفال</button>
+              <button type="button" class="preset-chip" onclick="fillField('regSpec','جراحة الأسنان')">الأسنان</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>الخدمات</label>
+            <input type="text" id="regServices" placeholder="كشف، متابعة، تخطيط قلب..." />
+            <div class="chip-row">
+              <button type="button" class="preset-chip" onclick="fillField('regServices','كشف طبي، متابعة، استشارة عن بعد')">+ خدمات عامة</button>
+              <button type="button" class="preset-chip" onclick="fillField('regServices','تحاليل دم، هرمونات، فحوصات شاملة')">+ مخبر</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>العنوان والولاية *</label>
+            <input type="text" id="regAddr" list="wilayaSuggestions" placeholder="الحي، البلدية، الولاية" />
+            <div class="chip-row">
+              <button type="button" class="preset-chip" onclick="autoFillGPS()">📍 إدخال موقعي GPS</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>أوقات العمل</label>
+            <input type="text" id="regHours" value="08:00 - 17:00" />
+            <div class="chip-row">
+              <button type="button" class="preset-chip" onclick="fillField('regHours','08:00 - 17:00')">08:00 - 17:00</button>
+              <button type="button" class="preset-chip" onclick="fillField('regHours','08:30 - 20:00')">08:30 - 20:00</button>
+              <button type="button" class="preset-chip" onclick="fillField('regHours','24/24 مناوبة')">24/24</button>
+            </div>
+          </div>
           <div class="form-group"><label>رقم الهاتف المهني *</label><input type="tel" id="regPhone" /></div>
           <div class="form-group"><label>كلمة المرور (6+) *</label><input type="password" id="regPass" /></div>
           <button class="btn-3d primary" onclick="proRegister()">إرسال طلب الانضمام</button>
@@ -466,14 +527,18 @@
         </div>
       </div>
       <div id="proDashboardView" style="display:none;">
-        <div id="proHeroBanner" class="info-box"></div>
-        <div class="sub-card">🔐 الرقم التسلسلي: <b id="proSerialCodeDisplay"></b></div>
+        <div class="pro-3d-card tilt-3d" id="proHeroBanner"></div>
+        <div class="sub-card" style="display:flex;justify-content:space-between;align-items:center;">
+          <span>🔐 الرقم التسلسلي: <b id="proSerialCodeDisplay"></b></span>
+          <button class="mini-btn blue" onclick="copyText(document.getElementById('proSerialCodeDisplay').textContent)">نسخ</button>
+        </div>
         <div id="apptsList"></div>
         <button class="btn-3d ghost" onclick="proLogout()">🚪 تسجيل الخروج</button>
       </div>
     </div>
   </div>
 
+  <!-- Support -->
   <div class="modal" id="supportModal">
     <div class="modal-card">
       <div class="modal-header"><h3>💬 الدعم والإعلان</h3><button class="close-x" onclick="closeModal('supportModal')">✕</button></div>
@@ -482,6 +547,7 @@
     </div>
   </div>
 
+  <!-- Secret Admin Panel -->
   <div class="modal" id="secretAdminModal">
     <div class="modal-card">
       <div class="modal-header"><h3>👑 لوحة الإدارة المتطورة</h3><button class="close-x" onclick="closeAdminPanel()">✕</button></div>
@@ -492,21 +558,21 @@
       </div>
       <div id="adminDashboardView" style="display:none;">
         <div class="stats-grid">
-          <div class="stat-tile"><b id="admStatPros">0</b><small>طلبات مهنيين</small></div>
+          <div class="stat-tile"><b id="admStatPros">0</b><small>حسابات مهنيين</small></div>
           <div class="stat-tile"><b id="admStatMeds">0</b><small>طلبات دواء</small></div>
           <div class="stat-tile"><b id="admStatAds">0</b><small>إعلانات</small></div>
         </div>
 
         <div class="tabs-3d">
-          <button class="tab-btn active" id="admTabPros" onclick="switchAdminTab('pros')">طلبات المهنيين</button>
+          <button class="tab-btn active" id="admTabPros" onclick="switchAdminTab('pros')">حسابات المهنيين</button>
           <button class="tab-btn" id="admTabMeds" onclick="switchAdminTab('meds')">طلبات الدواء</button>
           <button class="tab-btn" id="admTabAds" onclick="switchAdminTab('ads')">الإعلانات</button>
           <button class="tab-btn" id="admTabCfg" onclick="switchAdminTab('cfg')">الإعدادات</button>
         </div>
 
         <div id="admPanelPros">
-          <div class="info-box">يعرض هذا القسم <b>الحسابات المهنية المسجلة حديثاً فقط</b> (تم إخفاء البيانات المدمجة مسبقاً في الدليل).</div>
-          <div class="form-group"><input type="text" id="admProSearch" oninput="renderAdminPros()" placeholder="ابحث بالاسم أو الهاتف..." /></div>
+          <div class="info-box">تظهر هنا جميع <b>الحسابات المهنية المسجلة</b> (المعلّقة والمفعّلة) مع إمكانية قبولها وتفعيل الباقات أو حذفها.</div>
+          <div class="form-group"><input type="text" id="admProSearch" oninput="renderAdminPros()" placeholder="ابحث بالاسم أو الهاتف أو التخصص..." /></div>
           <div id="adminAccountsList"></div>
         </div>
 
@@ -514,12 +580,20 @@
 
         <div id="admPanelAds" style="display:none;">
           <div class="sub-card">
-            <b style="display:block;margin-bottom:8px;">➕ إضافة / تعديل إعلان رئيسي</b>
+            <b style="display:block;margin-bottom:8px;">➕ إضافة / تعديل إعلان (صورة أو فيديو قصير)</b>
             <input type="hidden" id="admAdEditId" />
             <div class="form-group"><label>عنوان الإعلان *</label><input type="text" id="admAdTitle" /></div>
             <div class="form-group"><label>وصف مختصر</label><input type="text" id="admAdDesc" /></div>
-            <div class="form-group"><label>رابط الصورة أو الفيديو</label><input type="url" id="admAdMedia" placeholder="https://..." /></div>
-            <div class="form-group"><label>رابط عند النقر (اختياري)</label><input type="url" id="admAdClick" placeholder="https://wa.me/..." /></div>
+            <div class="form-group">
+              <label>📷 اختر صورة أو فيديو قصير من جهازك</label>
+              <input type="file" id="admAdFile" accept="image/*,video/mp4,video/webm,video/ogg" onchange="handleAdMediaFile(this)" />
+            </div>
+            <div class="form-group"><label>أو رابط صورة / فيديو مباشر</label><input type="url" id="admAdMedia" placeholder="https://..." oninput="previewAdUrl()" /></div>
+            <div class="preview-box" id="adPreviewBox">
+              <img id="adPreviewImg" style="display:none;" alt="معاينة الإعلان" />
+              <video id="adPreviewVid" controls muted playsinline style="display:none;"></video>
+            </div>
+            <div class="form-group" style="margin-top:8px;"><label>رابط عند النقر (اختياري)</label><input type="url" id="admAdClick" placeholder="https://wa.me/..." /></div>
             <button class="btn-3d primary" onclick="saveAdminAd()">حفظ الإعلان</button>
             <button class="btn-3d ghost" onclick="resetAdminAdForm()">إفراغ الحقول</button>
           </div>
@@ -592,6 +666,8 @@
     });
 
     let lang = 'ar', currentCat = 'all', medFilter = 'all', selectedPlaceForBooking = null, currentProProfile = null, logoTaps = 0;
+    let pendingMedImage = '', pendingAdMedia = '', pendingAdIsVideo = false;
+
     let favs = safeRead('sehati_favs', []);
     let localPlaces = safeRead('sehati_pro_places', []);
     let localAppointments = safeRead('sehati_appointments', []);
@@ -604,13 +680,20 @@
       { id:'dz_1', tp:'h', approved:true, nm_ar:'المستشفى الجامعي مصطفى باشا', sp_ar:'جميع التخصصات والاستعجالات', ad_ar:'الجزائر الوسطى', hr_ar:'24/24', ph:'021235555', canBook:false },
       { id:'dz_4', tp:'c', approved:true, nm_ar:'عيادة الأزهر الطبية', sp_ar:'عيادة متعددة التخصصات', ad_ar:'دالي إبراهيم، الجزائر', hr_ar:'08:00 - 20:00', ph:'023304040', canBook:true }
     ];
-    window.placesData = [...defaultPlacesList, ...localPlaces];
+
+    function rebuildPlacesData() {
+      const map = new Map();
+      defaultPlacesList.forEach(p => map.set(p.id, p));
+      localPlaces.forEach(p => map.set(p.id, { ...p, isProAccount: true, source: 'pro_register' }));
+      window.placesData = Array.from(map.values());
+    }
+    rebuildPlacesData();
 
     const normPhone = (p) => String(p || '').replace(/[^0-9]/g, '').slice(-9);
     const matchPhone = (a, b) => normPhone(a).length >= 8 && normPhone(a) === normPhone(b);
     const makeSerial = (prefix) => prefix + Math.random().toString(36).toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
     const getToday = () => new Date().toISOString().slice(0, 10);
-    const isRealProAccount = (p) => p && (p.isProAccount === true || p.source === 'pro_register' || String(p.id || '').startsWith('pro_'));
+    const isRealProAccount = (p) => !!(p && (p.isProAccount === true || p.source === 'pro_register' || String(p.id || '').startsWith('pro_')));
 
     const typeLabels = { d:'طبيب', p:'صيدلية', c:'عيادة', l:'مخبر', g:'أسنان', r:'أشعة', h:'مستشفى' };
     const tierLabels = { none:'عادي', base:'BASE', pro:'PRO', max:'MAX' };
@@ -629,10 +712,39 @@
       pill.classList.toggle('err', isErr);
     }
 
-    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function openModal(id) { document.getElementById(id).classList.add('open'); bindTilt3D(); }
     function closeModal(id) { document.getElementById(id).classList.remove('open'); }
     function copyText(t) { navigator.clipboard?.writeText(t || '').catch(() => {}); showToast('تم النسخ'); }
     function toggleTheme() { document.body.classList.toggle('dark'); }
+    function fillField(id, val) { const el = document.getElementById(id); if (el) el.value = val; }
+
+    function applyTypeAutoFill() {
+      const tp = document.getElementById('regType').value;
+      const presets = {
+        p: { sp: 'صيدلية', srv: 'بيع الأدوية، استشارة صيدلانية، قياس الضغط', hr: '08:00 - 22:00' },
+        l: { sp: 'مخبر تحاليل طبية', srv: 'تحاليل الدم، الهرمونات، فحوصات شاملة', hr: '07:30 - 16:30' },
+        g: { sp: 'جراحة الأسنان', srv: 'علاج، تبييض، زراعة وتقويم الأسنان', hr: '09:00 - 18:00' },
+        r: { sp: 'تصوير بالأشعة و IRM', srv: 'راديو، إيكوغرافيا، سكانير، IRM', hr: '08:00 - 19:00' }
+      };
+      if (presets[tp]) {
+        fillField('regSpec', presets[tp].sp);
+        fillField('regServices', presets[tp].srv);
+        fillField('regHours', presets[tp].hr);
+      }
+    }
+
+    function autoFillGPS() {
+      if (!navigator.geolocation) return showToast('الموقع الجغرافي غير مدعوم');
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const cur = document.getElementById('regAddr').value.trim();
+          const coords = `(${pos.coords.latitude.toFixed(4)}, ${pos.coords.longitude.toFixed(4)})`;
+          document.getElementById('regAddr').value = cur ? `${cur} ${coords}` : coords;
+          showToast('تم إدخال الإحداثيات تلقائياً');
+        },
+        () => showToast('تعذّر تحديد الموقع')
+      );
+    }
 
     function setLang(l) {
       lang = l; document.documentElement.lang = l; document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
@@ -651,6 +763,20 @@
       safeWrite('sehati_favs', favs); render();
     }
 
+    function bindTilt3D() {
+      document.querySelectorAll('.tilt-3d').forEach(el => {
+        if (el.dataset.tiltBound) return;
+        el.dataset.tiltBound = '1';
+        el.addEventListener('pointermove', (e) => {
+          const r = el.getBoundingClientRect();
+          const rx = ((e.clientY - r.top) / r.height - 0.5) * -9;
+          const ry = ((e.clientX - r.left) / r.width - 0.5) * 9;
+          el.style.transform = `perspective(850px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-2px)`;
+        });
+        el.addEventListener('pointerleave', () => { el.style.transform = ''; });
+      });
+    }
+
     function applyConfigUI() {
       const wa = String(window.adminConfig.wa || '213550000000').replace(/[^0-9]/g, '');
       const waEl = document.getElementById('supWaLink');
@@ -658,6 +784,17 @@
       const txt = window.adminConfig.adText || '';
       document.getElementById('goldTickerText1').textContent = txt + '  ★  ';
       document.getElementById('goldTickerText2').textContent = txt + '  ★  ';
+    }
+
+    function mergeById(localArr, remoteArr, isPro = false) {
+      const map = new Map();
+      (localArr || []).forEach(x => { if (x && x.id) map.set(x.id, x); });
+      (remoteArr || []).forEach(r => {
+        if (!r || !r.id) return;
+        const prev = map.get(r.id) || {};
+        map.set(r.id, { ...prev, ...r, ...(isPro ? { isProAccount: true, source: 'pro_register' } : {}) });
+      });
+      return Array.from(map.values());
     }
 
     async function syncAllCloudNow(showMsg = false) {
@@ -673,26 +810,36 @@
       if (cfgSnap?.exists()) { window.adminConfig = { ...window.adminConfig, ...cfgSnap.data() }; safeWrite('sehati_admin_cfg', window.adminConfig); applyConfigUI(); }
 
       const remotePlaces = await pullCol('health_places');
-      if (remotePlaces) { localPlaces = remotePlaces; safeWrite('sehati_pro_places', localPlaces); window.placesData = [...defaultPlacesList, ...localPlaces]; }
+      if (remotePlaces) {
+        localPlaces = mergeById(localPlaces, remotePlaces, true);
+        safeWrite('sehati_pro_places', localPlaces);
+        rebuildPlacesData();
+      }
 
       const remoteUsers = await pullCol('users');
       if (remoteUsers) {
-        const map = {}; remoteUsers.forEach(u => { map[u.id] = u; });
+        const map = { ...userProfilesMap };
+        remoteUsers.forEach(u => { map[u.id] = { ...(map[u.id] || {}), ...u }; });
         userProfilesMap = map; safeWrite('sehati_user_profiles', userProfilesMap);
         if (currentUserSession?.id && map[currentUserSession.id]) { currentUserSession = map[currentUserSession.id]; safeWrite('sehati_current_user', currentUserSession); }
       }
 
       const remoteAppts = await pullCol('appointments');
-      if (remoteAppts) { localAppointments = remoteAppts; safeWrite('sehati_appointments', localAppointments); }
+      if (remoteAppts) { localAppointments = mergeById(localAppointments, remoteAppts); safeWrite('sehati_appointments', localAppointments); }
 
       const remoteMeds = await pullCol('medicine_requests');
-      if (remoteMeds) { medicineRequests = remoteMeds; safeWrite('sehati_med_requests', medicineRequests); }
+      if (remoteMeds) { medicineRequests = mergeById(medicineRequests, remoteMeds); safeWrite('sehati_med_requests', medicineRequests); }
 
       const remoteAds = await pullCol('ads');
-      if (remoteAds) { remoteAds.sort((a, b) => (a.order || 0) - (b.order || 0)); adsList = remoteAds; safeWrite('sehati_storage_ads_v1', adsList); if (adsList.length) renderAdShowcase(adsList[0]); }
+      if (remoteAds) {
+        adsList = mergeById(adsList, remoteAds).sort((a, b) => (a.order || 0) - (b.order || 0));
+        safeWrite('sehati_storage_ads_v1', adsList);
+        if (adsList.length) renderAdShowcase(adsList[0]);
+      }
 
       setSyncStatus(failed ? 'جزئي' : 'متصل', failed);
       updateBadges(); render();
+      if (document.getElementById('adminDashboardView').style.display === 'block') renderAdminAll();
       if (showMsg) showToast(failed ? 'تعذّر تحديث بعض البيانات من السحابة' : 'تمت المزامنة بنجاح');
     }
 
@@ -726,7 +873,7 @@
         const badge = p.verified ? '<span style="color:#1877f2;font-size:0.95rem;">✔</span>' : '';
         const mapUrl = (p.lat && p.lng) ? `https://www.google.com/maps?q=${p.lat},${p.lng}` : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((p.nm_ar || '') + ' ' + (p.ad_ar || ''))}`;
         return `
-          <article class="place-card ${p.feat || p.tier === 'max' ? 'featured' : ''}">
+          <article class="place-card tilt-3d ${p.feat || p.tier === 'max' ? 'featured' : ''}">
             <div class="place-title">${p.nm_ar || ''} ${badge} ${tier}</div>
             <div class="place-sub">${p.sp_ar || typeLabels[p.tp] || ''}</div>
             ${p.srv_ar ? `<div class="place-services">${p.srv_ar}</div>` : ''}
@@ -739,16 +886,104 @@
             </div>
           </article>`;
       }).join('');
+      bindTilt3D();
+    }
+
+    function compressImageFile(file, maxW = 900, quality = 0.78) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = Math.min(1, maxW / img.width);
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = reject;
+          img.src = reader.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function readFileAsDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        const r = new FileReader();
+        r.onload = () => resolve(r.result);
+        r.onerror = reject;
+        r.readAsDataURL(file);
+      });
+    }
+
+    async function handleMedImageFile(input) {
+      const f = input.files?.[0];
+      if (!f) return;
+      try {
+        pendingMedImage = await compressImageFile(f, 800, 0.75);
+        const box = document.getElementById('medPreviewBox');
+        const img = document.getElementById('medPreviewImg');
+        img.src = pendingMedImage; box.style.display = 'block';
+        showToast('تم إرفاق صورة الدواء');
+      } catch (_) { showToast('تعذّر قراءة الصورة'); }
+    }
+
+    function previewMedUrl() {
+      const u = document.getElementById('medImageUrl').value.trim();
+      const box = document.getElementById('medPreviewBox');
+      const img = document.getElementById('medPreviewImg');
+      if (u) { pendingMedImage = u; img.src = u; box.style.display = 'block'; }
+      else if (!document.getElementById('medImageFile').files?.length) { pendingMedImage = ''; box.style.display = 'none'; }
+    }
+
+    async function handleAdMediaFile(input) {
+      const f = input.files?.[0];
+      if (!f) return;
+      const isVid = f.type.startsWith('video/');
+      if (isVid && f.size > 12 * 1024 * 1024) {
+        return showToast('اختر فيديو قصيراً أقل من 12MB أو ضع رابطاً مباشراً');
+      }
+      try {
+        pendingAdIsVideo = isVid;
+        pendingAdMedia = isVid ? await readFileAsDataUrl(f) : await compressImageFile(f, 1080, 0.8);
+        renderAdFormPreview(pendingAdMedia, isVid);
+        showToast(isVid ? 'تم إرفاق الفيديو القصير' : 'تم إرفاق صورة الإعلان');
+      } catch (_) { showToast('تعذّر تحميل الملف'); }
+    }
+
+    function previewAdUrl() {
+      const u = document.getElementById('admAdMedia').value.trim();
+      if (!u) return;
+      const isVid = /\.(mp4|webm|ogg)(\?|$)/i.test(u);
+      pendingAdMedia = u; pendingAdIsVideo = isVid;
+      renderAdFormPreview(u, isVid);
+    }
+
+    function renderAdFormPreview(src, isVid) {
+      const box = document.getElementById('adPreviewBox');
+      const img = document.getElementById('adPreviewImg');
+      const vid = document.getElementById('adPreviewVid');
+      if (!src) { box.style.display = 'none'; return; }
+      box.style.display = 'block';
+      if (isVid) {
+        vid.src = src; vid.style.display = 'block'; img.style.display = 'none';
+      } else {
+        img.src = src; img.style.display = 'block'; vid.style.display = 'none';
+      }
     }
 
     function openUserAccountModal() {
       const auth = document.getElementById('userAuthBox'), prof = document.getElementById('userProfileBox');
       if (currentUserSession?.phone) {
         auth.style.display = 'none'; prof.style.display = 'block';
-        document.getElementById('uHeroBanner').innerHTML = `<b>${currentUserSession.fullName || ''}</b><div>📞 ${currentUserSession.phone}</div>`;
+        document.getElementById('uHeroBanner').innerHTML = `<b>${currentUserSession.fullName || ''}</b><div>📞 ${currentUserSession.phone}</div>${currentUserSession.wilaya ? `<div style="font-size:.82rem;opacity:.9;">📍 ${currentUserSession.wilaya}</div>` : ''}`;
         document.getElementById('uSerialCodeDisplay').textContent = currentUserSession.serialCode || '';
         const mine = localAppointments.filter(a => a.userId === currentUserSession.id || matchPhone(a.patientPhone, currentUserSession.phone));
-        document.getElementById('uArchiveApptsList').innerHTML = mine.map(a => `<div class="sub-card"><b>${a.placeName}</b> — ${a.date} <span class="status-badge st-${a.status === 'confirmed' ? 'active' : 'pending'}">${a.status}</span></div>`).join('') || '<p style="font-size:.85rem;color:var(--muted);">لا توجد مواعيد مسجلة.</p>';
+        document.getElementById('uArchiveApptsList').innerHTML = mine.map(a => `<div class="sub-card tilt-3d"><b>${a.placeName}</b> — ${a.date} <span class="status-badge st-${a.status === 'confirmed' ? 'active' : 'pending'}">${a.status}</span></div>`).join('') || '<p style="font-size:.85rem;color:var(--muted);">لا توجد مواعيد مسجلة.</p>';
       } else { auth.style.display = 'block'; prof.style.display = 'none'; }
       openModal('userAccountModal');
     }
@@ -761,10 +996,11 @@
     }
 
     async function registerUserByPhone() {
-      const fullName = document.getElementById('uRegFullName').value.trim(), phone = document.getElementById('uRegPhone').value.trim(), password = document.getElementById('uRegPass').value;
+      const fullName = document.getElementById('uRegFullName').value.trim(), phone = document.getElementById('uRegPhone').value.trim(),
+            wilaya = document.getElementById('uRegWilaya').value.trim(), password = document.getElementById('uRegPass').value;
       if (!fullName || !phone || password.length < 4) return showToast('أكمل الحقول بشكل صحيح');
       if (Object.values(userProfilesMap).some(u => matchPhone(u.phone, phone))) return showToast('الرقم مسجل مسبقاً');
-      const user = { id:'usr_' + Date.now(), fullName, phone, password, serialCode:makeSerial('SH-'), createdAt:new Date().toISOString() };
+      const user = { id:'usr_' + Date.now(), fullName, phone, wilaya, password, serialCode:makeSerial('SH-'), createdAt:new Date().toISOString() };
       userProfilesMap[user.id] = user; currentUserSession = user;
       safeWrite('sehati_user_profiles', userProfilesMap); safeWrite('sehati_current_user', user);
       if (window.fbReady) await window.fb.setDoc(window.fb.doc(window.fb.db, 'users', user.id), user, { merge:true }).catch(() => showToast('تعذّر الحفظ السحابي'));
@@ -799,7 +1035,12 @@
       else {
         gate.style.display = 'none';
         const mine = localAppointments.filter(a => a.userId === currentUserSession.id || matchPhone(a.patientPhone, currentUserSession.phone));
-        box.innerHTML = mine.map(a => `<div class="sub-card"><b>${a.placeName}</b><div style="font-size:.82rem;color:var(--muted);">${a.date} • ${a.exactTime || ''}</div><span class="status-badge st-${a.status === 'confirmed' ? 'active' : (a.status === 'rejected' ? 'rejected' : 'pending')}">${a.status}</span></div>`).join('') || '<p>لا توجد مواعيد.</p>';
+        box.innerHTML = mine.map(a => `
+          <div class="sub-card tilt-3d">
+            <div style="display:flex;justify-content:space-between;align-items:center;"><b>${a.placeName}</b><span class="status-badge st-${a.status === 'confirmed' ? 'active' : (a.status === 'rejected' ? 'rejected' : 'pending')}">${a.status}</span></div>
+            <div style="font-size:.82rem;color:var(--muted);margin-top:4px;">📅 ${a.date} • ⏰ ${a.exactTime || ''}</div>
+            ${a.note ? `<div style="font-size:.8rem;margin-top:3px;">📝 ${a.note}</div>` : ''}
+          </div>`).join('') || '<p style="text-align:center;color:var(--muted);">لا توجد مواعيد.</p>';
       }
       openModal('myApptsModal');
     }
@@ -845,29 +1086,34 @@
       document.getElementById('medTabNew').classList.toggle('active', t === 'new');
       document.getElementById('medTabList').classList.toggle('active', t === 'list');
     }
-    function setMedFilter(f, btn) { medFilter = f; document.querySelectorAll('.med-chip').forEach(c => c.classList.remove('active')); btn.classList.add('active'); renderMeds(); }
+    function setMedFilter(f, btn) { medFilter = f; document.querySelectorAll('.med-chip').forEach(c => c.classList.remove('active')); btn?.classList.add('active'); renderMeds(); }
 
     async function submitMedicineRequest() {
       const name = document.getElementById('medNameInput').value.trim(), wilaya = document.getElementById('medWilayaInput').value.trim(),
             phone = document.getElementById('medPhoneInput').value.trim(), urgency = document.getElementById('medUrgencyInput').value,
             note = document.getElementById('medNoteInput').value.trim();
       if (!name || !wilaya || !phone) return showToast('أكمل اسم الدواء والولاية والهاتف');
-      const req = { id:'med_' + Date.now(), medicineName:name, wilaya, urgency, phone, note, modStatus:'pending', userId:currentUserSession?.id || null, createdAt:new Date().toISOString() };
+      const img = pendingMedImage || document.getElementById('medImageUrl').value.trim() || '';
+      const req = { id:'med_' + Date.now(), medicineName:name, wilaya, urgency, phone, note, imageData:img, modStatus:'pending', userId:currentUserSession?.id || null, createdAt:new Date().toISOString() };
       medicineRequests.unshift(req); safeWrite('sehati_med_requests', medicineRequests);
       if (window.fbReady) await window.fb.setDoc(window.fb.doc(window.fb.db, 'medicine_requests', req.id), req, { merge:true }).catch(() => showToast('تعذّر الحفظ السحابي'));
       document.getElementById('medNameInput').value = ''; document.getElementById('medNoteInput').value = '';
-      showToast('تم إرسال طلبك بانتظار موافقة الإدارة');
+      document.getElementById('medImageFile').value = ''; document.getElementById('medImageUrl').value = '';
+      pendingMedImage = ''; document.getElementById('medPreviewBox').style.display = 'none';
+      showToast('تم إرسال طلبك مع الصورة بانتظار موافقة الإدارة');
     }
 
     function renderMeds() {
       const q = (document.getElementById('medSearchInput')?.value || '').trim().toLowerCase();
       const list = medicineRequests.filter(r => r.modStatus === 'approved' && (medFilter !== 'urgent' || r.urgency === 'urgent') && (!q || [r.medicineName, r.wilaya, r.note].filter(Boolean).join(' ').toLowerCase().includes(q)));
       document.getElementById('medRequestsList').innerHTML = list.map(r => `
-        <div class="sub-card">
+        <div class="sub-card tilt-3d">
           <div style="display:flex;justify-content:space-between;align-items:center;"><b>💊 ${r.medicineName}</b>${r.urgency === 'urgent' ? '<span class="status-badge st-rejected">مستعجل 🔥</span>' : '<span class="status-badge st-active">منشور</span>'}</div>
+          ${r.imageData ? `<img class="med-thumb" src="${r.imageData}" alt="${r.medicineName}" />` : ''}
           <div style="font-size:.82rem;color:var(--muted);margin:4px 0;">📍 ${r.wilaya || 'الجزائر'} ${r.note ? '• ' + r.note : ''}</div>
           <a href="tel:${r.phone}" class="mini-btn ok" style="display:inline-block;text-decoration:none;">📞 اتصال بالباحث (${r.phone})</a>
         </div>`).join('') || '<p style="text-align:center;color:var(--muted);font-size:.85rem;">لا توجد طلبات منشورة مطابقة.</p>';
+      bindTilt3D();
     }
 
     function openProPortal() {
@@ -885,22 +1131,30 @@
     }
 
     async function proRegister() {
-      const nm = document.getElementById('regName').value.trim(), sp = document.getElementById('regSpec').value.trim(), ad = document.getElementById('regAddr').value.trim(), ph = document.getElementById('regPhone').value.trim(), pw = document.getElementById('regPass').value;
+      const nm = document.getElementById('regName').value.trim(), sp = document.getElementById('regSpec').value.trim(),
+            ad = document.getElementById('regAddr').value.trim(), ph = document.getElementById('regPhone').value.trim(), pw = document.getElementById('regPass').value;
       if (!nm || !sp || !ad || !ph || pw.length < 6) return showToast('أكمل الحقول (كلمة المرور 6+)');
-      if (window.placesData.some(p => matchPhone(p.ph, ph))) return showToast('رقم الهاتف المهني مسجل مسبقاً');
-      const pro = { id:'pro_' + Date.now(), isProAccount:true, source:'pro_register', tp:document.getElementById('regType').value, approved:false, verified:false, tier:'none', serialCode:makeSerial('PRO-'), nm_ar:nm, sp_ar:sp, srv_ar:document.getElementById('regServices').value.trim(), ad_ar:ad, hr_ar:document.getElementById('regHours').value.trim(), ph, pw, canBook:true, createdAt:new Date().toISOString() };
-      localPlaces.push(pro); window.placesData = [...defaultPlacesList, ...localPlaces]; safeWrite('sehati_pro_places', localPlaces);
+      if (localPlaces.some(p => matchPhone(p.ph, ph))) return showToast('رقم الهاتف المهني مسجل مسبقاً');
+      const pro = {
+        id:'pro_' + Date.now(), isProAccount:true, source:'pro_register', tp:document.getElementById('regType').value,
+        approved:false, verified:false, tier:'none', serialCode:makeSerial('PRO-'), nm_ar:nm, sp_ar:sp,
+        srv_ar:document.getElementById('regServices').value.trim(), ad_ar:ad, hr_ar:document.getElementById('regHours').value.trim(),
+        ph, pw, canBook:true, createdAt:new Date().toISOString()
+      };
+      localPlaces.unshift(pro); safeWrite('sehati_pro_places', localPlaces); rebuildPlacesData();
       currentProProfile = pro;
-      if (window.fbReady) await window.fb.setDoc(window.fb.doc(window.fb.db, 'health_places', pro.id), pro, { merge:true }).catch(() => showToast('تعذّر الحفظ السحابي'));
-      showProDash(); showToast('تم التسجيل • الرقم التسلسلي: ' + pro.serialCode);
+      if (window.fbReady) {
+        await window.fb.setDoc(window.fb.doc(window.fb.db, 'health_places', pro.id), pro, { merge:true }).catch(() => showToast('تم الحفظ محلياً وتعذّرت المزامنة'));
+      }
+      showProDash(); updateBadges(); showToast('تم التسجيل • الرقم التسلسلي: ' + pro.serialCode);
     }
 
     async function proLogin() {
       await syncAllCloudNow(false);
       const ph = document.getElementById('loginPhone').value.trim(), pw = document.getElementById('loginPass').value;
-      const found = window.placesData.find(p => matchPhone(p.ph, ph) && p.pw === pw);
+      const found = localPlaces.find(p => matchPhone(p.ph, ph) && p.pw === pw);
       if (!found) return showToast('بيانات الدخول المهنية غير صحيحة');
-      currentProProfile = found; showProDash();
+      currentProProfile = found; showProDash(); updateBadges();
     }
 
     async function resetProPasswordBySerial() {
@@ -913,13 +1167,14 @@
       showProDash();
     }
 
-    function proLogout() { currentProProfile = null; document.getElementById('proDashboardView').style.display = 'none'; document.getElementById('proAuthView').style.display = 'block'; }
+    function proLogout() { currentProProfile = null; updateBadges(); document.getElementById('proDashboardView').style.display = 'none'; document.getElementById('proAuthView').style.display = 'block'; }
     function showProDash() {
       document.getElementById('proAuthView').style.display = 'none'; document.getElementById('proDashboardView').style.display = 'block';
-      document.getElementById('proHeroBanner').innerHTML = `<b>${currentProProfile.nm_ar}</b><div>${currentProProfile.sp_ar} • ${currentProProfile.approved ? 'مفعّل' : 'بانتظار موافقة المدير'} • باقة: ${tierLabels[currentProProfile.tier || 'none']}</div>`;
+      document.getElementById('proHeroBanner').innerHTML = `<b>${currentProProfile.nm_ar}</b><div>${currentProProfile.sp_ar} • ${currentProProfile.approved ? 'مفعّل' : 'بانتظار موافقة المدير'} • باقة: ${tierLabels[currentProProfile.tier || 'none']}</div><div style="font-size:.8rem;opacity:.9;margin-top:4px;">📍 ${currentProProfile.ad_ar || ''} • ⏰ ${currentProProfile.hr_ar || ''}</div>`;
       document.getElementById('proSerialCodeDisplay').textContent = currentProProfile.serialCode || '';
       const appts = localAppointments.filter(a => a.placeId === currentProProfile.id);
-      document.getElementById('apptsList').innerHTML = appts.map(a => `<div class="sub-card"><b>${a.patientName}</b> (${a.patientPhone}) • ${a.date} ${a.exactTime || ''}<div style="margin-top:6px;display:flex;gap:6px;"><button class="mini-btn ok" onclick="setAppt('${a.id}','confirmed')">تأكيد</button><button class="mini-btn del" onclick="setAppt('${a.id}','rejected')">رفض</button></div></div>`).join('') || '<p>لا توجد مواعيد حالياً.</p>';
+      document.getElementById('apptsList').innerHTML = appts.map(a => `<div class="sub-card tilt-3d"><b>${a.patientName}</b> (${a.patientPhone}) • ${a.date} ${a.exactTime || ''}<div style="margin-top:6px;display:flex;gap:6px;"><button class="mini-btn ok" onclick="setAppt('${a.id}','confirmed')">تأكيد</button><button class="mini-btn del" onclick="setAppt('${a.id}','rejected')">رفض</button></div></div>`).join('') || '<p>لا توجد مواعيد حالياً.</p>';
+      bindTilt3D();
     }
 
     async function setAppt(id, status) {
@@ -927,7 +1182,7 @@
       if (idx === -1) return;
       localAppointments[idx].status = status; safeWrite('sehati_appointments', localAppointments);
       if (window.fbReady) await window.fb.setDoc(window.fb.doc(window.fb.db, 'appointments', id), localAppointments[idx], { merge:true }).catch(() => {});
-      showProDash();
+      showProDash(); updateBadges();
     }
 
     function handleSecretLogoTap() { if (++logoTaps >= 5) { logoTaps = 0; openModal('secretAdminModal'); } setTimeout(() => { logoTaps = 0; }, 1800); }
@@ -946,6 +1201,7 @@
         const cred = await window.fb.signInWithEmailAndPassword(window.fb.auth, email, pass);
         const ok = await window.fb.checkAdminRoleForUser(window.fb.db, cred.user);
         if (!ok) return showToast('هذا الحساب ليس لديه صلاحية مدير');
+        await syncAllCloudNow(false);
         document.getElementById('secretPinBox').style.display = 'none'; document.getElementById('adminDashboardView').style.display = 'block';
         document.getElementById('newAdminWa').value = window.adminConfig.wa || ''; document.getElementById('newAdText').value = window.adminConfig.adText || '';
         renderAdminAll();
@@ -962,11 +1218,11 @@
 
     function renderAdminPros() {
       const q = (document.getElementById('admProSearch')?.value || '').trim().toLowerCase();
-      const pros = localPlaces.filter(isRealProAccount).filter(p => !q || [p.nm_ar, p.ph, p.ad_ar].filter(Boolean).join(' ').toLowerCase().includes(q));
+      const pros = localPlaces.filter(isRealProAccount).filter(p => !q || [p.nm_ar, p.ph, p.sp_ar, p.ad_ar].filter(Boolean).join(' ').toLowerCase().includes(q));
       document.getElementById('adminAccountsList').innerHTML = pros.map(p => `
-        <div class="sub-card">
+        <div class="sub-card tilt-3d">
           <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px;"><b style="overflow-wrap:anywhere;">${p.nm_ar || 'بدون اسم'}</b><span class="status-badge ${p.approved ? 'st-active' : 'st-pending'}">${p.approved ? 'مفعّل' : 'معلّق'}</span></div>
-          <div style="font-size:.8rem;color:var(--muted);margin:4px 0;">${typeLabels[p.tp] || 'مؤسسة'} • ${p.ph ? '📞 ' + p.ph : 'بدون هاتف'} • ${p.ad_ar || ''}</div>
+          <div style="font-size:.8rem;color:var(--muted);margin:4px 0;">${typeLabels[p.tp] || 'مؤسسة'} • ${p.sp_ar || ''} • ${p.ph ? '📞 ' + p.ph : ''} • ${p.ad_ar || ''}</div>
           <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:8px;">
             <select id="tier_${p.id}" style="padding:5px 8px;border-radius:8px;border:1px solid var(--border);font-size:.78rem;">
               <option value="none" ${(p.tier||'none')==='none'?'selected':''}>عادي</option>
@@ -977,32 +1233,34 @@
             <button class="mini-btn ok" onclick="adminApprovePro('${p.id}')">قبول وتفعيل الباقة</button>
             <button class="mini-btn del" onclick="adminDeletePro('${p.id}')">حذف</button>
           </div>
-        </div>`).join('') || '<p style="text-align:center;color:var(--muted);font-size:.86rem;">لا توجد طلبات مهنيين جديدة حالياً.</p>';
+        </div>`).join('') || '<p style="text-align:center;color:var(--muted);font-size:.86rem;">لا توجد حسابات مهنيين مسجلة حالياً.</p>';
+      bindTilt3D();
     }
 
     async function adminApprovePro(id) {
       const p = localPlaces.find(x => x.id === id); if (!p) return;
       const tier = document.getElementById('tier_' + id)?.value || 'none';
       p.approved = true; p.verified = true; p.tier = tier; p.feat = (tier === 'max' || tier === 'pro'); p.subscriptionExpiresAt = Date.now() + 30 * 24 * 3600 * 1000;
-      safeWrite('sehati_pro_places', localPlaces);
+      safeWrite('sehati_pro_places', localPlaces); rebuildPlacesData();
       if (window.fbReady) await window.fb.setDoc(window.fb.doc(window.fb.db, 'health_places', id), p, { merge:true }).catch(() => {});
       render(); renderAdminAll(); showToast('تم قبول الحساب وتفعيل باقة ' + tierLabels[tier]);
     }
 
     async function adminDeletePro(id) {
-      if (!confirm('هل تريد حذف هذا الحساب المهني نهائياً؟')) return;
-      localPlaces = localPlaces.filter(x => x.id !== id); window.placesData = [...defaultPlacesList, ...localPlaces]; safeWrite('sehati_pro_places', localPlaces);
+      localPlaces = localPlaces.filter(x => x.id !== id); safeWrite('sehati_pro_places', localPlaces); rebuildPlacesData();
       if (window.fbReady) await window.fb.deleteDoc(window.fb.doc(window.fb.db, 'health_places', id)).catch(() => {});
       render(); renderAdminAll(); showToast('تم حذف الحساب');
     }
 
     function renderAdminMeds() {
       document.getElementById('adminMedsList').innerHTML = medicineRequests.map(r => `
-        <div class="sub-card">
+        <div class="sub-card tilt-3d">
           <div style="display:flex;justify-content:space-between;align-items:center;"><b>💊 ${r.medicineName}</b><span class="status-badge ${r.modStatus==='approved'?'st-active':'st-pending'}">${r.modStatus==='approved'?'منشور':'بانتظار المراجعة'}</span></div>
+          ${r.imageData ? `<img class="med-thumb" src="${r.imageData}" alt="${r.medicineName}" />` : ''}
           <div style="font-size:.8rem;color:var(--muted);margin:4px 0;">📍 ${r.wilaya || ''} • 📞 ${r.phone || ''} ${r.note ? '• ' + r.note : ''}</div>
           <div style="display:flex;gap:6px;margin-top:6px;"><button class="mini-btn ok" onclick="adminSetMed('${r.id}','approved')">قبول ونشر</button><button class="mini-btn del" onclick="adminSetMed('${r.id}','rejected')">حذف</button></div>
         </div>`).join('') || '<p style="text-align:center;color:var(--muted);font-size:.86rem;">لا توجد طلبات دواء.</p>';
+      bindTilt3D();
     }
 
     async function adminSetMed(id, st) {
@@ -1011,17 +1269,29 @@
       safeWrite('sehati_med_requests', medicineRequests); renderAdminAll(); showToast(st === 'approved' ? 'تم نشر طلب الدواء' : 'تم حذف الطلب');
     }
 
-    function resetAdminAdForm() { ['admAdEditId','admAdTitle','admAdDesc','admAdMedia','admAdClick'].forEach(id => document.getElementById(id).value = ''); }
+    function resetAdminAdForm() {
+      ['admAdEditId','admAdTitle','admAdDesc','admAdMedia','admAdClick','admAdFile'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+      pendingAdMedia = ''; pendingAdIsVideo = false;
+      document.getElementById('adPreviewBox').style.display = 'none';
+    }
+
     function editAdminAd(id) {
       const ad = adsList.find(a => a.id === id); if (!ad) return;
       document.getElementById('admAdEditId').value = ad.id; document.getElementById('admAdTitle').value = ad.title || '';
       document.getElementById('admAdDesc').value = ad.desc || ''; document.getElementById('admAdMedia').value = ad.mediaUrl || ''; document.getElementById('admAdClick').value = ad.clickUrl || '';
+      const src = ad.mediaUrl || ad.imageData || '';
+      const isVid = ad.isVideo || /\.(mp4|webm|ogg)(\?|$)/i.test(src);
+      pendingAdMedia = src; pendingAdIsVideo = isVid;
+      renderAdFormPreview(src, isVid);
     }
 
     async function saveAdminAd() {
       const id = document.getElementById('admAdEditId').value || ('ad_' + Date.now());
-      const ad = { id, title:document.getElementById('admAdTitle').value.trim(), desc:document.getElementById('admAdDesc').value.trim(), mediaUrl:document.getElementById('admAdMedia').value.trim(), clickUrl:document.getElementById('admAdClick').value.trim(), order:0, updatedAt:new Date().toISOString() };
-      if (!ad.title && !ad.mediaUrl) return showToast('أدخل عنواناً أو رابط صورة/فيديو');
+      const urlVal = document.getElementById('admAdMedia').value.trim();
+      const media = pendingAdMedia || urlVal;
+      const isVid = pendingAdIsVideo || /\.(mp4|webm|ogg)(\?|$)/i.test(media);
+      const ad = { id, title:document.getElementById('admAdTitle').value.trim(), desc:document.getElementById('admAdDesc').value.trim(), mediaUrl:media, isVideo:isVid, clickUrl:document.getElementById('admAdClick').value.trim(), order:0, updatedAt:new Date().toISOString() };
+      if (!ad.title && !ad.mediaUrl) return showToast('أدخل عنواناً أو ارفع صورة/فيديو');
       const idx = adsList.findIndex(x => x.id === id);
       if (idx >= 0) adsList[idx] = ad; else adsList.unshift(ad);
       safeWrite('sehati_storage_ads_v1', adsList);
@@ -1037,8 +1307,9 @@
 
     function renderAdminAds() {
       document.getElementById('adminAdsList').innerHTML = adsList.map(a => `
-        <div class="sub-card"><b>${a.title || 'إعلان بدون عنوان'}</b><div style="font-size:.78rem;color:var(--muted);">${a.desc || ''}</div>
+        <div class="sub-card tilt-3d"><b>${a.title || 'إعلان بدون عنوان'}</b><div style="font-size:.78rem;color:var(--muted);">${a.desc || ''} ${a.isVideo ? '• 🎬 فيديو' : (a.mediaUrl ? '• 🖼️ صورة' : '')}</div>
         <div style="display:flex;gap:6px;margin-top:6px;"><button class="mini-btn blue" onclick="editAdminAd('${a.id}')">تعديل</button><button class="mini-btn del" onclick="deleteAdminAd('${a.id}')">حذف</button></div></div>`).join('') || '<p style="text-align:center;color:var(--muted);font-size:.86rem;">لا توجد إعلانات مضافة.</p>';
+      bindTilt3D();
     }
 
     async function saveAdminSettings() {
@@ -1054,7 +1325,7 @@
       if (!ad) return;
       ph.style.display = 'none';
       const src = ad.mediaUrl || ad.imageData || '';
-      if (/\.(mp4|webm|ogg)$/i.test(src)) { vid.src = src; vid.style.display = 'block'; img.style.display = 'none'; }
+      if (ad.isVideo || /\.(mp4|webm|ogg)(\?|$)/i.test(src)) { vid.src = src; vid.style.display = 'block'; img.style.display = 'none'; }
       else if (src) { img.src = src; img.style.display = 'block'; vid.style.display = 'none'; }
       document.getElementById('adTitle').textContent = ad.title || ''; document.getElementById('adDesc').textContent = ad.desc || '';
       ov.style.display = (ad.title || ad.desc) ? 'flex' : 'none'; window._currentAdClick = ad.clickUrl || '';
@@ -1063,7 +1334,7 @@
     function handleMainAdTap() { if (window._currentAdClick) window.open(window._currentAdClick, '_blank', 'noopener,noreferrer'); }
     function openSupportModal() { applyConfigUI(); openModal('supportModal'); }
 
-    applyConfigUI(); updateBadges(); render();
+    applyConfigUI(); updateBadges(); render(); bindTilt3D();
     if (adsList.length) renderAdShowcase(adsList[0]);
   </script>
 </body>
