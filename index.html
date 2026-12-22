@@ -46,72 +46,37 @@
       --shadow-btn: 0 6px 0 #0a4f4a, 0 14px 24px -6px rgba(0,0,0,0.6);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Tajawal', system-ui, -apple-system, sans-serif;
-      -webkit-tap-highlight-color: transparent;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Tajawal', system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
+    body { background-color: var(--bg); background-image: var(--bg-mesh); background-attachment: fixed; color: var(--text); font-size: 15px; line-height: 1.55; padding-bottom: 138px; min-height: 100vh; overflow-x: hidden; }
 
-    body {
-      background-color: var(--bg);
-      background-image: var(--bg-mesh);
-      background-attachment: fixed;
-      color: var(--text);
-      font-size: 15px;
-      line-height: 1.55;
-      padding-bottom: 136px;
-      min-height: 100vh;
-      overflow-x: hidden;
-    }
+    .tilt-3d { transform-style: preserve-3d; transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease; will-change: transform; }
 
-    .tilt-3d {
-      transform-style: preserve-3d;
-      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
-      will-change: transform;
-    }
-
-    .hero {
-      position: relative;
-      overflow: hidden;
-      background: linear-gradient(135deg, #043f3a 0%, #0f766e 45%, #0d9488 78%, #0284c7 100%);
-      color: #fff;
-      padding: 16px 15px 28px;
-      border-radius: 0 0 32px 32px;
-      box-shadow: 0 20px 40px -12px rgba(4, 63, 58, 0.55), inset 0 -4px 14px rgba(0,0,0,0.22), inset 0 1px 0 rgba(255,255,255,0.3);
-    }
-    .hero-inner { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 13px; }
+    .hero { position: relative; overflow: hidden; background: linear-gradient(135deg, #043f3a 0%, #0f766e 45%, #0d9488 78%, #0284c7 100%); color: #fff; padding: 16px 15px 26px; border-radius: 0 0 32px 32px; box-shadow: 0 20px 40px -12px rgba(4, 63, 58, 0.55), inset 0 -4px 14px rgba(0,0,0,0.22), inset 0 1px 0 rgba(255,255,255,0.3); }
+    .hero-inner { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 12px; }
     .brand-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .brand-info b { font-size: 1.58rem; font-weight: 900; display: block; line-height: 1.1; text-shadow: 0 4px 12px rgba(0,0,0,0.28); }
+    .brand-info b { font-size: 1.55rem; font-weight: 900; display: block; line-height: 1.1; }
     .brand-info small { display: block; opacity: 0.92; font-size: 0.78rem; margin-top: 3px; }
     .brand-tools { display: flex; align-items: center; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
     .seg { display: inline-flex; background: rgba(0,0,0,0.24); border: 1px solid rgba(255,255,255,0.24); border-radius: 12px; padding: 2px; }
     .seg button { border: 0; background: transparent; color: #fff; font-weight: 800; font-size: 0.72rem; padding: 4px 8px; border-radius: 9px; cursor: pointer; }
     .seg button.on { background: #fff; color: #0f766e; }
-    .glass-btn { border: 1px solid rgba(255,255,255,0.3); background: rgba(255,255,255,0.16); backdrop-filter: blur(8px); color: #fff; padding: 5px 10px; border-radius: 11px; font-size: 0.76rem; font-weight: 800; cursor: pointer; }
+    .glass-btn { border: 1px solid rgba(255,255,255,0.3); background: rgba(255,255,255,0.16); color: #fff; padding: 5px 10px; border-radius: 11px; font-size: 0.76rem; font-weight: 800; cursor: pointer; }
 
-    .logo-3d {
-      width: 74px; height: 74px; border-radius: 23px;
-      background: linear-gradient(145deg, rgba(255,255,255,0.36), rgba(255,255,255,0.08));
-      border: 1px solid rgba(255,255,255,0.5); backdrop-filter: blur(12px);
-      display: grid; place-items: center; cursor: pointer; flex-shrink: 0;
-      box-shadow: 0 14px 26px rgba(0,0,0,0.28), inset 0 2px 5px rgba(255,255,255,0.6);
-      animation: float3d 4.2s ease-in-out infinite;
-    }
-    .logo-3d svg { width: 48px; height: 48px; stroke: #fff; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .logo-3d { width: 72px; height: 72px; border-radius: 23px; background: linear-gradient(145deg, rgba(255,255,255,0.36), rgba(255,255,255,0.08)); border: 1px solid rgba(255,255,255,0.5); display: grid; place-items: center; cursor: pointer; flex-shrink: 0; box-shadow: 0 14px 26px rgba(0,0,0,0.28); animation: float3d 4.2s ease-in-out infinite; }
+    .logo-3d svg { width: 46px; height: 46px; stroke: #fff; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
     .ecg-path { stroke-dasharray: 120; stroke-dashoffset: 240; animation: ecgDraw 2.2s linear infinite; }
     @keyframes ecgDraw { to { stroke-dashoffset: 0; } }
     @keyframes float3d { 0%,100% { transform: translateY(0) rotateY(0deg); } 50% { transform: translateY(-5px) rotateY(10deg); } }
 
     .quick-nav { display: grid; grid-template-columns: 1.25fr 1fr 0.95fr; gap: 8px; }
-    .nav-3d-btn { position: relative; border: 0; border-radius: 15px; padding: 10px 6px; font-size: 0.8rem; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 5px; white-space: nowrap; transition: transform 0.14s ease; }
-    .nav-3d-btn.portal { background: linear-gradient(180deg, #ffffff 0%, #e6fffa 100%); color: #0f766e; box-shadow: 0 5px 0 #0a5852, 0 10px 18px rgba(0,0,0,0.24); }
+    .nav-3d-btn { position: relative; border: 0; border-radius: 15px; padding: 10px 6px; font-size: 0.8rem; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 5px; white-space: nowrap; }
+    .nav-3d-btn.portal { background: linear-gradient(180deg, #ffffff 0%, #e6fffa 100%); color: #0f766e; box-shadow: 0 5px 0 #0a5852; }
     .nav-3d-btn.glass { background: linear-gradient(180deg, rgba(255,255,255,0.28) 0%, rgba(255,255,255,0.14) 100%); color: #fff; border: 1px solid rgba(255,255,255,0.32); box-shadow: 0 5px 0 rgba(0,0,0,0.26); }
     .nav-3d-btn:active { transform: translateY(4px); }
 
-    .red-badge { display: none; align-items: center; justify-content: center; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; background: linear-gradient(180deg, #ef4444, #b91c1c); color: #fff; font-size: 0.65rem; font-weight: 900; border: 1.5px solid #fff; }
-    .search-3d input { width: 100%; padding: 12px 16px; border-radius: 17px; border: 1px solid rgba(255,255,255,0.6); outline: none; font-size: 0.94rem; background: rgba(255,255,255,0.97); color: #0f172a; box-shadow: 0 12px 26px rgba(0,0,0,0.2); }
+    .red-badge { display: none; align-items: center; justify-content: center; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; background: #dc2626; color: #fff; font-size: 0.65rem; font-weight: 900; border: 1.5px solid #fff; }
+    .search-row { display: grid; grid-template-columns: 1.4fr 1fr; gap: 8px; }
+    .search-row input, .search-row select { width: 100%; padding: 11px 14px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.6); outline: none; font-size: 0.9rem; background: rgba(255,255,255,0.97); color: #0f172a; }
 
     .section-wrap { padding: 12px 15px 4px; }
     .sec-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 0.86rem; font-weight: 800; color: var(--muted); }
@@ -126,25 +91,28 @@
     .emerg-tile.gendarme { background: linear-gradient(160deg, #22c55e, #14532d); box-shadow: 0 5px 0 #052e16; }
     .emerg-tile.ambulance { background: linear-gradient(160deg, #ffffff, #e2e8f0); color: #0f172a; box-shadow: 0 5px 0 #94a3b8; }
 
-    .ad-card-3d { position: relative; margin: 12px auto 8px; width: calc(100% - 30px); max-width: 380px; aspect-ratio: 16 / 9; border-radius: 24px; overflow: hidden; background: linear-gradient(135deg, #0f766e 0%, #0d9488 55%, #0284c7 100%); border: 2px solid rgba(250, 204, 21, 0.9); box-shadow: 0 18px 36px -10px rgba(15,118,110,0.45), 0 0 0 4px rgba(250,204,21,0.16); cursor: pointer; }
+    .ad-card-3d { position: relative; margin: 12px auto 6px; width: calc(100% - 30px); max-width: 390px; aspect-ratio: 16 / 9; border-radius: 24px; overflow: hidden; background: linear-gradient(135deg, #0f766e 0%, #0d9488 55%, #0284c7 100%); border: 2px solid rgba(250, 204, 21, 0.9); box-shadow: 0 18px 36px -10px rgba(15,118,110,0.45); cursor: pointer; }
     .ad-empty { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fff; text-align: center; padding: 14px; }
     .ad-media { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: none; }
     .ad-overlay { position: absolute; inset: 0; padding: 12px 14px; display: none; flex-direction: column; justify-content: flex-end; background: linear-gradient(to top, rgba(2,18,16,0.86) 0%, rgba(2,18,16,0.22) 52%, transparent 85%); color: #fff; }
+    .ad-dots { display: flex; justify-content: center; gap: 6px; margin-bottom: 8px; }
+    .ad-dot { width: 8px; height: 8px; border-radius: 999px; border: 0; background: rgba(15,118,110,0.3); cursor: pointer; }
+    .ad-dot.on { width: 20px; background: var(--primary); }
 
-    .gold-ticker { width: 100%; margin: 6px 0 12px; background: linear-gradient(90deg, #facc15 0%, #fef08a 35%, #fde047 70%, #f59e0b 100%); color: #1f1600; border-top: 2px solid #fef9c3; border-bottom: 2px solid #d97706; overflow: hidden; white-space: nowrap; padding: 7px 0; direction: ltr; }
+    .gold-ticker { width: 100%; margin: 4px 0 12px; background: linear-gradient(90deg, #facc15 0%, #fef08a 35%, #fde047 70%, #f59e0b 100%); color: #1f1600; border-top: 2px solid #fef9c3; border-bottom: 2px solid #d97706; overflow: hidden; white-space: nowrap; padding: 7px 0; direction: ltr; }
     .ticker-marquee { display: flex; width: max-content; animation: marqueeRtl 24s linear infinite; }
     .ticker-track { display: inline-flex; align-items: center; font-size: 0.85rem; font-weight: 900; padding-inline: 28px; direction: rtl; }
     @keyframes marqueeRtl { 0% { transform: translate3d(-50%,0,0); } 100% { transform: translate3d(0%,0,0); } }
 
-    .list { padding: 0 15px; display: flex; flex-direction: column; gap: 15px; }
+    .list { padding: 0 15px; display: flex; flex-direction: column; gap: 14px; }
     .place-card { background: var(--surface-3d); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow-3d); position: relative; overflow: hidden; }
     .place-card::before { content: ""; position: absolute; top: 0; right: 0; width: 100%; height: 4px; background: linear-gradient(90deg, var(--primary-2), var(--blue)); }
     .place-card.featured { border: 2px solid #eab308; }
-    .place-title { font-size: 1.1rem; font-weight: 900; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .place-title { font-size: 1.08rem; font-weight: 900; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .tier-badge { display: inline-flex; align-items: center; font-size: 0.68rem; font-weight: 900; padding: 2px 8px; border-radius: 999px; }
-    .tier-base { background: linear-gradient(135deg, #f59e0b, #b45309); color: #fff; }
-    .tier-pro { background: linear-gradient(135deg, #e2e8f0, #64748b); color: #0f172a; }
-    .tier-max { background: linear-gradient(135deg, #fef08a, #eab308); color: #1a1400; border: 1px solid #fef9c3; }
+    .tier-base { background: #f59e0b; color: #fff; }
+    .tier-pro { background: #64748b; color: #fff; }
+    .tier-max { background: #eab308; color: #1a1400; }
     .place-sub { font-size: 0.86rem; font-weight: 800; color: var(--primary); margin-top: 3px; }
     .place-services { font-size: 0.82rem; background: rgba(15,118,110,0.08); border: 1px solid var(--border); padding: 7px 10px; border-radius: 12px; margin: 8px 0; }
     .place-meta { font-size: 0.84rem; color: var(--muted); display: flex; flex-direction: column; gap: 3px; margin-bottom: 12px; }
@@ -160,26 +128,26 @@
     .act-fav.saved { color: #ef4444; border-color: #ef4444; }
 
     .fab-3d { position: fixed; bottom: 72px; border: 0; border-radius: 999px; padding: 11px 16px; font-size: 0.84rem; font-weight: 900; color: #fff; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; z-index: 150; }
-    .fab-support { left: 15px; background: linear-gradient(135deg, #0f766e, #16a34a); box-shadow: 0 6px 0 #064e3b, 0 12px 24px rgba(15,118,110,0.45); }
-    .fab-med { right: 15px; background: linear-gradient(135deg, #0284c7, #0f766e); box-shadow: 0 6px 0 #075985, 0 12px 24px rgba(2,132,199,0.45); }
+    .fab-support { left: 15px; background: linear-gradient(135deg, #0f766e, #16a34a); box-shadow: 0 6px 0 #064e3b; }
+    .fab-med { right: 15px; background: linear-gradient(135deg, #0284c7, #0f766e); box-shadow: 0 6px 0 #075985; }
 
     .bottom-dock { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(4, 63, 58, 0.95); backdrop-filter: blur(14px); border-top: 1px solid rgba(255,255,255,0.22); display: flex; gap: 8px; overflow-x: auto; padding: 10px 12px 13px; z-index: 140; scrollbar-width: none; }
     .bottom-dock::-webkit-scrollbar { display: none; }
-    .cat-pill { background: rgba(255,255,255,0.94); color: #0f766e; border: 0; padding: 7px 14px; border-radius: 999px; white-space: nowrap; font-size: 0.82rem; font-weight: 800; cursor: pointer; flex-shrink: 0; box-shadow: 0 3px 0 rgba(0,0,0,0.18); }
-    .cat-pill.active { background: linear-gradient(180deg, #fef08a, #facc15); color: #1a1400; transform: translateY(-2px); box-shadow: 0 5px 0 #b45309; }
+    .cat-pill { background: rgba(255,255,255,0.94); color: #0f766e; border: 0; padding: 7px 14px; border-radius: 999px; white-space: nowrap; font-size: 0.82rem; font-weight: 800; cursor: pointer; flex-shrink: 0; }
+    .cat-pill.active { background: linear-gradient(180deg, #fef08a, #facc15); color: #1a1400; transform: translateY(-2px); }
 
     .modal { display: none; position: fixed; inset: 0; background: rgba(3, 15, 13, 0.75); backdrop-filter: blur(7px); z-index: 200; align-items: center; justify-content: center; padding: 14px; overflow-y: auto; }
     .modal.open { display: flex; }
-    .modal-card { background: var(--surface-3d); color: var(--text); width: 100%; max-width: 520px; border-radius: 28px; padding: 20px; border: 1px solid var(--border); box-shadow: 0 28px 64px -12px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.35); max-height: 91vh; overflow-y: auto; }
+    .modal-card { background: var(--surface-3d); color: var(--text); width: 100%; max-width: 540px; border-radius: 28px; padding: 20px; border: 1px solid var(--border); box-shadow: 0 28px 64px -12px rgba(0,0,0,0.6); max-height: 91vh; overflow-y: auto; }
     .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
     .close-x { width: 34px; height: 34px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface-solid); color: var(--text); font-weight: 900; cursor: pointer; }
 
-    .form-group { margin-bottom: 11px; }
+    .form-group { margin-bottom: 10px; }
     .form-group label { display: block; font-size: 0.82rem; font-weight: 800; color: var(--muted); margin-bottom: 4px; }
     .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 10px 12px; border-radius: 14px; border: 1.5px solid var(--border); background: var(--surface-solid); color: var(--text); font-size: 0.92rem; outline: none; }
     .chip-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
     .preset-chip { border: 1px solid var(--border); background: var(--surface-solid); color: var(--primary); padding: 4px 10px; border-radius: 999px; font-size: 0.74rem; font-weight: 800; cursor: pointer; }
-    .preset-chip:hover { background: var(--primary); color: #fff; }
+    .preset-chip.active { background: var(--primary); color: #fff; }
 
     .btn-3d { width: 100%; padding: 12px; border: 0; border-radius: 15px; font-weight: 900; font-size: 0.94rem; cursor: pointer; color: #fff; margin-top: 6px; }
     .btn-3d:active { transform: translateY(3px); }
@@ -190,12 +158,12 @@
     .tabs-3d { display: flex; gap: 5px; margin-bottom: 14px; background: rgba(15,118,110,0.09); padding: 5px; border-radius: 16px; overflow-x: auto; scrollbar-width: none; }
     .tabs-3d::-webkit-scrollbar { display: none; }
     .tab-btn { flex: 1; min-width: 72px; padding: 8px 6px; border: 0; border-radius: 12px; background: transparent; color: var(--text); font-weight: 800; font-size: 0.76rem; cursor: pointer; white-space: nowrap; }
-    .tab-btn.active { background: linear-gradient(180deg, #14b8a6, #0f766e); color: #fff; box-shadow: 0 4px 10px rgba(15,118,110,0.3); }
+    .tab-btn.active { background: linear-gradient(180deg, #14b8a6, #0f766e); color: #fff; }
 
     .info-box { background: rgba(15,118,110,0.09); border: 1px solid var(--border); border-radius: 16px; padding: 11px 13px; margin-bottom: 12px; font-size: 0.85rem; }
     .sub-card { background: var(--surface-solid); border: 1px solid var(--border); border-radius: 18px; padding: 13px; margin-bottom: 10px; box-shadow: var(--shadow-3d); }
     .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
-    .stat-tile { background: var(--surface-solid); border: 1px solid var(--border); border-radius: 16px; padding: 10px 6px; text-align: center; box-shadow: var(--shadow-3d); }
+    .stat-tile { background: var(--surface-solid); border: 1px solid var(--border); border-radius: 16px; padding: 10px 6px; text-align: center; }
     .stat-tile b { display: block; font-size: 1.25rem; color: var(--primary); font-weight: 900; }
     .stat-tile small { font-size: 0.7rem; color: var(--muted); font-weight: 700; }
 
@@ -212,41 +180,24 @@
     .preview-box { margin-top: 8px; border-radius: 16px; overflow: hidden; border: 1px dashed var(--border); background: rgba(15,118,110,0.05); display: none; }
     .preview-box img, .preview-box video { width: 100%; max-height: 210px; object-fit: cover; display: block; }
     .med-thumb { width: 100%; max-height: 170px; object-fit: cover; border-radius: 14px; margin: 8px 0; border: 1px solid var(--border); }
+    .pro-3d-card { background: linear-gradient(135deg, #064e48 0%, #0f766e 55%, #0284c7 100%); color: #fff; border-radius: 22px; padding: 16px; margin-bottom: 12px; box-shadow: 0 18px 34px -10px rgba(6,78,72,0.5); }
 
-    .pro-3d-card { background: linear-gradient(135deg, #064e48 0%, #0f766e 55%, #0284c7 100%); color: #fff; border-radius: 22px; padding: 16px; margin-bottom: 12px; box-shadow: 0 18px 34px -10px rgba(6,78,72,0.5), inset 0 1px 0 rgba(255,255,255,0.35); }
-
-    .toast { position: fixed; bottom: 132px; left: 50%; transform: translateX(-50%); background: #0f172a; color: #fff; padding: 10px 20px; border-radius: 999px; font-size: 0.86rem; font-weight: 800; z-index: 300; display: none; max-width: 92%; text-align: center; box-shadow: 0 12px 24px rgba(0,0,0,0.35); }
+    .toast { position: fixed; bottom: 132px; left: 50%; transform: translateX(-50%); background: #0f172a; color: #fff; padding: 10px 20px; border-radius: 999px; font-size: 0.86rem; font-weight: 800; z-index: 300; display: none; max-width: 92%; text-align: center; }
   </style>
 </head>
 <body>
   <datalist id="specSuggestions">
-    <option value="طب عام"></option>
-    <option value="أمراض القلب والشرايين"></option>
-    <option value="طب الأطفال"></option>
-    <option value="النساء والتوليد"></option>
-    <option value="الأنف والأذن والحنجرة"></option>
-    <option value="العيون"></option>
-    <option value="الأمراض الجلدية"></option>
-    <option value="العظام والمفاصل"></option>
-    <option value="جراحة الأسنان"></option>
-    <option value="تحاليل طبية"></option>
-    <option value="تصوير بالأشعة و IRM"></option>
-    <option value="صيدلية مناوبة 24/24"></option>
+    <option value="طب عام"></option><option value="أمراض القلب والشرايين"></option><option value="طب الأطفال"></option>
+    <option value="النساء والتوليد"></option><option value="الأنف والأذن والحنجرة"></option><option value="العيون"></option>
+    <option value="الأمراض الجلدية"></option><option value="العظام والمفاصل"></option><option value="جراحة الأسنان"></option>
+    <option value="تحاليل طبية"></option><option value="تصوير بالأشعة و IRM"></option><option value="صيدلية مناوبة 24/24"></option>
   </datalist>
 
   <datalist id="wilayaSuggestions">
-    <option value="الجزائر العاصمة"></option>
-    <option value="وهران"></option>
-    <option value="قسنطينة"></option>
-    <option value="سطيف"></option>
-    <option value="عنابة"></option>
-    <option value="البليدة"></option>
-    <option value="تلمسان"></option>
-    <option value="باتنة"></option>
-    <option value="بجاية"></option>
-    <option value="تيزي وزو"></option>
-    <option value="أم البواقي"></option>
-    <option value="سكيكدة"></option>
+    <option value="الجزائر"></option><option value="وهران"></option><option value="قسنطينة"></option><option value="سطيف"></option>
+    <option value="عنابة"></option><option value="البليدة"></option><option value="تلمسان"></option><option value="باتنة"></option>
+    <option value="بجاية"></option><option value="تيزي وزو"></option><option value="أم البواقي"></option><option value="سكيكدة"></option>
+    <option value="ورقلة"></option><option value="غرداية"></option><option value="مستغانم"></option><option value="الشلف"></option>
   </datalist>
 
   <header class="hero">
@@ -254,8 +205,8 @@
       <div class="brand-row">
         <div class="brand-info">
           <div onclick="handleSecretLogoTap()" style="cursor:pointer;">
-            <b>صحتي | SEHATI</b>
-            <small>دليلك الصحي وحجز المواعيد في الجزائر</small>
+            <b id="tBrandTitle">صحتي | SEHATI</b>
+            <small id="tBrandSub">دليلك الصحي وحجز المواعيد في الجزائر</small>
           </div>
           <div class="brand-tools">
             <div class="seg">
@@ -267,39 +218,42 @@
             <button class="glass-btn" onclick="openModal('privacyModal')">🛡️</button>
           </div>
         </div>
-        <div class="logo-3d" onclick="handleSecretLogoTap()" title="اضغط 5 مرات لفتح لوحة الإدارة">
+        <div class="logo-3d" onclick="handleSecretLogoTap()">
           <svg viewBox="0 0 24 24"><polyline class="ecg-path" points="2 12 6 12 9 3 13 21 16 12 22 12"></polyline></svg>
         </div>
       </div>
 
       <div class="quick-nav">
-        <button class="nav-3d-btn portal" onclick="openProPortal()">
-          <span>🩺</span><span>بوابة المهنيين</span><span class="red-badge" id="proBookingsBadge">0</span>
-        </button>
-        <button class="nav-3d-btn glass" onclick="openMyAppointments()">
-          <span>📋 مواعيدي</span><span class="red-badge" id="myApptsBadge">0</span>
-        </button>
-        <button class="nav-3d-btn glass" onclick="openUserAccountModal()"><span>👤 حسابي</span></button>
+        <button class="nav-3d-btn portal" onclick="openProPortal()"><span>🩺</span><span id="tProPortal">بوابة المهنيين</span><span class="red-badge" id="proBookingsBadge">0</span></button>
+        <button class="nav-3d-btn glass" onclick="openMyAppointments()"><span>📋</span><span id="tMyAppts">مواعيدي</span><span class="red-badge" id="myApptsBadge">0</span></button>
+        <button class="nav-3d-btn glass" onclick="openUserAccountModal()"><span>👤</span><span id="tAccount">حسابي</span></button>
       </div>
 
-      <div class="search-3d">
-        <input type="text" id="searchInput" oninput="render()" placeholder="ابحث عن طبيب، صيدلية، عيادة، أو ولاية..." />
+      <div class="search-row">
+        <input type="text" id="searchInput" oninput="render()" placeholder="ابحث عن طبيب، صيدلية، عيادة..." />
+        <select id="wilayaFilter" onchange="render()">
+          <option value="">كل الولايات</option>
+          <option value="الجزائر">الجزائر</option><option value="وهران">وهران</option><option value="قسنطينة">قسنطينة</option>
+          <option value="سطيف">سطيف</option><option value="عنابة">عنابة</option><option value="البليدة">البليدة</option>
+          <option value="تلمسان">تلمسان</option><option value="باتنة">باتنة</option><option value="بجاية">بجاية</option>
+          <option value="تيزي وزو">تيزي وزو</option><option value="أم البواقي">أم البواقي</option><option value="سكيكدة">سكيكدة</option>
+        </select>
       </div>
     </div>
   </header>
 
   <section class="section-wrap">
     <div class="sec-head">
-      <span>🚨 أرقام الطوارئ (اتصال مباشر)</span>
+      <span id="tEmergTitle">🚨 أرقام الطوارئ (اتصال مباشر)</span>
       <div style="display:flex;align-items:center;gap:6px;">
         <span class="sync-pill" id="cloudSyncPill" onclick="syncAllCloudNow(true)">☁️ مزامنة</span>
         <span id="totalCounter" style="color:var(--primary);font-weight:900;"></span>
       </div>
     </div>
     <div class="emerg-grid">
-      <a href="tel:14" class="emerg-tile emerg-tile tilt-3d civil"><span>الحماية المدنية</span><b>14</b></a>
+      <a href="tel:14" class="emerg-tile tilt-3d civil"><span>الحماية</span><b>14</b></a>
       <a href="tel:1548" class="emerg-tile tilt-3d police"><span>الشرطة</span><b>1548</b></a>
-      <a href="tel:1055" class="emerg-tile tilt-3d gendarme"><span>الدرك الوطني</span><b>1055</b></a>
+      <a href="tel:1055" class="emerg-tile tilt-3d gendarme"><span>الدرك</span><b>1055</b></a>
       <a href="tel:115" class="emerg-tile tilt-3d ambulance"><span>الإسعاف</span><b>115</b></a>
     </div>
   </section>
@@ -313,6 +267,7 @@
     <video class="ad-media" id="adVideoEl" autoplay muted loop playsinline></video>
     <div class="ad-overlay" id="adOverlayBox"><b id="adTitle"></b><small id="adDesc"></small></div>
   </section>
+  <div class="ad-dots" id="adDots"></div>
 
   <div class="gold-ticker">
     <div class="ticker-marquee">
@@ -323,7 +278,7 @@
 
   <main class="list" id="listContainer"></main>
 
-  <button class="fab-3d fab-support" onclick="openSupportModal()">💬 الدعم والإعلان</button>
+  <button class="fab-3d fab-support" onclick="openSupportModal()">💬 الدعم</button>
   <button class="fab-3d fab-med" onclick="openMedicineModal()">💊 دوائي</button>
 
   <nav class="bottom-dock">
@@ -338,11 +293,12 @@
     <button class="cat-pill" onclick="setCat('r', this)">أشعة</button>
   </nav>
 
-  <!-- Privacy -->
+  <!-- Privacy & Backup -->
   <div class="modal" id="privacyModal">
     <div class="modal-card">
-      <div class="modal-header"><h3>🛡️ سياسة الخصوصية</h3><button class="close-x" onclick="closeModal('privacyModal')">✕</button></div>
-      <p style="font-size:0.88rem;margin-bottom:10px;">تُحفظ الحسابات والمواعيد وطلبات «دوائي» في Firebase لمزامنتها بين أجهزتك، مع نسخة محلية لتسريع التصفح.</p>
+      <div class="modal-header"><h3>🛡️ الخصوصية والنسخ الاحتياطي</h3><button class="close-x" onclick="closeModal('privacyModal')">✕</button></div>
+      <p style="font-size:0.88rem;margin-bottom:10px;">تُحفظ البيانات في Firebase مع نسخة محلية. يمكنك تصدير نسخة JSON أو مسح الجلسة.</p>
+      <button class="btn-3d primary" onclick="exportLocalBackup()">⬇️ تصدير نسخة احتياطية JSON</button>
       <button class="btn-3d danger" onclick="clearLocalSessionOnly()">🗑️ مسح الجلسة المحلية</button>
       <button class="btn-3d ghost" onclick="closeModal('privacyModal')">إغلاق</button>
     </div>
@@ -359,14 +315,14 @@
           <button class="tab-btn" id="uTabForgot" onclick="switchUserAuthTab('forgot')">استرجاع</button>
         </div>
         <div id="uLoginPanel">
-          <div class="form-group"><label>رقم الهاتف *</label><input type="tel" id="uLoginPhone" placeholder="0550123456" /></div>
+          <div class="form-group"><label>رقم الهاتف *</label><input type="tel" id="uLoginPhone" /></div>
           <div class="form-group"><label>كلمة المرور *</label><input type="password" id="uLoginPass" /></div>
           <button class="btn-3d primary" onclick="userLoginByPhone()">تسجيل الدخول</button>
         </div>
         <div id="uRegisterPanel" style="display:none;">
           <div class="form-group"><label>الاسم واللقب *</label><input type="text" id="uRegFullName" /></div>
           <div class="form-group"><label>رقم الهاتف *</label><input type="tel" id="uRegPhone" /></div>
-          <div class="form-group"><label>الولاية (اختياري)</label><input type="text" id="uRegWilaya" list="wilayaSuggestions" placeholder="اختر أو اكتب ولايتك" /></div>
+          <div class="form-group"><label>الولاية</label><input type="text" id="uRegWilaya" list="wilayaSuggestions" /></div>
           <div class="form-group"><label>كلمة المرور (4+) *</label><input type="password" id="uRegPass" /></div>
           <button class="btn-3d primary" onclick="registerUserByPhone()">إنشاء الحساب</button>
         </div>
@@ -392,42 +348,37 @@
   <!-- My Appointments -->
   <div class="modal" id="myApptsModal">
     <div class="modal-card">
-      <div class="modal-header"><h3>📋 مواعيدي التفاعلية</h3><button class="close-x" onclick="closeModal('myApptsModal')">✕</button></div>
+      <div class="modal-header"><h3>📋 مواعيدي</h3><button class="close-x" onclick="closeModal('myApptsModal')">✕</button></div>
       <div id="myApptsAccountGate" style="display:none;">
-        <div class="info-box">سجّل دخولك برقم الهاتف لعرض مواعيدك على أي جهاز.</div>
+        <div class="info-box">سجّل دخولك برقم الهاتف لعرض وإدارة مواعيدك.</div>
         <button class="btn-3d primary" onclick="closeModal('myApptsModal');openUserAccountModal();">تسجيل الدخول</button>
       </div>
       <div id="myApptsList"></div>
     </div>
   </div>
 
-  <!-- Medicine Modal (with Image Upload + URL) -->
+  <!-- Medicine -->
   <div class="modal" id="medicineModal">
     <div class="modal-card">
       <div class="modal-header"><h3>💊 دوائي — البحث التضامني</h3><button class="close-x" onclick="closeModal('medicineModal')">✕</button></div>
       <div class="pro-3d-card tilt-3d" style="padding:14px;">
-        <b style="font-size:1rem;">هل تبحث عن دواء نادر أو مفقود؟</b>
-        <div style="font-size:0.8rem;opacity:0.92;margin-top:3px;">أرفق صورة العلبة أو الوصفة ليتمكن الصيادلة والمواطنون من التعرف عليه بسهولة.</div>
+        <b>هل تبحث عن دواء نادر أو مفقود؟</b>
+        <div style="font-size:0.8rem;opacity:0.92;margin-top:3px;">أرفق صورة العلبة أو الوصفة لتسهيل التعرف عليها.</div>
       </div>
       <div class="tabs-3d">
         <button class="tab-btn active" id="medTabNew" onclick="switchMedTab('new')">➕ طلب جديد</button>
         <button class="tab-btn" id="medTabList" onclick="switchMedTab('list')">📢 الطلبات المنشورة</button>
       </div>
       <div id="medNewPanel">
-        <div class="form-group"><label>اسم الدواء *</label><input type="text" id="medNameInput" placeholder="مثال: Insulin / Levothyrox..." /></div>
+        <div class="form-group"><label>اسم الدواء *</label><input type="text" id="medNameInput" /></div>
+        <div class="form-group"><label>الولاية *</label><input type="text" id="medWilayaInput" list="wilayaSuggestions" /></div>
+        <div class="form-group"><label>درجة الاستعجال</label><select id="medUrgencyInput"><option value="normal">عادي</option><option value="urgent">مستعجل 🔥</option></select></div>
+        <div class="form-group"><label>رقم الهاتف *</label><input type="tel" id="medPhoneInput" /></div>
+        <div class="form-group"><label>ملاحظة</label><textarea id="medNoteInput" rows="2"></textarea></div>
         <div class="form-group">
-          <label>الولاية *</label>
-          <input type="text" id="medWilayaInput" list="wilayaSuggestions" placeholder="مثال: الجزائر، وهران، قسنطينة..." />
-        </div>
-        <div class="form-group"><label>درجة الاستعجال</label>
-          <select id="medUrgencyInput"><option value="normal">عادي</option><option value="urgent">مستعجل 🔥</option></select>
-        </div>
-        <div class="form-group"><label>رقم الهاتف *</label><input type="tel" id="medPhoneInput" placeholder="0550123456" /></div>
-        <div class="form-group"><label>ملاحظة (التركيز / الكمية)</label><textarea id="medNoteInput" rows="2"></textarea></div>
-        <div class="form-group">
-          <label>📷 صورة الدواء أو الوصفة (من الهاتف)</label>
+          <label>📷 صورة الدواء أو الوصفة</label>
           <input type="file" id="medImageFile" accept="image/*" onchange="handleMedImageFile(this)" />
-          <input type="url" id="medImageUrl" placeholder="أو ضع رابط صورة (اختياري)" style="margin-top:6px;" oninput="previewMedUrl()" />
+          <input type="url" id="medImageUrl" placeholder="أو رابط صورة (اختياري)" style="margin-top:6px;" oninput="previewMedUrl()" />
           <div class="preview-box" id="medPreviewBox"><img id="medPreviewImg" alt="معاينة الدواء" /></div>
         </div>
         <button class="btn-3d primary" onclick="submitMedicineRequest()">إرسال طلب الدواء</button>
@@ -435,15 +386,15 @@
       <div id="medListPanel" style="display:none;">
         <div class="form-group"><input type="text" id="medSearchInput" oninput="renderMeds()" placeholder="ابحث باسم الدواء أو الولاية..." /></div>
         <div class="chip-row" style="margin-bottom:10px;">
-          <button class="preset-chip" onclick="setMedFilter('all', this)">الكل</button>
-          <button class="preset-chip" onclick="setMedFilter('urgent', this)">المستعجلة 🔥</button>
+          <button class="preset-chip active" id="medChipAll" onclick="setMedFilter('all', this)">الكل</button>
+          <button class="preset-chip" id="medChipUrgent" onclick="setMedFilter('urgent', this)">المستعجلة 🔥</button>
         </div>
         <div id="medRequestsList"></div>
       </div>
     </div>
   </div>
 
-  <!-- Booking Modal -->
+  <!-- Booking -->
   <div class="modal" id="bookModal">
     <div class="modal-card">
       <div class="modal-header"><h3>📅 حجز موعد طبي</h3><button class="close-x" onclick="closeModal('bookModal')">✕</button></div>
@@ -453,7 +404,7 @@
       <div class="form-group"><label>رقم الهاتف *</label><input type="tel" id="bPhone" /></div>
       <div class="form-group"><label>التاريخ *</label><input type="date" id="bDate" onchange="updateBookQueuePreview()" /></div>
       <div class="form-group"><label>الساعة *</label><input type="time" id="bTime" value="09:00" /></div>
-      <div class="form-group"><label>السبب</label><input type="text" id="bNote" placeholder="فحص، متابعة، تحاليل..." /></div>
+      <div class="form-group"><label>السبب</label><input type="text" id="bNote" /></div>
       <button class="btn-3d primary" onclick="submitAppointment()">تأكيد الموعد</button>
     </div>
   </div>
@@ -474,16 +425,11 @@
           <button class="btn-3d primary" onclick="proLogin()">دخول</button>
         </div>
         <div id="registerForm" style="display:none;">
-          <div class="form-group"><label>النوع</label>
-            <select id="regType" onchange="applyTypeAutoFill()">
-              <option value="d">طبيب</option><option value="p">صيدلية</option><option value="c">عيادة</option>
-              <option value="l">مخبر</option><option value="g">أسنان</option><option value="r">أشعة</option><option value="h">مستشفى</option>
-            </select>
-          </div>
-          <div class="form-group"><label>الاسم *</label><input type="text" id="regName" placeholder="مثال: د. أمين بن علي" /></div>
+          <div class="form-group"><label>النوع</label><select id="regType" onchange="applyTypeAutoFill()"><option value="d">طبيب</option><option value="p">صيدلية</option><option value="c">عيادة</option><option value="l">مخبر</option><option value="g">أسنان</option><option value="r">أشعة</option><option value="h">مستشفى</option></select></div>
+          <div class="form-group"><label>الاسم *</label><input type="text" id="regName" /></div>
           <div class="form-group">
-            <label>التخصص (إدخال يدوي أو آلي) *</label>
-            <input type="text" id="regSpec" list="specSuggestions" placeholder="اكتب أو اختر تخصصاً..." />
+            <label>التخصص (يدوي أو آلي) *</label>
+            <input type="text" id="regSpec" list="specSuggestions" />
             <div class="chip-row">
               <button type="button" class="preset-chip" onclick="fillField('regSpec','طب عام')">طب عام</button>
               <button type="button" class="preset-chip" onclick="fillField('regSpec','أمراض القلب والشرايين')">القلب</button>
@@ -493,26 +439,24 @@
           </div>
           <div class="form-group">
             <label>الخدمات</label>
-            <input type="text" id="regServices" placeholder="كشف، متابعة، تخطيط قلب..." />
+            <input type="text" id="regServices" />
             <div class="chip-row">
-              <button type="button" class="preset-chip" onclick="fillField('regServices','كشف طبي، متابعة، استشارة عن بعد')">+ خدمات عامة</button>
-              <button type="button" class="preset-chip" onclick="fillField('regServices','تحاليل دم، هرمونات، فحوصات شاملة')">+ مخبر</button>
+              <button type="button" class="preset-chip" onclick="fillField('regServices','كشف طبي، متابعة، استشارة')">+ عامة</button>
+              <button type="button" class="preset-chip" onclick="fillField('regServices','تحاليل دم، هرمونات، فحوصات')">+ مخبر</button>
             </div>
           </div>
           <div class="form-group">
             <label>العنوان والولاية *</label>
-            <input type="text" id="regAddr" list="wilayaSuggestions" placeholder="الحي، البلدية، الولاية" />
-            <div class="chip-row">
-              <button type="button" class="preset-chip" onclick="autoFillGPS()">📍 إدخال موقعي GPS</button>
-            </div>
+            <input type="text" id="regAddr" list="wilayaSuggestions" />
+            <div class="chip-row"><button type="button" class="preset-chip" onclick="autoFillGPS()">📍 GPS</button></div>
           </div>
           <div class="form-group">
             <label>أوقات العمل</label>
             <input type="text" id="regHours" value="08:00 - 17:00" />
             <div class="chip-row">
-              <button type="button" class="preset-chip" onclick="fillField('regHours','08:00 - 17:00')">08:00 - 17:00</button>
-              <button type="button" class="preset-chip" onclick="fillField('regHours','08:30 - 20:00')">08:30 - 20:00</button>
-              <button type="button" class="preset-chip" onclick="fillField('regHours','24/24 مناوبة')">24/24</button>
+              <button type="button" class="preset-chip" onclick="fillField('regHours','08:00 - 17:00')">08:00-17:00</button>
+              <button type="button" class="preset-chip" onclick="fillField('regHours','08:30 - 20:00')">08:30-20:00</button>
+              <button type="button" class="preset-chip" onclick="fillField('regHours','24/24')">24/24</button>
             </div>
           </div>
           <div class="form-group"><label>رقم الهاتف المهني *</label><input type="tel" id="regPhone" /></div>
@@ -526,13 +470,26 @@
           <button class="btn-3d primary" onclick="resetProPasswordBySerial()">تعيين كلمة المرور</button>
         </div>
       </div>
+
       <div id="proDashboardView" style="display:none;">
         <div class="pro-3d-card tilt-3d" id="proHeroBanner"></div>
         <div class="sub-card" style="display:flex;justify-content:space-between;align-items:center;">
-          <span>🔐 الرقم التسلسلي: <b id="proSerialCodeDisplay"></b></span>
+          <span>🔐 التسلسلي: <b id="proSerialCodeDisplay"></b></span>
           <button class="mini-btn blue" onclick="copyText(document.getElementById('proSerialCodeDisplay').textContent)">نسخ</button>
         </div>
-        <div id="apptsList"></div>
+        <div class="tabs-3d">
+          <button class="tab-btn active" id="proTabAppts" onclick="switchProDashTab('appts')">المواعيد</button>
+          <button class="tab-btn" id="proTabEdit" onclick="switchProDashTab('edit')">تعديل البطاقة</button>
+        </div>
+        <div id="proApptsPanel"><div id="apptsList"></div></div>
+        <div id="proEditPanel" style="display:none;">
+          <div class="form-group"><label>الاسم</label><input type="text" id="editProName" /></div>
+          <div class="form-group"><label>التخصص</label><input type="text" id="editProSpec" list="specSuggestions" /></div>
+          <div class="form-group"><label>الخدمات</label><input type="text" id="editProSrv" /></div>
+          <div class="form-group"><label>العنوان</label><input type="text" id="editProAddr" list="wilayaSuggestions" /></div>
+          <div class="form-group"><label>أوقات العمل</label><input type="text" id="editProHours" /></div>
+          <button class="btn-3d primary" onclick="saveProProfileEdit()">حفظ التعديلات</button>
+        </div>
         <button class="btn-3d ghost" onclick="proLogout()">🚪 تسجيل الخروج</button>
       </div>
     </div>
@@ -542,12 +499,12 @@
   <div class="modal" id="supportModal">
     <div class="modal-card">
       <div class="modal-header"><h3>💬 الدعم والإعلان</h3><button class="close-x" onclick="closeModal('supportModal')">✕</button></div>
-      <p style="margin-bottom:10px;">للاشتراك في باقات المهنيين أو نشر إعلان في الواجهة الرئيسية:</p>
+      <p style="margin-bottom:10px;">للاشتراك في الباقات أو نشر إعلان رئيسي:</p>
       <a id="supWaLink" href="https://wa.me/213550000000" target="_blank" rel="noopener noreferrer" class="btn-3d primary" style="display:block;text-align:center;text-decoration:none;">راسل الإدارة عبر واتساب</a>
     </div>
   </div>
 
-  <!-- Secret Admin Panel -->
+  <!-- Admin -->
   <div class="modal" id="secretAdminModal">
     <div class="modal-card">
       <div class="modal-header"><h3>👑 لوحة الإدارة المتطورة</h3><button class="close-x" onclick="closeAdminPanel()">✕</button></div>
@@ -558,51 +515,39 @@
       </div>
       <div id="adminDashboardView" style="display:none;">
         <div class="stats-grid">
-          <div class="stat-tile"><b id="admStatPros">0</b><small>حسابات مهنيين</small></div>
+          <div class="stat-tile"><b id="admStatPros">0</b><small>مهنيون</small></div>
           <div class="stat-tile"><b id="admStatMeds">0</b><small>طلبات دواء</small></div>
           <div class="stat-tile"><b id="admStatAds">0</b><small>إعلانات</small></div>
         </div>
-
         <div class="tabs-3d">
-          <button class="tab-btn active" id="admTabPros" onclick="switchAdminTab('pros')">حسابات المهنيين</button>
-          <button class="tab-btn" id="admTabMeds" onclick="switchAdminTab('meds')">طلبات الدواء</button>
+          <button class="tab-btn active" id="admTabPros" onclick="switchAdminTab('pros')">المهنيون</button>
+          <button class="tab-btn" id="admTabMeds" onclick="switchAdminTab('meds')">الدواء</button>
           <button class="tab-btn" id="admTabAds" onclick="switchAdminTab('ads')">الإعلانات</button>
           <button class="tab-btn" id="admTabCfg" onclick="switchAdminTab('cfg')">الإعدادات</button>
         </div>
-
         <div id="admPanelPros">
-          <div class="info-box">تظهر هنا جميع <b>الحسابات المهنية المسجلة</b> (المعلّقة والمفعّلة) مع إمكانية قبولها وتفعيل الباقات أو حذفها.</div>
           <div class="form-group"><input type="text" id="admProSearch" oninput="renderAdminPros()" placeholder="ابحث بالاسم أو الهاتف أو التخصص..." /></div>
           <div id="adminAccountsList"></div>
         </div>
-
         <div id="admPanelMeds" style="display:none;"><div id="adminMedsList"></div></div>
-
         <div id="admPanelAds" style="display:none;">
           <div class="sub-card">
-            <b style="display:block;margin-bottom:8px;">➕ إضافة / تعديل إعلان (صورة أو فيديو قصير)</b>
+            <b style="display:block;margin-bottom:8px;">➕ إضافة / تعديل إعلان</b>
             <input type="hidden" id="admAdEditId" />
-            <div class="form-group"><label>عنوان الإعلان *</label><input type="text" id="admAdTitle" /></div>
-            <div class="form-group"><label>وصف مختصر</label><input type="text" id="admAdDesc" /></div>
-            <div class="form-group">
-              <label>📷 اختر صورة أو فيديو قصير من جهازك</label>
-              <input type="file" id="admAdFile" accept="image/*,video/mp4,video/webm,video/ogg" onchange="handleAdMediaFile(this)" />
-            </div>
-            <div class="form-group"><label>أو رابط صورة / فيديو مباشر</label><input type="url" id="admAdMedia" placeholder="https://..." oninput="previewAdUrl()" /></div>
-            <div class="preview-box" id="adPreviewBox">
-              <img id="adPreviewImg" style="display:none;" alt="معاينة الإعلان" />
-              <video id="adPreviewVid" controls muted playsinline style="display:none;"></video>
-            </div>
-            <div class="form-group" style="margin-top:8px;"><label>رابط عند النقر (اختياري)</label><input type="url" id="admAdClick" placeholder="https://wa.me/..." /></div>
+            <div class="form-group"><label>العنوان *</label><input type="text" id="admAdTitle" /></div>
+            <div class="form-group"><label>الوصف</label><input type="text" id="admAdDesc" /></div>
+            <div class="form-group"><label>رفع صورة أو فيديو قصير</label><input type="file" id="admAdFile" accept="image/*,video/mp4,video/webm,video/ogg" onchange="handleAdMediaFile(this)" /></div>
+            <div class="form-group"><label>أو رابط مباشر</label><input type="url" id="admAdMedia" oninput="previewAdUrl()" /></div>
+            <div class="preview-box" id="adPreviewBox"><img id="adPreviewImg" style="display:none;" alt="" /><video id="adPreviewVid" controls muted playsinline style="display:none;"></video></div>
+            <div class="form-group" style="margin-top:8px;"><label>رابط النقر</label><input type="url" id="admAdClick" /></div>
             <button class="btn-3d primary" onclick="saveAdminAd()">حفظ الإعلان</button>
-            <button class="btn-3d ghost" onclick="resetAdminAdForm()">إفراغ الحقول</button>
+            <button class="btn-3d ghost" onclick="resetAdminAdForm()">إفراغ</button>
           </div>
           <div id="adminAdsList"></div>
         </div>
-
         <div id="admPanelCfg" style="display:none;">
-          <div class="form-group"><label>رقم واتساب الإدارة</label><input type="tel" id="newAdminWa" /></div>
-          <div class="form-group"><label>نص الشريط الذهبي المتحرك</label><textarea id="newAdText" rows="2"></textarea></div>
+          <div class="form-group"><label>واتساب الإدارة</label><input type="tel" id="newAdminWa" /></div>
+          <div class="form-group"><label>الشريط الذهبي</label><textarea id="newAdText" rows="2"></textarea></div>
           <button class="btn-3d primary" onclick="saveAdminSettings()">حفظ الإعدادات</button>
         </div>
       </div>
@@ -630,42 +575,35 @@
 
     async function checkAdminRoleForUser(db, user) {
       if (!user) return false;
-      try {
-        const tokenRes = await getIdTokenResult(user, true);
-        if (tokenRes?.claims?.admin === true) return true;
-      } catch (_) {}
-      try {
-        const snap = await getDoc(doc(db, "admins", user.uid));
-        return snap.exists() && snap.data()?.active === true;
-      } catch (_) { return false; }
+      try { const t = await getIdTokenResult(user, true); if (t?.claims?.admin === true) return true; } catch (_) {}
+      try { const s = await getDoc(doc(db, "admins", user.uid)); return s.exists() && s.data()?.active === true; } catch (_) { return false; }
     }
 
     async function initFb() {
       try {
         const app = initializeApp(firebaseConfig);
-        const db = getFirestore(app);
-        const auth = getAuth(app);
-        window.fb = { db, auth, collection, getDocs, doc, getDoc, setDoc, deleteDoc, signInWithEmailAndPassword, checkAdminRoleForUser };
+        window.fb = { db: getFirestore(app), auth: getAuth(app), collection, getDocs, doc, getDoc, setDoc, deleteDoc, signInWithEmailAndPassword, checkAdminRoleForUser };
         window.fbReady = true;
         await window.syncAllCloudNow(false);
-      } catch (err) {
-        console.warn("Firebase init error:", err);
-        window.setSyncStatus("محلي", true);
-      }
+      } catch (_) { window.setSyncStatus("محلي", true); }
     }
     initFb();
   </script>
 
   <script>
-    const safeRead = (k, fallback) => { try { return JSON.parse(localStorage.getItem(k) || JSON.stringify(fallback)); } catch (_) { return fallback; } };
+    const i18n = {
+      ar: { title:'صحتي | SEHATI', sub:'دليلك الصحي وحجز المواعيد في الجزائر', pro:'بوابة المهنيين', appts:'مواعيدي', acc:'حسابي', emerg:'🚨 أرقام الطوارئ (اتصال مباشر)', search:'ابحث عن طبيب، صيدلية، عيادة...' },
+      fr: { title:'Sehati | SEHATI.dz', sub:'Annuaire santé & rendez-vous en Algérie', pro:'Espace Pro', appts:'Mes RDV', acc:'Compte', emerg:'🚨 Urgences (appel direct)', search:'Rechercher médecin, pharmacie, clinique...' },
+      en: { title:'Sehati | SEHATI.dz', sub:'Health directory & booking in Algeria', pro:'Pro Portal', appts:'My Bookings', acc:'Account', emerg:'🚨 Emergency (direct call)', search:'Search doctor, pharmacy, clinic...' }
+    };
+
+    const safeRead = (k, f) => { try { return JSON.parse(localStorage.getItem(k) || JSON.stringify(f)); } catch (_) { return f; } };
     const safeWrite = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) {} };
 
-    window.adminConfig = safeRead('sehati_admin_cfg', {
-      wa: "213550000000",
-      adText: "ضاعف عدد مرضاك وزبائنك! أعلن عن عيادتك أو صيدليتك في تطبيق صحتي."
-    });
+    window.adminConfig = safeRead('sehati_admin_cfg', { wa:'213550000000', adText:'ضاعف عدد مرضاك وزبائنك! أعلن عن عيادتك أو صيدليتك في تطبيق صحتي.' });
 
-    let lang = 'ar', currentCat = 'all', medFilter = 'all', selectedPlaceForBooking = null, currentProProfile = null, logoTaps = 0;
+    let lang = 'ar', currentCat = 'all', medFilter = 'all', adIndex = 0, adTimer = null;
+    let selectedPlaceForBooking = null, currentProProfile = null, logoTaps = 0;
     let pendingMedImage = '', pendingAdMedia = '', pendingAdIsVideo = false;
 
     let favs = safeRead('sehati_favs', []);
@@ -684,7 +622,7 @@
     function rebuildPlacesData() {
       const map = new Map();
       defaultPlacesList.forEach(p => map.set(p.id, p));
-      localPlaces.forEach(p => map.set(p.id, { ...p, isProAccount: true, source: 'pro_register' }));
+      localPlaces.forEach(p => map.set(p.id, { ...p, isProAccount:true, source:'pro_register' }));
       window.placesData = Array.from(map.values());
     }
     rebuildPlacesData();
@@ -694,7 +632,6 @@
     const makeSerial = (prefix) => prefix + Math.random().toString(36).toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
     const getToday = () => new Date().toISOString().slice(0, 10);
     const isRealProAccount = (p) => !!(p && (p.isProAccount === true || p.source === 'pro_register' || String(p.id || '').startsWith('pro_')));
-
     const typeLabels = { d:'طبيب', p:'صيدلية', c:'عيادة', l:'مخبر', g:'أسنان', r:'أشعة', h:'مستشفى' };
     const tierLabels = { none:'عادي', base:'BASE', pro:'PRO', max:'MAX' };
 
@@ -702,75 +639,63 @@
       const el = document.getElementById('toastMsg');
       el.textContent = msg; el.style.display = 'block';
       clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => { el.style.display = 'none'; }, 3500);
+      window._toastTimer = setTimeout(() => { el.style.display = 'none'; }, 3400);
     }
-
     function setSyncStatus(label, isErr = false) {
-      const pill = document.getElementById('cloudSyncPill');
-      if (!pill) return;
-      pill.textContent = (isErr ? '⚠️ ' : '☁️ ') + label;
-      pill.classList.toggle('err', isErr);
+      const p = document.getElementById('cloudSyncPill'); if (!p) return;
+      p.textContent = (isErr ? '⚠️ ' : '☁️ ') + label; p.classList.toggle('err', isErr);
     }
-
     function openModal(id) { document.getElementById(id).classList.add('open'); bindTilt3D(); }
     function closeModal(id) { document.getElementById(id).classList.remove('open'); }
     function copyText(t) { navigator.clipboard?.writeText(t || '').catch(() => {}); showToast('تم النسخ'); }
     function toggleTheme() { document.body.classList.toggle('dark'); }
-    function fillField(id, val) { const el = document.getElementById(id); if (el) el.value = val; }
+    function fillField(id, v) { const el = document.getElementById(id); if (el) el.value = v; }
+
+    function setLang(l) {
+      lang = l; const t = i18n[l] || i18n.ar;
+      document.documentElement.lang = l; document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
+      ['ar','fr','en'].forEach(x => document.getElementById('btn' + x[0].toUpperCase() + x.slice(1))?.classList.toggle('on', x === l));
+      document.getElementById('tBrandTitle').textContent = t.title;
+      document.getElementById('tBrandSub').textContent = t.sub;
+      document.getElementById('tProPortal').textContent = t.pro;
+      document.getElementById('tMyAppts').textContent = t.appts;
+      document.getElementById('tAccount').textContent = t.acc;
+      document.getElementById('tEmergTitle').textContent = t.emerg;
+      document.getElementById('searchInput').placeholder = t.search;
+    }
 
     function applyTypeAutoFill() {
       const tp = document.getElementById('regType').value;
-      const presets = {
-        p: { sp: 'صيدلية', srv: 'بيع الأدوية، استشارة صيدلانية، قياس الضغط', hr: '08:00 - 22:00' },
-        l: { sp: 'مخبر تحاليل طبية', srv: 'تحاليل الدم، الهرمونات، فحوصات شاملة', hr: '07:30 - 16:30' },
-        g: { sp: 'جراحة الأسنان', srv: 'علاج، تبييض، زراعة وتقويم الأسنان', hr: '09:00 - 18:00' },
-        r: { sp: 'تصوير بالأشعة و IRM', srv: 'راديو، إيكوغرافيا، سكانير، IRM', hr: '08:00 - 19:00' }
+      const map = {
+        p:{ sp:'صيدلية', srv:'بيع الأدوية، استشارة، قياس الضغط', hr:'08:00 - 22:00' },
+        l:{ sp:'مخبر تحاليل طبية', srv:'تحاليل دم، هرمونات، فحوصات', hr:'07:30 - 16:30' },
+        g:{ sp:'جراحة الأسنان', srv:'علاج، تبييض، زراعة وتقويم', hr:'09:00 - 18:00' },
+        r:{ sp:'تصوير بالأشعة و IRM', srv:'راديو، إيكوغرافيا، سكانير', hr:'08:00 - 19:00' }
       };
-      if (presets[tp]) {
-        fillField('regSpec', presets[tp].sp);
-        fillField('regServices', presets[tp].srv);
-        fillField('regHours', presets[tp].hr);
-      }
+      if (map[tp]) { fillField('regSpec', map[tp].sp); fillField('regServices', map[tp].srv); fillField('regHours', map[tp].hr); }
     }
 
     function autoFillGPS() {
-      if (!navigator.geolocation) return showToast('الموقع الجغرافي غير مدعوم');
-      navigator.geolocation.getCurrentPosition(
-        (pos) => {
-          const cur = document.getElementById('regAddr').value.trim();
-          const coords = `(${pos.coords.latitude.toFixed(4)}, ${pos.coords.longitude.toFixed(4)})`;
-          document.getElementById('regAddr').value = cur ? `${cur} ${coords}` : coords;
-          showToast('تم إدخال الإحداثيات تلقائياً');
-        },
-        () => showToast('تعذّر تحديد الموقع')
-      );
+      if (!navigator.geolocation) return showToast('الموقع غير مدعوم');
+      navigator.geolocation.getCurrentPosition(pos => {
+        const cur = document.getElementById('regAddr').value.trim();
+        const coords = `(${pos.coords.latitude.toFixed(4)}, ${pos.coords.longitude.toFixed(4)})`;
+        document.getElementById('regAddr').value = cur ? `${cur} ${coords}` : coords;
+        showToast('تم إدخال الموقع');
+      }, () => showToast('تعذّر تحديد الموقع'));
     }
 
-    function setLang(l) {
-      lang = l; document.documentElement.lang = l; document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
-      ['ar','fr','en'].forEach(x => document.getElementById('btn' + x[0].toUpperCase() + x.slice(1))?.classList.toggle('on', x === l));
-      render();
-    }
-
-    function setCat(c, btn) {
-      currentCat = c;
-      document.querySelectorAll('.cat-pill').forEach(b => b.classList.remove('active'));
-      btn?.classList.add('active'); render();
-    }
-
-    function toggleFav(id) {
-      favs = favs.includes(id) ? favs.filter(x => x !== id) : [...favs, id];
-      safeWrite('sehati_favs', favs); render();
-    }
+    function setCat(c, btn) { currentCat = c; document.querySelectorAll('.cat-pill').forEach(b => b.classList.remove('active')); btn?.classList.add('active'); render(); }
+    function toggleFav(id) { favs = favs.includes(id) ? favs.filter(x => x !== id) : [...favs, id]; safeWrite('sehati_favs', favs); render(); }
 
     function bindTilt3D() {
       document.querySelectorAll('.tilt-3d').forEach(el => {
         if (el.dataset.tiltBound) return;
         el.dataset.tiltBound = '1';
-        el.addEventListener('pointermove', (e) => {
+        el.addEventListener('pointermove', e => {
           const r = el.getBoundingClientRect();
-          const rx = ((e.clientY - r.top) / r.height - 0.5) * -9;
-          const ry = ((e.clientX - r.left) / r.width - 0.5) * 9;
+          const rx = ((e.clientY - r.top) / r.height - 0.5) * -8;
+          const ry = ((e.clientX - r.left) / r.width - 0.5) * 8;
           el.style.transform = `perspective(850px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-2px)`;
         });
         el.addEventListener('pointerleave', () => { el.style.transform = ''; });
@@ -788,12 +713,8 @@
 
     function mergeById(localArr, remoteArr, isPro = false) {
       const map = new Map();
-      (localArr || []).forEach(x => { if (x && x.id) map.set(x.id, x); });
-      (remoteArr || []).forEach(r => {
-        if (!r || !r.id) return;
-        const prev = map.get(r.id) || {};
-        map.set(r.id, { ...prev, ...r, ...(isPro ? { isProAccount: true, source: 'pro_register' } : {}) });
-      });
+      (localArr || []).forEach(x => { if (x?.id) map.set(x.id, x); });
+      (remoteArr || []).forEach(r => { if (r?.id) map.set(r.id, { ...(map.get(r.id) || {}), ...r, ...(isPro ? { isProAccount:true, source:'pro_register' } : {}) }); });
       return Array.from(map.values());
     }
 
@@ -801,77 +722,51 @@
       if (!window.fbReady || !window.fb.db) { setSyncStatus('محلي', true); return; }
       setSyncStatus('مزامنة...');
       let failed = false;
-      const pullCol = async (colName) => {
-        try { const snap = await window.fb.getDocs(window.fb.collection(window.fb.db, colName)); const rows = []; snap.forEach(d => rows.push({ id: d.id, ...d.data() })); return rows; }
-        catch (_) { failed = true; return null; }
-      };
+      const pull = async (col) => { try { const s = await window.fb.getDocs(window.fb.collection(window.fb.db, col)); const rows = []; s.forEach(d => rows.push({ id:d.id, ...d.data() })); return rows; } catch (_) { failed = true; return null; } };
 
-      const cfgSnap = await window.fb.getDoc(window.fb.doc(window.fb.db, 'app_config', 'admin')).catch(() => null);
-      if (cfgSnap?.exists()) { window.adminConfig = { ...window.adminConfig, ...cfgSnap.data() }; safeWrite('sehati_admin_cfg', window.adminConfig); applyConfigUI(); }
+      const cfg = await window.fb.getDoc(window.fb.doc(window.fb.db, 'app_config', 'admin')).catch(() => null);
+      if (cfg?.exists()) { window.adminConfig = { ...window.adminConfig, ...cfg.data() }; safeWrite('sehati_admin_cfg', window.adminConfig); applyConfigUI(); }
 
-      const remotePlaces = await pullCol('health_places');
-      if (remotePlaces) {
-        localPlaces = mergeById(localPlaces, remotePlaces, true);
-        safeWrite('sehati_pro_places', localPlaces);
-        rebuildPlacesData();
-      }
-
-      const remoteUsers = await pullCol('users');
-      if (remoteUsers) {
-        const map = { ...userProfilesMap };
-        remoteUsers.forEach(u => { map[u.id] = { ...(map[u.id] || {}), ...u }; });
-        userProfilesMap = map; safeWrite('sehati_user_profiles', userProfilesMap);
-        if (currentUserSession?.id && map[currentUserSession.id]) { currentUserSession = map[currentUserSession.id]; safeWrite('sehati_current_user', currentUserSession); }
-      }
-
-      const remoteAppts = await pullCol('appointments');
-      if (remoteAppts) { localAppointments = mergeById(localAppointments, remoteAppts); safeWrite('sehati_appointments', localAppointments); }
-
-      const remoteMeds = await pullCol('medicine_requests');
-      if (remoteMeds) { medicineRequests = mergeById(medicineRequests, remoteMeds); safeWrite('sehati_med_requests', medicineRequests); }
-
-      const remoteAds = await pullCol('ads');
-      if (remoteAds) {
-        adsList = mergeById(adsList, remoteAds).sort((a, b) => (a.order || 0) - (b.order || 0));
-        safeWrite('sehati_storage_ads_v1', adsList);
-        if (adsList.length) renderAdShowcase(adsList[0]);
-      }
+      const rp = await pull('health_places'); if (rp) { localPlaces = mergeById(localPlaces, rp, true); safeWrite('sehati_pro_places', localPlaces); rebuildPlacesData(); }
+      const ru = await pull('users'); if (ru) { const m = { ...userProfilesMap }; ru.forEach(u => m[u.id] = { ...(m[u.id] || {}), ...u }); userProfilesMap = m; safeWrite('sehati_user_profiles', m); if (currentUserSession?.id && m[currentUserSession.id]) { currentUserSession = m[currentUserSession.id]; safeWrite('sehati_current_user', currentUserSession); } }
+      const ra = await pull('appointments'); if (ra) { localAppointments = mergeById(localAppointments, ra); safeWrite('sehati_appointments', localAppointments); }
+      const rm = await pull('medicine_requests'); if (rm) { medicineRequests = mergeById(medicineRequests, rm); safeWrite('sehati_med_requests', medicineRequests); }
+      const rad = await pull('ads'); if (rad) { adsList = mergeById(adsList, rad).sort((a,b) => (a.order||0)-(b.order||0)); safeWrite('sehati_storage_ads_v1', adsList); renderAdCarousel(); }
 
       setSyncStatus(failed ? 'جزئي' : 'متصل', failed);
       updateBadges(); render();
       if (document.getElementById('adminDashboardView').style.display === 'block') renderAdminAll();
-      if (showMsg) showToast(failed ? 'تعذّر تحديث بعض البيانات من السحابة' : 'تمت المزامنة بنجاح');
+      if (showMsg) showToast(failed ? 'تعذّر تحديث بعض البيانات' : 'تمت المزامنة');
     }
 
     function updateBadges() {
-      const proAppts = currentProProfile ? localAppointments.filter(a => a.placeId === currentProProfile.id && a.status === 'pending').length : 0;
-      const bPro = document.getElementById('proBookingsBadge');
-      bPro.textContent = proAppts; bPro.style.display = proAppts ? 'inline-flex' : 'none';
-
-      const myAppts = currentUserSession ? localAppointments.filter(a => a.userId === currentUserSession.id || matchPhone(a.patientPhone, currentUserSession.phone)).length : 0;
-      const bMy = document.getElementById('myApptsBadge');
-      bMy.textContent = myAppts; bMy.style.display = myAppts ? 'inline-flex' : 'none';
+      const proPending = currentProProfile ? localAppointments.filter(a => a.placeId === currentProProfile.id && a.status === 'pending').length : 0;
+      const bPro = document.getElementById('proBookingsBadge'); bPro.textContent = proPending; bPro.style.display = proPending ? 'inline-flex' : 'none';
+      const myCount = currentUserSession ? localAppointments.filter(a => a.userId === currentUserSession.id || matchPhone(a.patientPhone, currentUserSession.phone)).length : 0;
+      const bMy = document.getElementById('myApptsBadge'); bMy.textContent = myCount; bMy.style.display = myCount ? 'inline-flex' : 'none';
     }
 
     function render() {
       const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+      const w = (document.getElementById('wilayaFilter').value || '').trim().toLowerCase();
       const list = window.placesData.filter(p => {
         if (isRealProAccount(p) && !p.approved) return false;
         if (currentCat === 'fav' && !favs.includes(p.id)) return false;
         if (currentCat !== 'all' && currentCat !== 'fav' && p.tp !== currentCat) return false;
+        if (w && !(p.ad_ar || '').toLowerCase().includes(w)) return false;
         if (!q) return true;
         return [p.nm_ar, p.sp_ar, p.ad_ar, p.ph].filter(Boolean).join(' ').toLowerCase().includes(q);
       });
 
-      document.getElementById('totalCounter').textContent = list.length + ' نتيجة';
+      document.getElementById('totalCounter').textContent = list.length;
       const box = document.getElementById('listContainer');
       if (!list.length) { box.innerHTML = '<div class="sub-card" style="text-align:center;color:var(--muted);">لا توجد نتائج مطابقة.</div>'; return; }
 
       box.innerHTML = list.map(p => {
         const isFav = favs.includes(p.id);
         const tier = p.tier && p.tier !== 'none' ? `<span class="tier-badge tier-${p.tier}">${tierLabels[p.tier] || p.tier}</span>` : '';
-        const badge = p.verified ? '<span style="color:#1877f2;font-size:0.95rem;">✔</span>' : '';
-        const mapUrl = (p.lat && p.lng) ? `https://www.google.com/maps?q=${p.lat},${p.lng}` : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((p.nm_ar || '') + ' ' + (p.ad_ar || ''))}`;
+        const badge = p.verified ? '<span style="color:#1877f2;">✔</span>' : '';
+        const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((p.nm_ar || '') + ' ' + (p.ad_ar || ''))}`;
         return `
           <article class="place-card tilt-3d ${p.feat || p.tier === 'max' ? 'featured' : ''}">
             <div class="place-title">${p.nm_ar || ''} ${badge} ${tier}</div>
@@ -889,124 +784,72 @@
       bindTilt3D();
     }
 
-    function compressImageFile(file, maxW = 900, quality = 0.78) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => {
-          const img = new Image();
-          img.onload = () => {
-            const scale = Math.min(1, maxW / img.width);
-            const canvas = document.createElement('canvas');
-            canvas.width = Math.round(img.width * scale);
-            canvas.height = Math.round(img.height * scale);
-            const ctx = canvas.getContext('2d');
-            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-            resolve(canvas.toDataURL('image/jpeg', quality));
-          };
-          img.onerror = reject;
-          img.src = reader.result;
-        };
-        reader.onerror = reject;
-        reader.readAsDataURL(file);
-      });
-    }
-
-    function readFileAsDataUrl(file) {
+    function compressImageFile(file, maxW = 850, quality = 0.76) {
       return new Promise((resolve, reject) => {
         const r = new FileReader();
-        r.onload = () => resolve(r.result);
-        r.onerror = reject;
-        r.readAsDataURL(file);
+        r.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const s = Math.min(1, maxW / img.width);
+            const c = document.createElement('canvas'); c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+            c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+            resolve(c.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = reject; img.src = r.result;
+        };
+        r.onerror = reject; r.readAsDataURL(file);
       });
     }
+    function readFileAsDataUrl(file) { return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(file); }); }
 
     async function handleMedImageFile(input) {
-      const f = input.files?.[0];
-      if (!f) return;
-      try {
-        pendingMedImage = await compressImageFile(f, 800, 0.75);
-        const box = document.getElementById('medPreviewBox');
-        const img = document.getElementById('medPreviewImg');
-        img.src = pendingMedImage; box.style.display = 'block';
-        showToast('تم إرفاق صورة الدواء');
-      } catch (_) { showToast('تعذّر قراءة الصورة'); }
+      const f = input.files?.[0]; if (!f) return;
+      try { pendingMedImage = await compressImageFile(f); document.getElementById('medPreviewImg').src = pendingMedImage; document.getElementById('medPreviewBox').style.display = 'block'; showToast('تم إرفاق الصورة'); }
+      catch (_) { showToast('تعذّر قراءة الصورة'); }
     }
-
     function previewMedUrl() {
       const u = document.getElementById('medImageUrl').value.trim();
-      const box = document.getElementById('medPreviewBox');
-      const img = document.getElementById('medPreviewImg');
-      if (u) { pendingMedImage = u; img.src = u; box.style.display = 'block'; }
-      else if (!document.getElementById('medImageFile').files?.length) { pendingMedImage = ''; box.style.display = 'none'; }
+      if (u) { pendingMedImage = u; document.getElementById('medPreviewImg').src = u; document.getElementById('medPreviewBox').style.display = 'block'; }
     }
-
     async function handleAdMediaFile(input) {
-      const f = input.files?.[0];
-      if (!f) return;
+      const f = input.files?.[0]; if (!f) return;
       const isVid = f.type.startsWith('video/');
-      if (isVid && f.size > 12 * 1024 * 1024) {
-        return showToast('اختر فيديو قصيراً أقل من 12MB أو ضع رابطاً مباشراً');
-      }
-      try {
-        pendingAdIsVideo = isVid;
-        pendingAdMedia = isVid ? await readFileAsDataUrl(f) : await compressImageFile(f, 1080, 0.8);
-        renderAdFormPreview(pendingAdMedia, isVid);
-        showToast(isVid ? 'تم إرفاق الفيديو القصير' : 'تم إرفاق صورة الإعلان');
-      } catch (_) { showToast('تعذّر تحميل الملف'); }
+      if (isVid && f.size > 10 * 1024 * 1024) return showToast('اختر فيديو قصيراً أقل من 10MB أو ضع رابطاً مباشراً');
+      try { pendingAdIsVideo = isVid; pendingAdMedia = isVid ? await readFileAsDataUrl(f) : await compressImageFile(f, 1024, 0.8); renderAdFormPreview(pendingAdMedia, isVid); showToast('تم إرفاق الملف'); }
+      catch (_) { showToast('تعذّر تحميل الملف'); }
     }
-
     function previewAdUrl() {
-      const u = document.getElementById('admAdMedia').value.trim();
-      if (!u) return;
-      const isVid = /\.(mp4|webm|ogg)(\?|$)/i.test(u);
-      pendingAdMedia = u; pendingAdIsVideo = isVid;
-      renderAdFormPreview(u, isVid);
+      const u = document.getElementById('admAdMedia').value.trim(); if (!u) return;
+      const isVid = /\.(mp4|webm|ogg)(\?|$)/i.test(u); pendingAdMedia = u; pendingAdIsVideo = isVid; renderAdFormPreview(u, isVid);
     }
-
     function renderAdFormPreview(src, isVid) {
-      const box = document.getElementById('adPreviewBox');
-      const img = document.getElementById('adPreviewImg');
-      const vid = document.getElementById('adPreviewVid');
+      const box = document.getElementById('adPreviewBox'), img = document.getElementById('adPreviewImg'), vid = document.getElementById('adPreviewVid');
       if (!src) { box.style.display = 'none'; return; }
-      box.style.display = 'block';
-      if (isVid) {
-        vid.src = src; vid.style.display = 'block'; img.style.display = 'none';
-      } else {
-        img.src = src; img.style.display = 'block'; vid.style.display = 'none';
-      }
+      box.style.display = 'block'; vid.style.display = isVid ? 'block' : 'none'; img.style.display = isVid ? 'none' : 'block';
+      if (isVid) vid.src = src; else img.src = src;
     }
 
     function openUserAccountModal() {
       const auth = document.getElementById('userAuthBox'), prof = document.getElementById('userProfileBox');
       if (currentUserSession?.phone) {
         auth.style.display = 'none'; prof.style.display = 'block';
-        document.getElementById('uHeroBanner').innerHTML = `<b>${currentUserSession.fullName || ''}</b><div>📞 ${currentUserSession.phone}</div>${currentUserSession.wilaya ? `<div style="font-size:.82rem;opacity:.9;">📍 ${currentUserSession.wilaya}</div>` : ''}`;
+        document.getElementById('uHeroBanner').innerHTML = `<b>${currentUserSession.fullName || ''}</b><div>📞 ${currentUserSession.phone}</div>${currentUserSession.wilaya ? `<div>📍 ${currentUserSession.wilaya}</div>` : ''}`;
         document.getElementById('uSerialCodeDisplay').textContent = currentUserSession.serialCode || '';
         const mine = localAppointments.filter(a => a.userId === currentUserSession.id || matchPhone(a.patientPhone, currentUserSession.phone));
-        document.getElementById('uArchiveApptsList').innerHTML = mine.map(a => `<div class="sub-card tilt-3d"><b>${a.placeName}</b> — ${a.date} <span class="status-badge st-${a.status === 'confirmed' ? 'active' : 'pending'}">${a.status}</span></div>`).join('') || '<p style="font-size:.85rem;color:var(--muted);">لا توجد مواعيد مسجلة.</p>';
+        document.getElementById('uArchiveApptsList').innerHTML = mine.map(a => `<div class="sub-card"><b>${a.placeName}</b> — ${a.date} <span class="status-badge st-${a.status === 'confirmed' ? 'active' : 'pending'}">${a.status}</span></div>`).join('') || '<p style="color:var(--muted);font-size:.85rem;">لا توجد مواعيد.</p>';
       } else { auth.style.display = 'block'; prof.style.display = 'none'; }
       openModal('userAccountModal');
     }
-
-    function switchUserAuthTab(t) {
-      ['login','register','forgot'].forEach(k => document.getElementById('u' + k[0].toUpperCase() + k.slice(1) + 'Panel').style.display = k === t ? 'block' : 'none');
-      document.getElementById('uTabLogin').classList.toggle('active', t === 'login');
-      document.getElementById('uTabRegister').classList.toggle('active', t === 'register');
-      document.getElementById('uTabForgot').classList.toggle('active', t === 'forgot');
-    }
-
+    function switchUserAuthTab(t) { ['login','register','forgot'].forEach(k => document.getElementById('u' + k[0].toUpperCase() + k.slice(1) + 'Panel').style.display = k === t ? 'block' : 'none'); document.getElementById('uTabLogin').classList.toggle('active', t === 'login'); document.getElementById('uTabRegister').classList.toggle('active', t === 'register'); document.getElementById('uTabForgot').classList.toggle('active', t === 'forgot'); }
     async function registerUserByPhone() {
-      const fullName = document.getElementById('uRegFullName').value.trim(), phone = document.getElementById('uRegPhone').value.trim(),
-            wilaya = document.getElementById('uRegWilaya').value.trim(), password = document.getElementById('uRegPass').value;
-      if (!fullName || !phone || password.length < 4) return showToast('أكمل الحقول بشكل صحيح');
+      const fullName = document.getElementById('uRegFullName').value.trim(), phone = document.getElementById('uRegPhone').value.trim(), wilaya = document.getElementById('uRegWilaya').value.trim(), password = document.getElementById('uRegPass').value;
+      if (!fullName || !phone || password.length < 4) return showToast('أكمل الحقول');
       if (Object.values(userProfilesMap).some(u => matchPhone(u.phone, phone))) return showToast('الرقم مسجل مسبقاً');
       const user = { id:'usr_' + Date.now(), fullName, phone, wilaya, password, serialCode:makeSerial('SH-'), createdAt:new Date().toISOString() };
-      userProfilesMap[user.id] = user; currentUserSession = user;
-      safeWrite('sehati_user_profiles', userProfilesMap); safeWrite('sehati_current_user', user);
-      if (window.fbReady) await window.fb.setDoc(window.fb.doc(window.fb.db, 'users', user.id), user, { merge:true }).catch(() => showToast('تعذّر الحفظ السحابي'));
+      userProfilesMap[user.id] = user; currentUserSession = user; safeWrite('sehati_user_profiles', userProfilesMap); safeWrite('sehati_current_user', user);
+      if (window.fbReady) await window.fb.setDoc(window.fb.doc(window.fb.db, 'users', user.id), user, { merge:true }).catch(() => {});
       openUserAccountModal(); showToast('تم إنشاء الحساب: ' + user.serialCode);
     }
-
     async function userLoginByPhone() {
       await syncAllCloudNow(false);
       const phone = document.getElementById('uLoginPhone').value.trim(), pass = document.getElementById('uLoginPass').value;
@@ -1014,20 +857,21 @@
       if (!found) return showToast('بيانات الدخول غير صحيحة');
       currentUserSession = found; safeWrite('sehati_current_user', found); updateBadges(); openUserAccountModal();
     }
-
     async function resetUserPasswordBySerial() {
       await syncAllCloudNow(false);
       const phone = document.getElementById('uForgotPhone').value.trim(), serial = document.getElementById('uForgotSerial').value.trim().toUpperCase(), newPass = document.getElementById('uForgotNewPass').value;
       const found = Object.values(userProfilesMap).find(u => matchPhone(u.phone, phone) && (u.serialCode || '').toUpperCase() === serial);
-      if (!found || newPass.length < 4) return showToast('تحقق من الرقم التسلسلي');
-      found.password = newPass; userProfilesMap[found.id] = found; currentUserSession = found;
-      safeWrite('sehati_user_profiles', userProfilesMap); safeWrite('sehati_current_user', found);
+      if (!found || newPass.length < 4) return showToast('تحقق من البيانات');
+      found.password = newPass; userProfilesMap[found.id] = found; currentUserSession = found; safeWrite('sehati_user_profiles', userProfilesMap); safeWrite('sehati_current_user', found);
       if (window.fbReady) await window.fb.setDoc(window.fb.doc(window.fb.db, 'users', found.id), found, { merge:true }).catch(() => {});
-      openUserAccountModal(); showToast('تم تحديث كلمة المرور');
+      openUserAccountModal(); showToast('تم التحديث');
     }
-
     function userLogout() { currentUserSession = null; localStorage.removeItem('sehati_current_user'); updateBadges(); openUserAccountModal(); }
-    function clearLocalSessionOnly() { currentUserSession = null; currentProProfile = null; localStorage.removeItem('sehati_current_user'); updateBadges(); showToast('تم مسح الجلسة المحلية'); }
+    function clearLocalSessionOnly() { currentUserSession = null; currentProProfile = null; localStorage.removeItem('sehati_current_user'); updateBadges(); showToast('تم مسح الجلسة'); }
+    function exportLocalBackup() {
+      const blob = new Blob([JSON.stringify({ localPlaces, localAppointments, medicineRequests, adsList, adminConfig:window.adminConfig }, null, 2)], { type:'application/json' });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'sehati-backup.json'; a.click();
+    }
 
     function openMyAppointments() {
       const gate = document.getElementById('myApptsAccountGate'), box = document.getElementById('myApptsList');
@@ -1036,127 +880,92 @@
         gate.style.display = 'none';
         const mine = localAppointments.filter(a => a.userId === currentUserSession.id || matchPhone(a.patientPhone, currentUserSession.phone));
         box.innerHTML = mine.map(a => `
-          <div class="sub-card tilt-3d">
-            <div style="display:flex;justify-content:space-between;align-items:center;"><b>${a.placeName}</b><span class="status-badge st-${a.status === 'confirmed' ? 'active' : (a.status === 'rejected' ? 'rejected' : 'pending')}">${a.status}</span></div>
-            <div style="font-size:.82rem;color:var(--muted);margin-top:4px;">📅 ${a.date} • ⏰ ${a.exactTime || ''}</div>
-            ${a.note ? `<div style="font-size:.8rem;margin-top:3px;">📝 ${a.note}</div>` : ''}
+          <div class="sub-card">
+            <div style="display:flex;justify-content:space-between;"><b>${a.placeName}</b><span class="status-badge st-${a.status === 'confirmed' ? 'active' : (a.status === 'rejected' ? 'rejected' : 'pending')}">${a.status}</span></div>
+            <div style="font-size:.82rem;color:var(--muted);margin:4px 0;">📅 ${a.date} • ⏰ ${a.exactTime || ''}</div>
+            ${a.status === 'pending' ? `<button class="mini-btn del" onclick="cancelMyAppt('${a.id}')">إلغاء الموعد</button>` : ''}
           </div>`).join('') || '<p style="text-align:center;color:var(--muted);">لا توجد مواعيد.</p>';
       }
       openModal('myApptsModal');
     }
+    async function cancelMyAppt(id) {
+      const a = localAppointments.find(x => x.id === id); if (!a) return;
+      a.status = 'rejected'; safeWrite('sehati_appointments', localAppointments);
+      if (window.fbReady) await window.fb.setDoc(window.fb.doc(window.fb.db, 'appointments', id), a, { merge:true }).catch(() => {});
+      updateBadges(); openMyAppointments(); showToast('تم إلغاء الموعد');
+    }
 
     function openBooking(id) {
-      if (!currentUserSession?.phone) { showToast('سجّل دخولك أولاً لحجز موعد'); openUserAccountModal(); return; }
-      const item = window.placesData.find(x => x.id === id);
-      if (!item) return;
+      if (!currentUserSession?.phone) { showToast('سجّل دخولك أولاً'); openUserAccountModal(); return; }
+      const item = window.placesData.find(x => x.id === id); if (!item) return;
       selectedPlaceForBooking = item;
-      const todayStr = getToday(), bDate = document.getElementById('bDate');
-      bDate.min = todayStr; bDate.value = todayStr;
+      const d = document.getElementById('bDate'); d.min = getToday(); d.value = getToday();
       document.getElementById('bFullName').value = currentUserSession.fullName || '';
       document.getElementById('bPhone').value = currentUserSession.phone || '';
       document.getElementById('bookTargetName').textContent = item.nm_ar || '';
       updateBookQueuePreview(); openModal('bookModal');
     }
-
     function updateBookQueuePreview() {
       if (!selectedPlaceForBooking) return;
       const d = document.getElementById('bDate').value || getToday();
-      const count = localAppointments.filter(a => a.placeId === selectedPlaceForBooking.id && a.date === d && a.status !== 'rejected').length;
-      document.getElementById('bookQueuePreview').textContent = `الترتيب المتوقع في ${d}: #${count + 1}`;
+      const c = localAppointments.filter(a => a.placeId === selectedPlaceForBooking.id && a.date === d && a.status !== 'rejected').length;
+      document.getElementById('bookQueuePreview').textContent = `الترتيب المتوقع في ${d}: #${c + 1}`;
     }
-
     async function submitAppointment() {
       if (!selectedPlaceForBooking || !currentUserSession) return;
-      const appt = {
-        id:'appt_' + Date.now(), placeId:selectedPlaceForBooking.id, placeName:selectedPlaceForBooking.nm_ar || '',
-        patientName:document.getElementById('bFullName').value.trim(), patientPhone:document.getElementById('bPhone').value.trim(),
-        userId:currentUserSession.id, date:document.getElementById('bDate').value, exactTime:document.getElementById('bTime').value,
-        note:document.getElementById('bNote').value.trim(), status:'pending', createdAt:new Date().toISOString()
-      };
-      if (!appt.patientName || !appt.patientPhone || !appt.date) return showToast('أكمل الحقول المطلوبة');
+      const appt = { id:'appt_' + Date.now(), placeId:selectedPlaceForBooking.id, placeName:selectedPlaceForBooking.nm_ar || '', patientName:document.getElementById('bFullName').value.trim(), patientPhone:document.getElementById('bPhone').value.trim(), userId:currentUserSession.id, date:document.getElementById('bDate').value, exactTime:document.getElementById('bTime').value, note:document.getElementById('bNote').value.trim(), status:'pending', createdAt:new Date().toISOString() };
+      if (!appt.patientName || !appt.patientPhone || !appt.date) return showToast('أكمل الحقول');
       localAppointments.push(appt); safeWrite('sehati_appointments', localAppointments);
-      if (window.fbReady) await window.fb.setDoc(window.fb.doc(window.fb.db, 'appointments', appt.id), appt, { merge:true }).catch(() => showToast('تعذّر المزامنة السحابية'));
+      if (window.fbReady) await window.fb.setDoc(window.fb.doc(window.fb.db, 'appointments', appt.id), appt, { merge:true }).catch(() => {});
       closeModal('bookModal'); updateBadges(); showToast('تم إرسال طلب الموعد');
     }
 
     function openMedicineModal() { switchMedTab('new'); renderMeds(); openModal('medicineModal'); }
-    function switchMedTab(t) {
-      document.getElementById('medNewPanel').style.display = t === 'new' ? 'block' : 'none';
-      document.getElementById('medListPanel').style.display = t === 'list' ? 'block' : 'none';
-      document.getElementById('medTabNew').classList.toggle('active', t === 'new');
-      document.getElementById('medTabList').classList.toggle('active', t === 'list');
-    }
-    function setMedFilter(f, btn) { medFilter = f; document.querySelectorAll('.med-chip').forEach(c => c.classList.remove('active')); btn?.classList.add('active'); renderMeds(); }
-
+    function switchMedTab(t) { document.getElementById('medNewPanel').style.display = t === 'new' ? 'block' : 'none'; document.getElementById('medListPanel').style.display = t === 'list' ? 'block' : 'none'; document.getElementById('medTabNew').classList.toggle('active', t === 'new'); document.getElementById('medTabList').classList.toggle('active', t === 'list'); }
+    function setMedFilter(f, btn) { medFilter = f; document.getElementById('medChipAll').classList.toggle('active', f === 'all'); document.getElementById('medChipUrgent').classList.toggle('active', f === 'urgent'); renderMeds(); }
     async function submitMedicineRequest() {
-      const name = document.getElementById('medNameInput').value.trim(), wilaya = document.getElementById('medWilayaInput').value.trim(),
-            phone = document.getElementById('medPhoneInput').value.trim(), urgency = document.getElementById('medUrgencyInput').value,
-            note = document.getElementById('medNoteInput').value.trim();
+      const name = document.getElementById('medNameInput').value.trim(), wilaya = document.getElementById('medWilayaInput').value.trim(), phone = document.getElementById('medPhoneInput').value.trim(), urgency = document.getElementById('medUrgencyInput').value, note = document.getElementById('medNoteInput').value.trim();
       if (!name || !wilaya || !phone) return showToast('أكمل اسم الدواء والولاية والهاتف');
       const img = pendingMedImage || document.getElementById('medImageUrl').value.trim() || '';
       const req = { id:'med_' + Date.now(), medicineName:name, wilaya, urgency, phone, note, imageData:img, modStatus:'pending', userId:currentUserSession?.id || null, createdAt:new Date().toISOString() };
       medicineRequests.unshift(req); safeWrite('sehati_med_requests', medicineRequests);
-      if (window.fbReady) await window.fb.setDoc(window.fb.doc(window.fb.db, 'medicine_requests', req.id), req, { merge:true }).catch(() => showToast('تعذّر الحفظ السحابي'));
-      document.getElementById('medNameInput').value = ''; document.getElementById('medNoteInput').value = '';
-      document.getElementById('medImageFile').value = ''; document.getElementById('medImageUrl').value = '';
+      if (window.fbReady) await window.fb.setDoc(window.fb.doc(window.fb.db, 'medicine_requests', req.id), req, { merge:true }).catch(() => {});
+      ['medNameInput','medNoteInput','medImageFile','medImageUrl'].forEach(id => document.getElementById(id).value = '');
       pendingMedImage = ''; document.getElementById('medPreviewBox').style.display = 'none';
-      showToast('تم إرسال طلبك مع الصورة بانتظار موافقة الإدارة');
+      showToast('تم إرسال طلب الدواء للمراجعة');
     }
-
     function renderMeds() {
       const q = (document.getElementById('medSearchInput')?.value || '').trim().toLowerCase();
       const list = medicineRequests.filter(r => r.modStatus === 'approved' && (medFilter !== 'urgent' || r.urgency === 'urgent') && (!q || [r.medicineName, r.wilaya, r.note].filter(Boolean).join(' ').toLowerCase().includes(q)));
       document.getElementById('medRequestsList').innerHTML = list.map(r => `
-        <div class="sub-card tilt-3d">
-          <div style="display:flex;justify-content:space-between;align-items:center;"><b>💊 ${r.medicineName}</b>${r.urgency === 'urgent' ? '<span class="status-badge st-rejected">مستعجل 🔥</span>' : '<span class="status-badge st-active">منشور</span>'}</div>
+        <div class="sub-card">
+          <div style="display:flex;justify-content:space-between;"><b>💊 ${r.medicineName}</b>${r.urgency === 'urgent' ? '<span class="status-badge st-rejected">مستعجل 🔥</span>' : '<span class="status-badge st-active">منشور</span>'}</div>
           ${r.imageData ? `<img class="med-thumb" src="${r.imageData}" alt="${r.medicineName}" />` : ''}
-          <div style="font-size:.82rem;color:var(--muted);margin:4px 0;">📍 ${r.wilaya || 'الجزائر'} ${r.note ? '• ' + r.note : ''}</div>
-          <a href="tel:${r.phone}" class="mini-btn ok" style="display:inline-block;text-decoration:none;">📞 اتصال بالباحث (${r.phone})</a>
-        </div>`).join('') || '<p style="text-align:center;color:var(--muted);font-size:.85rem;">لا توجد طلبات منشورة مطابقة.</p>';
-      bindTilt3D();
+          <div style="font-size:.82rem;color:var(--muted);margin:4px 0;">📍 ${r.wilaya} ${r.note ? '• ' + r.note : ''}</div>
+          <a href="tel:${r.phone}" class="mini-btn ok" style="display:inline-block;text-decoration:none;">📞 اتصال (${r.phone})</a>
+        </div>`).join('') || '<p style="text-align:center;color:var(--muted);">لا توجد طلبات منشورة.</p>';
     }
 
-    function openProPortal() {
-      if (currentProProfile) showProDash();
-      else { document.getElementById('proAuthView').style.display = 'block'; document.getElementById('proDashboardView').style.display = 'none'; }
-      openModal('proModal');
-    }
-    function switchAuthTab(t) {
-      document.getElementById('loginForm').style.display = t === 'login' ? 'block' : 'none';
-      document.getElementById('registerForm').style.display = t === 'register' ? 'block' : 'none';
-      document.getElementById('proForgotForm').style.display = t === 'forgot' ? 'block' : 'none';
-      document.getElementById('tabLogin').classList.toggle('active', t === 'login');
-      document.getElementById('tabRegister').classList.toggle('active', t === 'register');
-      document.getElementById('tabProForgot').classList.toggle('active', t === 'forgot');
-    }
+    function openProPortal() { if (currentProProfile) showProDash(); else { document.getElementById('proAuthView').style.display = 'block'; document.getElementById('proDashboardView').style.display = 'none'; } openModal('proModal'); }
+    function switchAuthTab(t) { ['login','register','forgot'].forEach(k => document.getElementById(k === 'forgot' ? 'proForgotForm' : k + 'Form').style.display = k === t ? 'block' : 'none'); document.getElementById('tabLogin').classList.toggle('active', t === 'login'); document.getElementById('tabRegister').classList.toggle('active', t === 'register'); document.getElementById('tabProForgot').classList.toggle('active', t === 'forgot'); }
+    function switchProDashTab(t) { document.getElementById('proApptsPanel').style.display = t === 'appts' ? 'block' : 'none'; document.getElementById('proEditPanel').style.display = t === 'edit' ? 'block' : 'none'; document.getElementById('proTabAppts').classList.toggle('active', t === 'appts'); document.getElementById('proTabEdit').classList.toggle('active', t === 'edit'); }
 
     async function proRegister() {
-      const nm = document.getElementById('regName').value.trim(), sp = document.getElementById('regSpec').value.trim(),
-            ad = document.getElementById('regAddr').value.trim(), ph = document.getElementById('regPhone').value.trim(), pw = document.getElementById('regPass').value;
-      if (!nm || !sp || !ad || !ph || pw.length < 6) return showToast('أكمل الحقول (كلمة المرور 6+)');
-      if (localPlaces.some(p => matchPhone(p.ph, ph))) return showToast('رقم الهاتف المهني مسجل مسبقاً');
-      const pro = {
-        id:'pro_' + Date.now(), isProAccount:true, source:'pro_register', tp:document.getElementById('regType').value,
-        approved:false, verified:false, tier:'none', serialCode:makeSerial('PRO-'), nm_ar:nm, sp_ar:sp,
-        srv_ar:document.getElementById('regServices').value.trim(), ad_ar:ad, hr_ar:document.getElementById('regHours').value.trim(),
-        ph, pw, canBook:true, createdAt:new Date().toISOString()
-      };
-      localPlaces.unshift(pro); safeWrite('sehati_pro_places', localPlaces); rebuildPlacesData();
-      currentProProfile = pro;
-      if (window.fbReady) {
-        await window.fb.setDoc(window.fb.doc(window.fb.db, 'health_places', pro.id), pro, { merge:true }).catch(() => showToast('تم الحفظ محلياً وتعذّرت المزامنة'));
-      }
-      showProDash(); updateBadges(); showToast('تم التسجيل • الرقم التسلسلي: ' + pro.serialCode);
+      const nm = document.getElementById('regName').value.trim(), sp = document.getElementById('regSpec').value.trim(), ad = document.getElementById('regAddr').value.trim(), ph = document.getElementById('regPhone').value.trim(), pw = document.getElementById('regPass').value;
+      if (!nm || !sp || !ad || !ph || pw.length < 6) return showToast('أكمل الحقول');
+      if (localPlaces.some(p => matchPhone(p.ph, ph))) return showToast('الرقم مسجل مسبقاً');
+      const pro = { id:'pro_' + Date.now(), isProAccount:true, source:'pro_register', tp:document.getElementById('regType').value, approved:false, verified:false, tier:'none', serialCode:makeSerial('PRO-'), nm_ar:nm, sp_ar:sp, srv_ar:document.getElementById('regServices').value.trim(), ad_ar:ad, hr_ar:document.getElementById('regHours').value.trim(), ph, pw, canBook:true, createdAt:new Date().toISOString() };
+      localPlaces.unshift(pro); safeWrite('sehati_pro_places', localPlaces); rebuildPlacesData(); currentProProfile = pro;
+      if (window.fbReady) await window.fb.setDoc(window.fb.doc(window.fb.db, 'health_places', pro.id), pro, { merge:true }).catch(() => {});
+      showProDash(); updateBadges(); showToast('تم التسجيل: ' + pro.serialCode);
     }
-
     async function proLogin() {
       await syncAllCloudNow(false);
       const ph = document.getElementById('loginPhone').value.trim(), pw = document.getElementById('loginPass').value;
       const found = localPlaces.find(p => matchPhone(p.ph, ph) && p.pw === pw);
-      if (!found) return showToast('بيانات الدخول المهنية غير صحيحة');
+      if (!found) return showToast('بيانات الدخول غير صحيحة');
       currentProProfile = found; showProDash(); updateBadges();
     }
-
     async function resetProPasswordBySerial() {
       await syncAllCloudNow(false);
       const ph = document.getElementById('proForgotPhone').value.trim(), serial = document.getElementById('proForgotSerial').value.trim().toUpperCase(), pw = document.getElementById('proForgotNewPass').value;
@@ -1166,152 +975,122 @@
       if (window.fbReady) await window.fb.setDoc(window.fb.doc(window.fb.db, 'health_places', found.id), found, { merge:true }).catch(() => {});
       showProDash();
     }
-
     function proLogout() { currentProProfile = null; updateBadges(); document.getElementById('proDashboardView').style.display = 'none'; document.getElementById('proAuthView').style.display = 'block'; }
     function showProDash() {
       document.getElementById('proAuthView').style.display = 'none'; document.getElementById('proDashboardView').style.display = 'block';
-      document.getElementById('proHeroBanner').innerHTML = `<b>${currentProProfile.nm_ar}</b><div>${currentProProfile.sp_ar} • ${currentProProfile.approved ? 'مفعّل' : 'بانتظار موافقة المدير'} • باقة: ${tierLabels[currentProProfile.tier || 'none']}</div><div style="font-size:.8rem;opacity:.9;margin-top:4px;">📍 ${currentProProfile.ad_ar || ''} • ⏰ ${currentProProfile.hr_ar || ''}</div>`;
+      document.getElementById('proHeroBanner').innerHTML = `<b>${currentProProfile.nm_ar}</b><div>${currentProProfile.sp_ar} • ${currentProProfile.approved ? 'مفعّل' : 'معلّق'} • ${tierLabels[currentProProfile.tier || 'none']}</div><div style="font-size:.8rem;opacity:.9;">📍 ${currentProProfile.ad_ar || ''} • ⏰ ${currentProProfile.hr_ar || ''}</div>`;
       document.getElementById('proSerialCodeDisplay').textContent = currentProProfile.serialCode || '';
+      fillField('editProName', currentProProfile.nm_ar || ''); fillField('editProSpec', currentProProfile.sp_ar || ''); fillField('editProSrv', currentProProfile.srv_ar || ''); fillField('editProAddr', currentProProfile.ad_ar || ''); fillField('editProHours', currentProProfile.hr_ar || '');
       const appts = localAppointments.filter(a => a.placeId === currentProProfile.id);
-      document.getElementById('apptsList').innerHTML = appts.map(a => `<div class="sub-card tilt-3d"><b>${a.patientName}</b> (${a.patientPhone}) • ${a.date} ${a.exactTime || ''}<div style="margin-top:6px;display:flex;gap:6px;"><button class="mini-btn ok" onclick="setAppt('${a.id}','confirmed')">تأكيد</button><button class="mini-btn del" onclick="setAppt('${a.id}','rejected')">رفض</button></div></div>`).join('') || '<p>لا توجد مواعيد حالياً.</p>';
-      bindTilt3D();
+      document.getElementById('apptsList').innerHTML = appts.map(a => `<div class="sub-card"><b>${a.patientName}</b> (${a.patientPhone}) • ${a.date} ${a.exactTime || ''}<div style="margin-top:6px;display:flex;gap:6px;"><button class="mini-btn ok" onclick="setAppt('${a.id}','confirmed')">تأكيد</button><button class="mini-btn del" onclick="setAppt('${a.id}','rejected')">رفض</button></div></div>`).join('') || '<p>لا توجد مواعيد.</p>';
+      switchProDashTab('appts');
     }
-
+    async function saveProProfileEdit() {
+      if (!currentProProfile) return;
+      currentProProfile.nm_ar = document.getElementById('editProName').value.trim() || currentProProfile.nm_ar;
+      currentProProfile.sp_ar = document.getElementById('editProSpec').value.trim() || currentProProfile.sp_ar;
+      currentProProfile.srv_ar = document.getElementById('editProSrv').value.trim();
+      currentProProfile.ad_ar = document.getElementById('editProAddr').value.trim() || currentProProfile.ad_ar;
+      currentProProfile.hr_ar = document.getElementById('editProHours').value.trim() || currentProProfile.hr_ar;
+      localPlaces = localPlaces.map(p => p.id === currentProProfile.id ? currentProProfile : p);
+      safeWrite('sehati_pro_places', localPlaces); rebuildPlacesData(); render(); showProDash();
+      if (window.fbReady) await window.fb.setDoc(window.fb.doc(window.fb.db, 'health_places', currentProProfile.id), currentProProfile, { merge:true }).catch(() => {});
+      showToast('تم حفظ التعديلات');
+    }
     async function setAppt(id, status) {
-      const idx = localAppointments.findIndex(a => a.id === id);
-      if (idx === -1) return;
-      localAppointments[idx].status = status; safeWrite('sehati_appointments', localAppointments);
-      if (window.fbReady) await window.fb.setDoc(window.fb.doc(window.fb.db, 'appointments', id), localAppointments[idx], { merge:true }).catch(() => {});
+      const a = localAppointments.find(x => x.id === id); if (!a) return;
+      a.status = status; safeWrite('sehati_appointments', localAppointments);
+      if (window.fbReady) await window.fb.setDoc(window.fb.doc(window.fb.db, 'appointments', id), a, { merge:true }).catch(() => {});
       showProDash(); updateBadges();
     }
 
     function handleSecretLogoTap() { if (++logoTaps >= 5) { logoTaps = 0; openModal('secretAdminModal'); } setTimeout(() => { logoTaps = 0; }, 1800); }
     function closeAdminPanel() { document.getElementById('adminDashboardView').style.display = 'none'; document.getElementById('secretPinBox').style.display = 'block'; closeModal('secretAdminModal'); }
-    function switchAdminTab(t) {
-      ['pros','meds','ads','cfg'].forEach(k => {
-        document.getElementById('admPanel' + k[0].toUpperCase() + k.slice(1)).style.display = k === t ? 'block' : 'none';
-        document.getElementById('admTab' + k[0].toUpperCase() + k.slice(1)).classList.toggle('active', k === t);
-      });
-    }
-
+    function switchAdminTab(t) { ['pros','meds','ads','cfg'].forEach(k => { document.getElementById('admPanel' + k[0].toUpperCase() + k.slice(1)).style.display = k === t ? 'block' : 'none'; document.getElementById('admTab' + k[0].toUpperCase() + k.slice(1)).classList.toggle('active', k === t); }); }
     async function unlockAdminPanel() {
       const email = document.getElementById('adminEmailInput').value.trim(), pass = document.getElementById('adminPinInput').value;
       if (!window.fbReady) return showToast('Firebase غير جاهز');
       try {
         const cred = await window.fb.signInWithEmailAndPassword(window.fb.auth, email, pass);
-        const ok = await window.fb.checkAdminRoleForUser(window.fb.db, cred.user);
-        if (!ok) return showToast('هذا الحساب ليس لديه صلاحية مدير');
+        if (!(await window.fb.checkAdminRoleForUser(window.fb.db, cred.user))) return showToast('ليست صلاحية مدير');
         await syncAllCloudNow(false);
         document.getElementById('secretPinBox').style.display = 'none'; document.getElementById('adminDashboardView').style.display = 'block';
         document.getElementById('newAdminWa').value = window.adminConfig.wa || ''; document.getElementById('newAdText').value = window.adminConfig.adText || '';
         renderAdminAll();
-      } catch (_) { showToast('فشل تسجيل دخول المدير'); }
+      } catch (_) { showToast('فشل الدخول'); }
     }
-
     function renderAdminAll() {
       const pros = localPlaces.filter(isRealProAccount);
-      document.getElementById('admStatPros').textContent = pros.length;
-      document.getElementById('admStatMeds').textContent = medicineRequests.length;
-      document.getElementById('admStatAds').textContent = adsList.length;
+      document.getElementById('admStatPros').textContent = pros.length; document.getElementById('admStatMeds').textContent = medicineRequests.length; document.getElementById('admStatAds').textContent = adsList.length;
       renderAdminPros(); renderAdminMeds(); renderAdminAds();
     }
-
     function renderAdminPros() {
       const q = (document.getElementById('admProSearch')?.value || '').trim().toLowerCase();
       const pros = localPlaces.filter(isRealProAccount).filter(p => !q || [p.nm_ar, p.ph, p.sp_ar, p.ad_ar].filter(Boolean).join(' ').toLowerCase().includes(q));
       document.getElementById('adminAccountsList').innerHTML = pros.map(p => `
-        <div class="sub-card tilt-3d">
-          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px;"><b style="overflow-wrap:anywhere;">${p.nm_ar || 'بدون اسم'}</b><span class="status-badge ${p.approved ? 'st-active' : 'st-pending'}">${p.approved ? 'مفعّل' : 'معلّق'}</span></div>
-          <div style="font-size:.8rem;color:var(--muted);margin:4px 0;">${typeLabels[p.tp] || 'مؤسسة'} • ${p.sp_ar || ''} • ${p.ph ? '📞 ' + p.ph : ''} • ${p.ad_ar || ''}</div>
-          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:8px;">
-            <select id="tier_${p.id}" style="padding:5px 8px;border-radius:8px;border:1px solid var(--border);font-size:.78rem;">
-              <option value="none" ${(p.tier||'none')==='none'?'selected':''}>عادي</option>
-              <option value="base" ${p.tier==='base'?'selected':''}>BASE</option>
-              <option value="pro" ${p.tier==='pro'?'selected':''}>PRO</option>
-              <option value="max" ${p.tier==='max'?'selected':''}>MAX</option>
-            </select>
+        <div class="sub-card">
+          <div style="display:flex;justify-content:space-between;"><b>${p.nm_ar || 'بدون اسم'}</b><span class="status-badge ${p.approved ? 'st-active' : 'st-pending'}">${p.approved ? 'مفعّل' : 'معلّق'}</span></div>
+          <div style="font-size:.8rem;color:var(--muted);margin:4px 0;">${typeLabels[p.tp] || ''} • ${p.sp_ar || ''} • ${p.ph || ''} • ${p.ad_ar || ''}</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;">
+            <select id="tier_${p.id}" style="padding:5px 8px;border-radius:8px;border:1px solid var(--border);"><option value="none" ${(p.tier||'none')==='none'?'selected':''}>عادي</option><option value="base" ${p.tier==='base'?'selected':''}>BASE</option><option value="pro" ${p.tier==='pro'?'selected':''}>PRO</option><option value="max" ${p.tier==='max'?'selected':''}>MAX</option></select>
             <button class="mini-btn ok" onclick="adminApprovePro('${p.id}')">قبول وتفعيل الباقة</button>
             <button class="mini-btn del" onclick="adminDeletePro('${p.id}')">حذف</button>
           </div>
-        </div>`).join('') || '<p style="text-align:center;color:var(--muted);font-size:.86rem;">لا توجد حسابات مهنيين مسجلة حالياً.</p>';
-      bindTilt3D();
+        </div>`).join('') || '<p style="text-align:center;color:var(--muted);">لا توجد حسابات مهنيين.</p>';
     }
-
     async function adminApprovePro(id) {
       const p = localPlaces.find(x => x.id === id); if (!p) return;
       const tier = document.getElementById('tier_' + id)?.value || 'none';
-      p.approved = true; p.verified = true; p.tier = tier; p.feat = (tier === 'max' || tier === 'pro'); p.subscriptionExpiresAt = Date.now() + 30 * 24 * 3600 * 1000;
+      p.approved = true; p.verified = true; p.tier = tier; p.feat = tier === 'max' || tier === 'pro'; p.subscriptionExpiresAt = Date.now() + 30 * 86400000;
       safeWrite('sehati_pro_places', localPlaces); rebuildPlacesData();
       if (window.fbReady) await window.fb.setDoc(window.fb.doc(window.fb.db, 'health_places', id), p, { merge:true }).catch(() => {});
-      render(); renderAdminAll(); showToast('تم قبول الحساب وتفعيل باقة ' + tierLabels[tier]);
+      render(); renderAdminAll(); showToast('تم التفعيل');
     }
-
     async function adminDeletePro(id) {
       localPlaces = localPlaces.filter(x => x.id !== id); safeWrite('sehati_pro_places', localPlaces); rebuildPlacesData();
       if (window.fbReady) await window.fb.deleteDoc(window.fb.doc(window.fb.db, 'health_places', id)).catch(() => {});
-      render(); renderAdminAll(); showToast('تم حذف الحساب');
+      render(); renderAdminAll(); showToast('تم الحذف');
     }
-
     function renderAdminMeds() {
       document.getElementById('adminMedsList').innerHTML = medicineRequests.map(r => `
-        <div class="sub-card tilt-3d">
-          <div style="display:flex;justify-content:space-between;align-items:center;"><b>💊 ${r.medicineName}</b><span class="status-badge ${r.modStatus==='approved'?'st-active':'st-pending'}">${r.modStatus==='approved'?'منشور':'بانتظار المراجعة'}</span></div>
-          ${r.imageData ? `<img class="med-thumb" src="${r.imageData}" alt="${r.medicineName}" />` : ''}
-          <div style="font-size:.8rem;color:var(--muted);margin:4px 0;">📍 ${r.wilaya || ''} • 📞 ${r.phone || ''} ${r.note ? '• ' + r.note : ''}</div>
+        <div class="sub-card">
+          <div style="display:flex;justify-content:space-between;"><b>💊 ${r.medicineName}</b><span class="status-badge ${r.modStatus==='approved'?'st-active':'st-pending'}">${r.modStatus==='approved'?'منشور':'معلّق'}</span></div>
+          ${r.imageData ? `<img class="med-thumb" src="${r.imageData}" alt="" />` : ''}
+          <div style="font-size:.8rem;color:var(--muted);margin:4px 0;">📍 ${r.wilaya} • 📞 ${r.phone} ${r.note ? '• ' + r.note : ''}</div>
           <div style="display:flex;gap:6px;margin-top:6px;"><button class="mini-btn ok" onclick="adminSetMed('${r.id}','approved')">قبول ونشر</button><button class="mini-btn del" onclick="adminSetMed('${r.id}','rejected')">حذف</button></div>
-        </div>`).join('') || '<p style="text-align:center;color:var(--muted);font-size:.86rem;">لا توجد طلبات دواء.</p>';
-      bindTilt3D();
+        </div>`).join('') || '<p style="text-align:center;color:var(--muted);">لا توجد طلبات دواء.</p>';
     }
-
     async function adminSetMed(id, st) {
       if (st === 'rejected') { medicineRequests = medicineRequests.filter(x => x.id !== id); if (window.fbReady) await window.fb.deleteDoc(window.fb.doc(window.fb.db, 'medicine_requests', id)).catch(() => {}); }
       else { const m = medicineRequests.find(x => x.id === id); if (m) m.modStatus = st; if (window.fbReady && m) await window.fb.setDoc(window.fb.doc(window.fb.db, 'medicine_requests', id), m, { merge:true }).catch(() => {}); }
-      safeWrite('sehati_med_requests', medicineRequests); renderAdminAll(); showToast(st === 'approved' ? 'تم نشر طلب الدواء' : 'تم حذف الطلب');
+      safeWrite('sehati_med_requests', medicineRequests); renderAdminAll();
     }
-
-    function resetAdminAdForm() {
-      ['admAdEditId','admAdTitle','admAdDesc','admAdMedia','admAdClick','admAdFile'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
-      pendingAdMedia = ''; pendingAdIsVideo = false;
-      document.getElementById('adPreviewBox').style.display = 'none';
-    }
-
+    function resetAdminAdForm() { ['admAdEditId','admAdTitle','admAdDesc','admAdMedia','admAdClick','admAdFile'].forEach(id => document.getElementById(id).value = ''); pendingAdMedia = ''; pendingAdIsVideo = false; document.getElementById('adPreviewBox').style.display = 'none'; }
     function editAdminAd(id) {
       const ad = adsList.find(a => a.id === id); if (!ad) return;
-      document.getElementById('admAdEditId').value = ad.id; document.getElementById('admAdTitle').value = ad.title || '';
-      document.getElementById('admAdDesc').value = ad.desc || ''; document.getElementById('admAdMedia').value = ad.mediaUrl || ''; document.getElementById('admAdClick').value = ad.clickUrl || '';
-      const src = ad.mediaUrl || ad.imageData || '';
-      const isVid = ad.isVideo || /\.(mp4|webm|ogg)(\?|$)/i.test(src);
-      pendingAdMedia = src; pendingAdIsVideo = isVid;
-      renderAdFormPreview(src, isVid);
+      fillField('admAdEditId', ad.id); fillField('admAdTitle', ad.title || ''); fillField('admAdDesc', ad.desc || ''); fillField('admAdMedia', ad.mediaUrl || ''); fillField('admAdClick', ad.clickUrl || '');
+      const src = ad.mediaUrl || ad.imageData || ''; const isVid = ad.isVideo || /\.(mp4|webm|ogg)(\?|$)/i.test(src);
+      pendingAdMedia = src; pendingAdIsVideo = isVid; renderAdFormPreview(src, isVid);
     }
-
     async function saveAdminAd() {
       const id = document.getElementById('admAdEditId').value || ('ad_' + Date.now());
-      const urlVal = document.getElementById('admAdMedia').value.trim();
-      const media = pendingAdMedia || urlVal;
+      const media = pendingAdMedia || document.getElementById('admAdMedia').value.trim();
       const isVid = pendingAdIsVideo || /\.(mp4|webm|ogg)(\?|$)/i.test(media);
       const ad = { id, title:document.getElementById('admAdTitle').value.trim(), desc:document.getElementById('admAdDesc').value.trim(), mediaUrl:media, isVideo:isVid, clickUrl:document.getElementById('admAdClick').value.trim(), order:0, updatedAt:new Date().toISOString() };
-      if (!ad.title && !ad.mediaUrl) return showToast('أدخل عنواناً أو ارفع صورة/فيديو');
-      const idx = adsList.findIndex(x => x.id === id);
-      if (idx >= 0) adsList[idx] = ad; else adsList.unshift(ad);
+      if (!ad.title && !ad.mediaUrl) return showToast('أدخل عنواناً أو وسائط');
+      const i = adsList.findIndex(x => x.id === id); if (i >= 0) adsList[i] = ad; else adsList.unshift(ad);
       safeWrite('sehati_storage_ads_v1', adsList);
       if (window.fbReady) await window.fb.setDoc(window.fb.doc(window.fb.db, 'ads', id), ad, { merge:true }).catch(() => {});
-      renderAdShowcase(ad); resetAdminAdForm(); renderAdminAll(); showToast('تم حفظ الإعلان');
+      renderAdCarousel(); resetAdminAdForm(); renderAdminAll(); showToast('تم حفظ الإعلان');
     }
-
     async function deleteAdminAd(id) {
       adsList = adsList.filter(a => a.id !== id); safeWrite('sehati_storage_ads_v1', adsList);
       if (window.fbReady) await window.fb.deleteDoc(window.fb.doc(window.fb.db, 'ads', id)).catch(() => {});
-      if (adsList.length) renderAdShowcase(adsList[0]); renderAdminAll(); showToast('تم حذف الإعلان');
+      renderAdCarousel(); renderAdminAll(); showToast('تم حذف الإعلان');
     }
-
     function renderAdminAds() {
-      document.getElementById('adminAdsList').innerHTML = adsList.map(a => `
-        <div class="sub-card tilt-3d"><b>${a.title || 'إعلان بدون عنوان'}</b><div style="font-size:.78rem;color:var(--muted);">${a.desc || ''} ${a.isVideo ? '• 🎬 فيديو' : (a.mediaUrl ? '• 🖼️ صورة' : '')}</div>
-        <div style="display:flex;gap:6px;margin-top:6px;"><button class="mini-btn blue" onclick="editAdminAd('${a.id}')">تعديل</button><button class="mini-btn del" onclick="deleteAdminAd('${a.id}')">حذف</button></div></div>`).join('') || '<p style="text-align:center;color:var(--muted);font-size:.86rem;">لا توجد إعلانات مضافة.</p>';
-      bindTilt3D();
+      document.getElementById('adminAdsList').innerHTML = adsList.map(a => `<div class="sub-card"><b>${a.title || 'إعلان'}</b><div style="font-size:.78rem;color:var(--muted);">${a.desc || ''}</div><div style="display:flex;gap:6px;margin-top:6px;"><button class="mini-btn blue" onclick="editAdminAd('${a.id}')">تعديل</button><button class="mini-btn del" onclick="deleteAdminAd('${a.id}')">حذف</button></div></div>`).join('') || '<p style="text-align:center;color:var(--muted);">لا توجد إعلانات.</p>';
     }
-
     async function saveAdminSettings() {
       window.adminConfig.wa = document.getElementById('newAdminWa').value.trim() || window.adminConfig.wa;
       window.adminConfig.adText = document.getElementById('newAdText').value.trim() || window.adminConfig.adText;
@@ -1322,7 +1101,7 @@
 
     function renderAdShowcase(ad) {
       const ph = document.getElementById('adEmptyPlaceholder'), img = document.getElementById('adImgEl'), vid = document.getElementById('adVideoEl'), ov = document.getElementById('adOverlayBox');
-      if (!ad) return;
+      if (!ad) { ph.style.display = 'flex'; img.style.display = 'none'; vid.style.display = 'none'; ov.style.display = 'none'; window._currentAdClick = ''; return; }
       ph.style.display = 'none';
       const src = ad.mediaUrl || ad.imageData || '';
       if (ad.isVideo || /\.(mp4|webm|ogg)(\?|$)/i.test(src)) { vid.src = src; vid.style.display = 'block'; img.style.display = 'none'; }
@@ -1330,12 +1109,19 @@
       document.getElementById('adTitle').textContent = ad.title || ''; document.getElementById('adDesc').textContent = ad.desc || '';
       ov.style.display = (ad.title || ad.desc) ? 'flex' : 'none'; window._currentAdClick = ad.clickUrl || '';
     }
-
+    function renderAdCarousel() {
+      clearInterval(adTimer);
+      const dots = document.getElementById('adDots');
+      if (!adsList.length) { dots.innerHTML = ''; renderAdShowcase(null); return; }
+      adIndex = adIndex % adsList.length;
+      renderAdShowcase(adsList[adIndex]);
+      dots.innerHTML = adsList.map((_, i) => `<button class="ad-dot ${i === adIndex ? 'on' : ''}" onclick="adIndex=${i};renderAdCarousel();"></button>`).join('');
+      if (adsList.length > 1) adTimer = setInterval(() => { adIndex = (adIndex + 1) % adsList.length; renderAdCarousel(); }, 6000);
+    }
     function handleMainAdTap() { if (window._currentAdClick) window.open(window._currentAdClick, '_blank', 'noopener,noreferrer'); }
     function openSupportModal() { applyConfigUI(); openModal('supportModal'); }
 
-    applyConfigUI(); updateBadges(); render(); bindTilt3D();
-    if (adsList.length) renderAdShowcase(adsList[0]);
+    applyConfigUI(); updateBadges(); render(); renderAdCarousel(); bindTilt3D();
   </script>
 </body>
 </html>
